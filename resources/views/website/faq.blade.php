@@ -80,7 +80,7 @@
                         <h4 class="mb-4" >Where do I start</h4>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">Q: How to get started with ShuleSoft?</h5>
-                            <p class=" mb-0">Please head over to fill in your school's information  <a class="btn-sm btn-outline-warning " href="join-now">Start your journey today!</a> and we will validate the information you provide, send you the agreement forms, once this is all done then your portal will be activated </p>
+                            <p class=" mb-0">Please head over to fill in your school's information  <a class="btn-sm btn-outline-warning " href="join-now">Join ShuleSoft Now</a> and we will validate the information you provide, send you the agreement forms, once this is all done then your portal will be activated </p>
                         </div>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">Q: Does ShuleSoft offers support and training to clients?</h5>
@@ -218,7 +218,7 @@
                    
                     <h2 class="text-white mt-4 mb-4">Get Started Today</h2>
                     <p class="text-white">Join several schools who have shared that ShuleSoft provides best of Customer Support Satisfaction</p>
-                   <div> <a class="btn btn-outline-warning  " href="join-now">Start your journey today!</a>
+                   <div> <a class="btn btn-outline-warning  " href="join-now">Join ShuleSoft Now</a>
                   
                    </div>
                     

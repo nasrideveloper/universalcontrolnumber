@@ -34,6 +34,8 @@
 
         <!-- Theme CSS -->
         <link type="text/css" href="{{url('template/assets/css/theme.min.css')}}" rel="stylesheet" async>
+
+        
        
         <link type="text/css" href="{{url('template/assets/css/style.css')}}" rel="stylesheet" async>
    
@@ -144,7 +146,6 @@
                                         <span class="badge badge-warning">School Name <b><?= request('source') ?></b> is not Registered. Kindly contact ShuleSoft Team</span>
                                     </div>
                                 <?php } else { ?>
-
                                     <!-- <div class="d-none d-lg-inline-block">
 
                                         <a href="{{url('digital')}}"><span class="badge badge-warning">ShuleSoft Digital Learning Solution & COVID-19 Response</span></a>
@@ -155,7 +156,6 @@
                         </div>
                         <div class="ml-auto">
                             <ul class="nav">
-
                                 <!-- <li class="nav-item ">
                                     <a class="nav-link " href="{{url('support')}}">ShuleSupport</a>
                                 </li> -->
@@ -178,7 +178,7 @@
             <!-- Main navbar -->
     
 
-            <nav class="navbar navbar-main navbar-expand-lg navbar-fixed-top  navbar-dark bg-dark" id="navbar-main">
+            <nav class="navbar  navbar-expand-lg navbar-fixed-top  navbar-dark bg-dark" id="navbar-main">
                 <div class="container">
                     <a class="navbar-brand mr-lg-5" href="{{url('')}}">
                         <img alt="Image placeholder" src="{{url('template/assets/img/brand/white.png')}}" style="height: 50px;">
@@ -190,49 +190,7 @@
 
                     <div class="collapse navbar-collapse" id="navbar-main-collapse">
                         <ul class="navbar-nav align-items-lg-center">
-                            <!--<li class="nav-item dropdown dropdown-animate" data-toggle="hover">
-                                <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Our Partners</a>
-                                <div class="dropdown-menu dropdown-menu-lg dropdown-menu-arrow py-0">
-                                    <div class="list-group">
-                                        <a href="our-partners#educational_institutions" class="list-group-item list-group-item-action">
-                                            <div class="media d-flex align-items-center">
-                                                <img alt="Image placeholder" src="{{url('template/assets/img/icons/dusk/svg/presentation.svg')}}" class="img-saturate" style="width: 50px;">
-                                                <div class="media-body ml-3">
-                                                    <h6 class="mb-1">Educational Institutions</h6>
-                                                    <p class="mb-0">We have partnered to make sure whatever is released goes through ShuleSoft</p>
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="our-partners#financial_institutions" class="list-group-item list-group-item-action">
-                                            <div class="media d-flex align-items-center">
-                                                <img alt="Image placeholder" src="{{url('template/assets/img/icons/dusk/svg/business.svg')}}" class="img-saturate" style="width: 50px;">
-                                                <div class="media-body ml-3">
-                                                    <h6 class="mb-1">Financial Institutions</h6>
-                                                    <p class="mb-0">Financial institutions play a huge role in financial inclusion</p>
-                                                </div>
-                                            </div>
-                                        </a>
-                                        <a href="our-partners#content_developers" class="list-group-item list-group-item-action">
-                                            <div class="media d-flex align-items-center">
-                                                <img alt="Image placeholder" src="{{url('template/assets/img/icons/dusk/svg/sharing-content.svg')}}" class="img-saturate" style="width: 50px;">
-                                                <div class="media-body ml-3">
-                                                    <h6 class="mb-1">Content Developers</h6>
-                                                    <p class="mb-0">Content Developers</p>
-                                                </div>
-                                            </div>
-                                        </a>
-                            <!-- <a href="pages/pages-shop#" class="list-group-item list-group-item-action">
-                                 <div class="media d-flex align-items-center">
-                                     <img alt="Image placeholder" src="{{url('template/assets/img/icons/dusk/svg/in-progress.svg')}}" class="img-saturate" style="width: 50px;">
-                                     <div class="media-body ml-3">
-                                         <h6 class="mb-1">Schools</h6>
-                                         <p class="mb-0">Explore the schools partnering with us.</p>
-                                     </div>
-                                 </div>
-                             </a>
-                         </div>
-                     </div>
-                 </li>-->
+           
                         </ul>
              
                         <ul class="navbar-nav align-items-lg-center ml-lg-auto">
@@ -252,7 +210,7 @@
                             <a href="https://blog.shulesoft.com" class="dropdown-item"><i class="fa fa-file-edit" style="color:#1cbfa2;"></i>News</a>
                           
                             <a href="https://forum.shulesoft.com" class="dropdown-item"><i class="fa fa-users" style="color:#1cbfa2;"></i>Community</a>
-                            <a href="#" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a>
+                            <a href="events" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a>
                             <a href="partners" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
@@ -268,7 +226,7 @@
                         <div class="dropdown-menu dropdown-menu-single mt-1">
                             <a href="http://www.inetstz.com/about" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a>
                             
-                            <a href="#" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
+                            <a href="events" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
                             <a href="http://bit.do/shulesoft_career" class="dropdown-item"><i class="fa fa-chart-line" style="color:#1cbfa2;"></i>Career</a>
                             <a href="{{url('contact-us')}}" class="dropdown-item"><i class="fa fa-envelope" style="color:#1cbfa2;"></i>Contact</a>
                             <a href="{{url('privacy')}}" class="dropdown-item"><i class="fa fa-lock" style="color:#1cbfa2;"></i>Privacy</a>

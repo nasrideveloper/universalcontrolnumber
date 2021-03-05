@@ -8,7 +8,7 @@
         <div class="row">
             <div class="col-lg-5">
                 <h1 class="text-white">ShuleSoft Digital Learning</h1>
-                <p class="lead text-white mt-4">Helping schools deliver teachings Live to students at home via ShuleSoft, Collect Revenue if you wish and Embrace Privacy of your school information</p>
+                <p class="lead text-white mt-4">Helping your schools to deliver teachings via ShuleSoft, Collect Revenue and Embrace Privacy of your school information</p>
                 <a href="<?= url('join-now') ?>" class="btn btn-secondary btn-circle btn-icon btn-translate--hover mt-4 scroll-me">
                     <span class="btn-inner--icon"></span>
                     <span class="btn-inner--text">Join ShuleSoft Now</span>
@@ -184,7 +184,7 @@
                 </div>
                 <div class="col-lg-8 ml-lg-auto" id="section_1">
                     <div class="mb-md">
-                        <h4 class="mb-4" >There are 9 major Features that help schools to deliver digital learning direct to students at home via ShuleSoft.</h4>
+                        <h4 class="mb-4" >There are 9 major Packages that help schools at this moment to navigate the challenge of COVID-19</h4>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">1. Live Studies</h5>
                             <p class=" mb-0">This allows schools to stream live videos to students based on their classes. Students can easily login with their ShuleSoft username and password and engage their teachers online with questions and reviews. <br/>

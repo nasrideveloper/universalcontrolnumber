@@ -11,24 +11,21 @@
 
 
 <main>
-    <section class="slice bg-gradient-primary pb-50" >
+    <section class="slice pb-50 bg-gradient-primary" >
    
-        <div class="container pt-lg pb-xl-md">
+        <div class="container  pt-lg pb-xl-md">
             <div class="row">
       
             
                 <div class="col-12 col-md-12 col-lg-12 order-md-1 pr-md-5">
                     <!-- Heading -->
-                    <h1 class=" text-center  mb-3 text-white wufoo-letter">
+                    <h1 class=" py-5 text-center  mb-3 text-white wufoo-letter">
                     <span class=" font-weight-light"> ShuleSoft Features </span>
                       
                     </h1>
                    
                     <!-- Text -->
-                    <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block mt-10">
-            <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/backgrounds/mod.png" class="img-fluid lozad" style="opacity:0.35;">
-           
-        </div>
+                
                 </div>
       
                
@@ -37,7 +34,7 @@
     </section>
    
 
-    <section class="slice slice-lg">
+    <section class="slice slice-lg mt-4">
         <div class="container">
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
@@ -94,7 +91,7 @@
                         </ul>     
                     </div>
                     <div class="col-lg-6 order-lg-1">
-                    <h5 class="h3">Academics</h5>
+                    <h5 class="h3 text-success">Academics</h5>
                        
                        <p>
                        A complete set of modules to support the foundation of your school academics, right from managing exams, school reporting through to timetable management. Giving your staff the right tools to efficiently do their job
@@ -112,7 +109,7 @@
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
                     <div class="col-lg-5 order-lg-2">
-                    <h5 class="h3">Professional Accounting</h5>
+                    <h5 class="h3 text-warning">Professional Accounting</h5>
                        
                        <p>
                        Every schools’ accountants  requires comprehensive systems to support the practice of effectively managing money and budgets to support the schools’ long-term financial strategy. Our account modules  support these important financial tasks giving your accountant  the best tools to align with the school’s strategic plan to help you minimize your expense and gain more revenue
@@ -233,7 +230,7 @@
                         </ul>     
                     </div>
                     <div class="col-lg-6 order-lg-1">
-                    <h5 class="h3">Free SMS and Emails Communication</h5>
+                    <h5 class="h3 text-primary">Free SMS and Emails Communication</h5>
                        
                        <p>
                        Any  great school want  successful implementation of the right communication channels to inform students, parents and teachers.ShuleSoft gives your entire school community the right information at the right time.
@@ -250,7 +247,7 @@
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
                     <div class="col-lg-5 order-lg-2">
-                    <h5 class="h3">User Management</h5>
+                    <h5 class="h3 text-warning">User Management</h5>
                        
                        <p>
                        Every User tend to access the system according to their roles and group defined in the system . 
@@ -303,7 +300,7 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0"> Drivers</span>
+                                        <span class="h6 mb-0"> Non-Staff</span>
                                     </div>
                                 </div>
                             </li>
@@ -381,7 +378,7 @@
                    
                     <h2 class="text-white mt-4 mb-4">Want to see the modules in action?</h2>
                    <div>
-                   <a class="btn  btn-outline-warning mt-3" href="join-now">Start your journey today!</a>
+                   <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a>
                    </div>
                     
                 </div>

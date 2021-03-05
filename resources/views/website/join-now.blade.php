@@ -14,7 +14,7 @@
             <div class="row">
                 <div class="col-lg-5">
                     <h1 class="text-white">Join ShuleSoft now</h1>
-                    <p class="lead text-white mt-4">Do you own or you are a manager of a school? ShuleSoft is for every school, starting with Nursery, Primary, Secondary and High School and you're part of these</p>
+                    
                 </div>
             </div>
         </div>

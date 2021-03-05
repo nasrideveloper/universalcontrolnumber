@@ -9,8 +9,8 @@
             <div class="row">
                 <div class="col-lg-8">
                     <h2 class="display-4 text-white">Live Study Session</h2>
-                    <h5 class="mb-4 text-white">Helping students learn via Online Studies</h5>
-                    <!--<p  class="text-white"> If your school does not use ShuleSoft<a href="https://jifunze.shulesoft.com" class="btn btn-sm btn-warning btn-circle">Click here to Join Live Study</a></p>-->
+                    <h5 class="mb-4 text-white">Helping the nation to combat CORVD-19 via Online Studies</h5>
+                    <p  class="text-white"> If your school does not use ShuleSoft<a href="https://jifunze.shulesoft.com" class="btn btn-sm btn-warning btn-circle">Click here to Join Live Study</a></p>
 
                 </div>
             </div>
@@ -125,8 +125,28 @@
                         </div>
                     </div>
                     <div class="mb-md" id="section_3">
-                      
-                      
+                        <h4 class="mb-4" >HOW to support this program</h4>
+                        <div class="py-4 border-bottom">
+                            <h5 class="mb-3">Q: is any charges or price for this service ?</h5>
+                            <p class=" mb-0">No, this service is offered for FREE during this season. Students or parents do not have to pay anything to access this service</p>
+                        </div>
+                        <div class="py-4 border-bottom">
+                            <h5 class="mb-3">Q: If I want to support this, what to do?</h5>
+                            <p class=" mb-0">Yes, to run this operations successfully and support all students in Tanzania and maybe in other countries, as a company we incur high cost. You can support this program to be successfully in number of ways as follows
+                            <ul>
+                                <li>
+                                    You can donate any amount to support this program <br/>
+                                    <b>M-pesa: 0754406004</b><br/>
+                                    <b>NMB ACCOUNT NUMBER: 22510028669, NAME: INETS CO LTD</b><br/>
+                                    <b>CRDB ACCOUNT NUMBER: 0150265526500, NAME: INETS CO LTD</b>
+                                </li>
+                                <li>You can support teachers who volunteer to train these students</li>
+                                <li>You can help us with ideas on how to improve service delivery</li>
+                                <li>You can donate books, notes or past papers to be shared in electronic way</li>
+                                <li>You can sponsor any online session</li>
+                            </ul>
+                            </p>
+                        </div>
                         <!--                        <div class="py-4 border-bottom">
                                                     <h5 class="mb-3">Q: Is privacy completely assured?</h5>
                                                     <p class=" mb-0"><ul><li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
@@ -197,15 +217,16 @@
                         </div>
                     </div>-->
                     <div class="mb-md" id="section_5">
-<!--                        <h4 class="mb-4" >Our Partners</h4>
+                        <h4 class="mb-4" >Our Partners</h4>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">Q: Do you wish to partner with us?</h5>
                             <p class=" mb-0"> If yes, call us or write an email to us so we can work together to bring success
                             <ul>
-                                <li>Office : +255754406004</li>
+                                <li>Office : +255655406004 or +255754406004</li>
+                                <li>Director : +255714825469</li>
                                 <li>Email : support@shulesoft.com</li>
                             </ul></p>
-                        </div>-->
+                        </div>
                         <!--                        <div class="py-4 border-bottom">
                                                     <h5 class="mb-3">Q: Is there a system that tracks my requests?</h5>
                                                     <p class=" mb-0">Yes, ShuleSoft uses a ticket support system that tracks all your requests, click <a href="https://support.shulesoft.com/open.php">here</a> to open a new ticket</p>

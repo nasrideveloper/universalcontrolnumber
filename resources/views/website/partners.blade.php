@@ -47,7 +47,7 @@
                     <h5 class="h3">Intergrate With ShuleSoft</h5>
                        
                        <p>
-                       As an ShuleSoft Partner you get  access to the system and our partner site. We will intergrate with our schools and partners in mind and work together on requirements. 
+                       As a ShuleSoft Partner you will get  access to the system . We will intergrate with our schools and  work together on requirements. 
                        </p>
                     </div>
                 </div>
@@ -56,7 +56,7 @@
         </div>
     </section>
 
-    <section class="slice slice-lg bg-section-secondary">
+    <section class="slice slice-md bg-section-secondary">
         <div class="container">
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
@@ -64,7 +64,7 @@
                     <h5 class="h3">Benefit From Us</h5>
                        
                        <p>
-                       As a ShuleSoft partner you will get access to our partner site and a dedicated support. We’ve brought together a strong technical team to make sure every integration goes smoothly.
+                       As a ShuleSoft partner will provide you a dedicated support and enjoy the benefits of ShuleSoft. We’ve brought together a strong technical team to make sure every intergration goes smoothly.
                        </p>
                    
                     </div>
@@ -101,7 +101,7 @@
     <div class="row d-flex justify-content-center">
         <div class="col-md-10 col-lg-9 col-xl-8">
             <div class="border-0 text-center">
-                <h5 class="font-weight-bold mb-4">Our Partners</h5>
+                <h2 class="font-weight-bold mb-4">Our Partners</h2>
                 <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
                    
                     <div class="carousel-inner">
