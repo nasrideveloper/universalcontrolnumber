@@ -1,0 +1,224 @@
+
+ .btn1 {
+  border: 2px solid black;
+  background-color: white;
+  color: black;
+  padding: 14px 28px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius:50px;
+}
+
+.danger {
+    border-color: #ff9800;
+  color: orange;
+}
+
+.danger:hover {
+  background: #ff9800;
+  color: white;
+}
+.services-column h5 {
+    color: #000000;
+    font-size: 1.5em;
+    margin: .5em 0;
+    font-weight: 600;
+}
+.services-column p {
+    color: #212121;
+    font-size: .9em;
+    line-height: 1.8em;
+    margin: 0;
+}
+.icon {
+    color : #1cbfa2;
+    padding:15px;
+    font-size:40px;
+}
+.wufoo-letter {
+  -webkit-animation: kaboom 5s ease alternate infinite;
+          animation: kaboom 5s ease alternate infinite;
+}
+.wufoo-letter:nth-child(2) {
+  -webkit-animation-delay: 0.1s;
+          animation-delay: 0.1s;
+}
+.wufoo-letter:nth-child(3) {
+  -webkit-animation-delay: 0.2s;
+          animation-delay: 0.2s;
+}
+.wufoo-letter:nth-child(4) {
+  -webkit-animation-delay: 0.3s;
+          animation-delay: 0.3s;
+}
+.wufoo-letter:nth-child(5) {
+  -webkit-animation-delay: 0.4s;
+          animation-delay: 0.4s;
+}
+
+@-webkit-keyframes kaboom {
+  90% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  100% {
+    -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+  }
+}
+
+@keyframes kaboom {
+  90% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+  }
+  100% {
+    -webkit-transform: scale(1.1);
+            transform: scale(1.1);
+  }
+}
+ 
+
+
+
+.buttn {
+ 
+  -webkit-animation: glowing 1500ms infinite;
+  -moz-animation: glowing 1500ms infinite;
+  -o-animation: glowing 1500ms infinite;
+  animation: glowing 1500ms infinite;
+}
+@-webkit-keyframes glowing {
+  0% { background-color: #ffffff; -webkit-box-shadow: 0 0 3px #ffffff; }
+  50% { background-color: #fff; -webkit-box-shadow: 0 0 40px #fff; }
+  100% { background-color: #ffffff; -webkit-box-shadow: 0 0 3px #ffffff; }
+}
+
+@-moz-keyframes glowing {
+  0% { background-color: #ffffff; -moz-box-shadow: 0 0 3px #ffffff; }
+  50% { background-color: #fff; -moz-box-shadow: 0 0 40px #fff; }
+  100% { background-color: #ffffff; -moz-box-shadow: 0 0 3px #ffffff; }
+}
+
+@-o-keyframes glowing {
+  0% { background-color: #ffffff; box-shadow: 0 0 3px #ffffff; }
+  50% { background-color: #fff; box-shadow: 0 0 40px #fff; }
+  100% { background-color: #ffffff; box-shadow: 0 0 3px #ffffff; }
+}
+
+@keyframes glowing {
+  0% { background-color: #ffffff; box-shadow: 0 0 3px #ffffff; }
+  50% { background-color: #fff; box-shadow: 0 0 40px #fff; }
+  100% { background-color: #ffffff; box-shadow: 0 0 3px #ffffff; }
+}
+
+
+.card-main {
+    padding: 50px;
+    border-radius: 10px;
+    margin-top: 50px;
+    margin-bottom: 50px;
+    box-shadow: 0px 4px 8px 0px #283593
+}
+
+.card-0 {
+    color: #fff;
+    background: linear-gradient(
+80deg
+,#1cbfa2 0,#0f9aa8 100%)!important;
+    position: relative;
+    margin-left: 70px;
+    border-radius: 10px;
+    min-height: 312px
+}
+
+.carousel-indicators li {
+    cursor: pointer;
+    border-radius: 50% !important;
+    width: 10px;
+    height: 10px
+}
+
+.profile {
+    color: #000;
+  background-color:#ffffff;
+    position: absolute;
+    left: -70px;
+    top: 17%;
+    border-radius: 8px;
+    border-top-left-radius: 0px;
+    border-bottom-right-radius: 0px
+}
+
+.profile-pic {
+    width: 120px;
+    height: 120px;
+   border-radius: 50%;
+   background-color: #fff;
+}
+
+.partner {
+  width: 120px;
+  height: 120px;
+
+ background-color: #fff;
+}
+
+.open-quotes {
+    margin-left: 0px;
+    margin-top: 0px
+}
+
+.content {
+    margin-left: 150px;
+    margin-right: 80px;
+    margin-top: 0;
+}
+
+.close-quotes {
+    margin-bottom: 0px;
+    margin-right: 60px
+}
+
+@media screen and (max-width: 600px) {
+    .card-main {
+        padding: 50px 10px
+    }
+
+    .card-0 {
+        min-height: 432px
+    }
+
+    .profile {
+        top: 24%
+    }
+
+    .profile-pic {
+        width: 90px;
+        height: 90px
+    }
+
+    .open-quotes {
+        margin-left: 100px
+    }
+
+    .content {
+        margin-left: 120px;
+        margin-right: 50px
+    }
+
+    .close-quotes {
+        margin-right: 30px
+    }
+}
+.banner {
+  background-image: url(../../assets/img/backgrounds/partner.jpg);
+  background-repeat: no-repeat;
+  background-size:cover;
+  background-position: center center;
+  background-attachment: fixed;
+  
+  }
+
+
+

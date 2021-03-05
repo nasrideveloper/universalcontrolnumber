@@ -1,0 +1,80 @@
+<?php
+
+/*
+  |--------------------------------------------------------------------------
+  | Web Routes
+  |--------------------------------------------------------------------------
+  |
+  | Here is where you can register web routes for your application. These
+  | routes are loaded by the RouteServiceProvider within a group which
+  | contains the "web" middleware group. Now create something great!
+  |
+ */
+
+Route::prefix('help')->group(function () {
+    Route::get('/', 'SupportController@index');
+    Route::get('/{pg?}/{tag?}/{id?}', 'SupportController@show');
+});
+
+Route::get('/get_school_lists', function () {
+    if (strlen(request('term')) > 1) {
+        $sql = "SELECT id,upper(name)|| ' '||upper(type)||' - '||upper(region) as name FROM admin.schools 
+			WHERE lower(name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%'
+			LIMIT 10";
+        die(json_encode(DB::select($sql)));
+    }
+});
+Route::get('/get_username', function () {
+    if ((int) request('school') > 0) {
+        $school = DB::table('admin.schools')->where('id',request('school'))->first();
+        if(count($school)==1){
+            echo preg_replace('/[^a-z]/', null, strtolower($school->name));
+            exit;
+        }
+    }
+});
+Route::get('/check_school',function(){
+      $school_id = request('school_id');
+        $admins = DB::table('admin.all_setting')->where('school_id', $school_id)->first();
+        if (count($admins) == 1) {
+            echo '<div class="alert alert-warning">'
+            . 'This School is already using ShuleSoft'
+            . '<br/>'
+            . 'Kindly login to your account in <b><a href="https://' . $admins->schema_name . '.shulesoft.com"></b>' . $admins->schema_name . '.shulesoft.com </a>. For further assistance on how to use your ShuleSoft account  in your school, kindly contact your school number ' . $admins->phone . '  to register to teach you how to use ShuleSoft.'
+            . ' Thanks</div>'
+            . '<p><b><a href="https://' . $admins->schema_name . '.shulesoft.com">Click here to Login in ' . $admins->sname . ' ShuleSoft account </a></b></p>';
+        }
+});
+
+Route::get('/get_location_lists', function () {
+    if (strlen(request('term')) > 1) {
+        $sql = "SELECT distinct upper(ward)|| ' '||upper(district)||' - '||upper(region) as location FROM admin.schools 
+			WHERE lower(ward) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%'
+			LIMIT 10";
+        die(json_encode(DB::select($sql)));
+    }
+});
+
+Route::post('join-now', 'SupportController@add_new_school');
+
+Route::get('download-brochure', 'SupportController@download_brochure');
+
+Route::get('agreement-form', 'SupportController@download_agreement_form');
+
+Route::get('/{page}', function ($data) {
+    return view('website.' . $data);
+});
+//
+
+
+Route::get('/', function () {
+    return view('website.website');
+});
+Route::post('contact-us', 'SupportController@contact_us');
+Route::post('demo-request', 'SupportController@demo_request');
+Route::post('join_now_request', 'SupportController@join_now_request');
+Route::post('register', 'SupportController@register');
+
+
+
+
