@@ -361,52 +361,88 @@
                 </div>
 
             </div>
-            <div class="container-fluid px-2 px-md-4 py-5 mx-auto">
-    <div class="row d-flex justify-content-center">
-        <div class="col-md-10 col-lg-9 col-xl-8">
-            <div class="border-0 text-center">
-                <h5 class="font-weight-bold mb-4">Why Schools Love ShuleSoft  System?</h5>
-                <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-                    <ol class="carousel-indicators">
-                        <li data-target="#carouselExampleIndicators" data-slide-to="0"></li>
-                        <li data-target="#carouselExampleIndicators" data-slide-to="1" class="active"></li>
-                        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-                    </ol>
-                    <div class="carousel-inner">
-                        <div class="carousel-item">
-                            <div class="card border-0 card-0">
-                                <div class="text-center py-3 px-4"> <img src="template/assets/img/schools/stfrancis.png" class="img-fluid profile-pic"> </div>
-                                <h6>Madam Mecry</h6> <small>St.Francis Girls Secondary School</small>
-                               
-                                <p class="content mb-0 justify-content-around"> <span class="fas fa-quote-left p-2"></span>ShuleSoft is an all in one school management software. You have got everything in it. It manages accounts, Exams, fees collection,Attendances and so much more. <span class="fas fa-quote-right p-2"></span> </p> 
-                               
-                                
-                            </div>
-                        </div>
-                        <div class="carousel-item active">
-                            <div class="card border-0 card-0">
-                            <div class="text-center py-3 px-4"> <img src="template/assets/img/schools/canossa.png" class="img-fluid profile-pic"> </div>
-                                <h6>Sister Irene</h6> <small>Cannossa Secondary School</small>
-                             
-                                <p class="content mb-0 justify-content-center">   <span class="fas fa-quote-left p-2"></span> ShuleSoft has simplified our academic procedures  and communication between the school community thereby saving our valuable time as well as paper <span class="fas fa-quote-right p-2"></span> </p> 
-                                    
-                            </div>
-                        </div>
-                        <div class="carousel-item">
-                            <div class="card border-0 card-0">
-                            <div class="text-center py-3 px-4"> <img src="template/assets/img/schools/atlasschools.png" class="img-fluid profile-pic"> </div>
-                                <h6>Sir Efatha</h6> <small>Atlas Secondary School</small>
-                              
-                                <p class="content mb-0 justify-content-center">  <span class="fas fa-quote-left p-2"></span>This system is a great success for us. Thank you Team ShuleSoft for making us successful! <span class="fas fa-quote-right p-2"></span> </p> 
-                                
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+
+
+
+            <div class="testimonial3 py-5 bg-light">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 text-center">
+        <h4 class="mb-3">Why Schools Love ShuleSoft  System?</h4>
+
+      </div>
     </div>
+    <!-- Row  -->
+    <div class="owl-carousel owl-theme testi3 mt-4">
+      <!-- item -->
+      <div class="item">
+        <div class="card card-shadow border-0 mb-4">
+          <div class="card-body">
+            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <div class="d-block d-md-flex align-items-center">
+              <span class="thumb-img"><img src="template/assets/img/schools/stfrancis.png" alt="wrapkit" class="rounded-circle"/></span>
+              <div class="ml-3">
+                <h6 class="mb-0 customer">Madam Mecry</h6>
+              
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- item -->
+      <!-- item -->
+      <div class="item">
+        <div class="card card-shadow border-0 mb-4">
+          <div class="card-body">
+            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <div class="d-block d-md-flex align-items-center">
+              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/2.jpg" alt="wrapkit" class="rounded-circle"/></span>
+              <div class="ml-3">
+                <h6 class="mb-0 customer">Madam Mecry</h6>
+              
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- item -->
+      <!-- item -->
+      <div class="item">
+        <div class="card card-shadow border-0 mb-4">
+          <div class="card-body">
+            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <div class="d-block d-md-flex align-items-center">
+              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/3.jpg" alt="wrapkit" class="rounded-circle"/></span>
+              <div class="ml-3">
+                <h6 class="mb-0 customer">Limpsy adam</h6>
+               
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- item -->
+      <!-- item -->
+      <div class="item">
+        <div class="card card-shadow border-0 mb-4">
+          <div class="card-body">
+            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <div class="d-flex no-block align-items-center">
+              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/1.jpg" alt="wrapkit" class="rounded-circle"/></span>
+              <div class="ml-3">
+                <h6 class="mb-0 customer">Michelle Anderson</h6>
+           
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- item -->
+    </div>
+  </div>
 </div>
+
+   
             <div class="container border-left border-right ">
                 <div class="row">
                     <?php
@@ -451,6 +487,30 @@
                 </div>
             </div>
         </section>
+
+
+
+        <script>
+
+
+$('.testi3').owlCarousel({
+  loop: true,
+  margin: 30,
+  nav: false,
+  dots: true,
+  autoplay: true,
+  responsiveClass: true,
+  responsive: {
+    0: {
+      items: 1,
+      nav: false
+    },
+    1024: {
+      items: 3
+    }
+  }
+})
+        </script>
 @endsection
 
 

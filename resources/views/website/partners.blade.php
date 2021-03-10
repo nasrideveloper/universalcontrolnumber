@@ -11,7 +11,7 @@
 
 
 <main>
-    <section class="slice pb-50 banner" >
+    <section class="slice pb-50 bg-gradient-primary" >
    
         <div class="container pt-lg pb-xl-md">
             <div class="row">
