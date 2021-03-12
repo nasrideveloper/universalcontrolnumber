@@ -44,7 +44,7 @@
           <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
           <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">Release of WhatsApp and Telegram Bot on ShuleSoft</a></h5>
           <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis amet nisi pariatur, aliquid omnis totam fuga facilis libero excepturi aspernatur unde qui? Laboriosam dolor eveniet non neque adipisci architecto cumque.</p>
-          <a href="readmore"> <span class="btn1 danger">Read More</span></a>
+          <a href="morepress"> <span class="btn1 danger">Read More</span></a>
         </div>
       </div>
       <!-- Column -->
@@ -54,7 +54,7 @@
           <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
           <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">New the System can be used by Colleges and University</a></h5>
           <p class="mt-3">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ratione obcaecati quam consequatur itaque molestiae cumque ullam eligendi, sapiente autem et excepturi. Delectus sunt ad minus. Deleniti dolores id perspiciatis ipsa?</p>
-          <a href="#"> <span class="btn1 danger">Read More</span></a>
+          <a href="morepress"> <span class="btn1 danger">Read More</span></a>
         </div>
       </div>
       <!-- Column -->
@@ -64,7 +64,7 @@
           <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
           <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">Televesion Media Visit HQ</a></h5>
           <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam id quis, vel necessitatibus saepe iste doloremque aut quia dolor, dolore, magni voluptatem. Optio quas nam rerum voluptate. Ex, nesciunt id.</p>
-          <a href="#"> <span class="btn1 danger">Read More</span></a>
+          <a href="morepress"> <span class="btn1 danger">Read More</span></a>
         </div>
       </div>
     </div>

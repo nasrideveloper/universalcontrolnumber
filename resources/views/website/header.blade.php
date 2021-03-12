@@ -208,10 +208,10 @@
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Resources<i class="fas fa-caret-down px-2" ></i></a>
                         <div class="dropdown-menu dropdown-menu-single mt-1">
                          
-                            <a href="https://blog.shulesoft.com" class="dropdown-item"><i class="fa fa-file-edit" style="color:#1cbfa2;"></i>News</a>
+                            <!-- <a href="https://blog.shulesoft.com" class="dropdown-item"><i class="fa fa-file-edit" style="color:#1cbfa2;"></i>News</a> -->
                           
                             <a href="https://forum.shulesoft.com" class="dropdown-item"><i class="fa fa-users" style="color:#1cbfa2;"></i>Community</a>
-                            <a href="events" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a>
+                            <!-- <a href="events" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a> -->
                             <a href="partners" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
@@ -225,9 +225,9 @@
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Company<i class="fas fa-caret-down px-2" ></i></a>
                         <div class="dropdown-menu dropdown-menu-single mt-1">
-                            <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a>
+                            <!-- <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a> -->
                             
-                            <a href="press" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
+                            <!-- <a href="press" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a> -->
                             <a href="http://bit.do/shulesoft_career" class="dropdown-item"><i class="fa fa-chart-line" style="color:#1cbfa2;"></i>Career</a>
                             <a href="{{url('contact-us')}}" class="dropdown-item"><i class="fa fa-envelope" style="color:#1cbfa2;"></i>Contact</a>
                             <a href="{{url('privacy')}}" class="dropdown-item"><i class="fa fa-lock" style="color:#1cbfa2;"></i>Privacy</a>

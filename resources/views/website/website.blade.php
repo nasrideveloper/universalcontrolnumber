@@ -154,7 +154,7 @@
                             </div>
                             <div class="px-4 pb-5 text-center">
                                 <p class="btn btn-sm btn-secondary btn-circle">24/7 Support</p>
-                                <p class="mt-4 text-white">With multiple means of support (WhatsApp bot, SMS, calls and on site), we support schools, parents and partners that use ShuleSoft </p>
+                                <p class="mt-4 text-white">With multiple means of support (WhatsApp bot,Telegram bot, SMS, calls and on site), we support schools, parents and partners that use ShuleSoft </p>
                             </div>
                         </div>
                     </div>
@@ -179,7 +179,7 @@
                 <span class="badge badge-lg badge-success badge-pill">Why ShuleSoft?</span>
                 <h3 class="mt-4 text-white">The benefits <strong class="font-weight-700">of using ShuleSoft</strong></h3>
                 <div class="text-left mt-4 text-white">
-                    <p class="lead lh-180">ShuleSoft has a number of benefits to the school using it that in turn leads to growth, improved performance and attaining school goals and objectives</p>
+                    <p class="lead lh-180">ShuleSoft has a number of benefits to the school using it that in turn leads to growth, improved performance and attaining school goals and objectives.</p>
                 </div>
             </div>
   </div>
@@ -194,7 +194,7 @@
                                     <h5 class="font-weight-bold">Organization of school information</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">With ShuleSoft, all of your school information is organized into one place where you can easily access it, analyze and make a quick decision</p>
+                            <p class="mt-4">With ShuleSoft, all of your school information is organized into one place where you can easily access it, analyze and make a quick decision.</p>
                         </div>
                     </div>
     </div>
@@ -209,7 +209,7 @@
                                     <h5 class="font-weight-bold">Effective Financial Management</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">ShuleSoft automates school fees collection, allow easily creation of fee structure, generate school invoices, record revenue/expenses and easily generate financial statements</p>
+                            <p class="mt-4">ShuleSoft automates school fees collection, allow easily creation of fee structure, generation of school invoices, record revenue/expenses and financial statements.</p>
                         </div>
                     </div>
     </div>
@@ -228,7 +228,7 @@
                                     <h5 class="font-weight-bold">Streamline Communication</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">All School information can reach parents and other stakeholders easily via inbuilt SMS/Email communication, web portal, and mobile app where each user can login</p>
+                            <p class="mt-4">All School information can reach parents and other stakeholders easily via inbuilt SMS/Email communication, web portal, and mobile app where each user can access it.</p>
                         </div>
                     </div>
                 </div>
@@ -244,7 +244,7 @@
                                     <h5 class="font-weight-bold">Improvement of school's academic performance</h5>
                                 </div>
                             </div>
-                            <p class="mt-4" style="font-size:13px;">With Few clicks, ShuleSoft generates academic reports including student report cards,  performance evaluation graphs, statistical analysis and much more. We save teachers time, helping them focus more on teaching</p>
+                            <p class="mt-4" style="font-size:13px;">With Few clicks, ShuleSoft generates academic reports including student report cards,  performance evaluation graphs, statistical analysis and much more. We save teachers time, helping them focus more on teaching.</p>
                         </div>
                     </div>
     </div>
@@ -259,7 +259,7 @@
                                     <h5 class="font-weight-bold">Improved Accountability and Transparency</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">ShuleSoft provides a transparent working processes. All reports and statistics are easily generated that leads to efficient and accountable staff.</p>
+                            <p class="mt-4">ShuleSoft provides a transparent working processes. All reports and statistics are easily generated which leads to efficient and accountable staff.</p>
                         </div>
                     </div>
     </div>
@@ -308,10 +308,10 @@
                     <div class="col-lg-6">
                     <h5 class="h3">Accept Banks and Mobile Money Payments</h5>
                         <p class="lead my-4">
-                        It's even easier now with ShuleSoft, pay for fees wherever you are. Get an instant notification of your payment. If you're a school, check payment reports to see real time payments of fees
+                        It's even easier now with ShuleSoft, pay for fees wherever you are. Get an instant notification of your payment, For  schools, check payment reports to see real time payments of fees.
                         </p>
                         <p class="lead my-4">
-                        ShuleSoft works so well and maximizes savings.If you want your school to start using ShuleSoft<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a>
+                        ShuleSoft works so well and maximizes your savings,If you want your school to start using ShuleSoft.<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a>
                         </p>
                         
                            
@@ -357,14 +357,14 @@
                 <!--You minus to give you a corres answer of more than-->
                 <h3 class="h3">More than <b><?=$total_schools-1?>+</b>  schools are Loyal clients to ShuleSoft</h3>
                 <div class="fluid-paragraph text-center mt-4">
-                    <p class="lead lh-180">Our clients are a huge part of what we do, we remain loyal to them, supporting every of their step, this makes them truly loyal to our system and services. </p>
+                    <p class="lead lh-180">Our clients are a huge part of what we do as they want the best for their school. </p>
                 </div>
 
             </div>
 
 
 
-            <div class="testimonial3 py-5 bg-light">
+            <!-- <div class="testimonial3 py-5 bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 text-center">
@@ -372,9 +372,9 @@
 
       </div>
     </div>
-    <!-- Row  -->
+  
     <div class="owl-carousel owl-theme testi3 mt-4">
-      <!-- item -->
+     
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
@@ -389,8 +389,7 @@
           </div>
         </div>
       </div>
-      <!-- item -->
-      <!-- item -->
+      
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
@@ -405,8 +404,7 @@
           </div>
         </div>
       </div>
-      <!-- item -->
-      <!-- item -->
+    
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
@@ -421,8 +419,7 @@
           </div>
         </div>
       </div>
-      <!-- item -->
-      <!-- item -->
+     
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
@@ -437,12 +434,12 @@
           </div>
         </div>
       </div>
-      <!-- item -->
+    
     </div>
   </div>
 </div>
 
-   
+    -->
             <div class="container border-left border-right ">
                 <div class="row">
                     <?php
