@@ -364,7 +364,7 @@
 
 
 
-            <!-- <div class="testimonial3 py-5 bg-light">
+            <div class="testimonial3 py-5 bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 text-center">
@@ -439,7 +439,7 @@
   </div>
 </div>
 
-    -->
+   
             <div class="container border-left border-right ">
                 <div class="row">
                     <?php
