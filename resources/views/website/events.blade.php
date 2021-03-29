@@ -53,74 +53,40 @@
     <!-- Row  -->
     <div class="row mt-4">
       <!-- Column -->
+      <?php
+          $events = \App\Model\Events::where('category', 'event')->orderBy('id', 'DESC')->get();
+          if(count($events)){
+          foreach($events as $event){
+      ?>
       <div class="col-md-4">
-          <a href="readmore">
+      <a href="<?=url('readmore/'.$event->id )?>">
           <div class="card b-h-box position-relative font-14 border-0 mb-4">
-          <img class="card-img" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img9.jpg" alt="Card image">
-          <div class="card-img-overlay overflow-hidden">
-						<div class="d-flex align-items-center">
-								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">NMB HQ Training</span>
-								<div class="ml-2">
-									<span class="ml-2">Feb 18, 2018</span>
-								</div>
-						</div>
-            <h5 class="card-title my-3 font-weight-normal">ShuleSoft Experts Training with NMB </h5>
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod...</p>
-          </div>
-        </div>
-          </a>
-       
-      </div>
-      <!-- Column -->
-      <!-- Column -->
-      <div class="col-md-4">
-          <a href="readmore">
-          <div class="card b-h-box position-relative font-14 border-0 mb-4">
-          <img class="card-img" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img10.jpg" alt="Card image">
+          <img class="card-img" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
           <div class="card-img-overlay overflow-hidden">
             <div class="d-flex align-items-center">
 								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
-								<div class="ml-2">
-									<span class="ml-2">Feb 18, 2018</span>
+                <div class="ml-2">
+									<span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
 								</div>
 						</div>
-            <h5 class="card-title my-3 font-weight-normal">Are you an accountant don't miss it</h5>
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod...</p>
+            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
+            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
           </div>
         </div>   
           </a>
-        
       </div>
       <!-- Column -->
-      <!-- Column -->
-      <div class="col-md-4">
-          <a href="readmore">
-          <div class="card b-h-box position-relative font-14 border-0 mb-4">
-          <img class="card-img" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img11.jpg" alt="Card image">
-          <div class="card-img-overlay overflow-hidden">
-            <div class="d-flex align-items-center">
-								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">ShuleSoft in Arusha</span>
-								<div class="ml-2">
-									<span class="ml-2">Feb 18, 2018</span>
-								</div>
-						</div>
-            <h5 class="card-title my-3 font-weight-normal">We will be at Arusha</h5>
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod...</p>
-          </div>
-        </div>
-          </a>
-      
-      </div>
-      <!-- Column -->
+
+      <?php
+       } 
+    }
+    ?>
+ 
     </div>
   </div>
 </div>
     </section>
 
-
-   
-   
-   
 </main>
 
               
