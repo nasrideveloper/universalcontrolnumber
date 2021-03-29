@@ -250,7 +250,7 @@
                     <h5 class="h3 text-warning">User Management</h5>
                        
                        <p>
-                       Every User tend to access the system according to their roles and group defined in the system . 
+                       Find and store information on users in seconds using the intuitive designs and lightning-fast response time of ShuleSoft.Every User tend to access the system according to their roles and group defined in the system . 
                        </p>
                    
                     </div>

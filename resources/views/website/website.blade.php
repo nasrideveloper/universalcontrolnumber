@@ -269,7 +269,7 @@
 </div>
 </section>
 
-        <section class="slice pb-4 bg-gradient-dark ">
+        <!-- <section class="slice pb-4 bg-gradient-dark ">
             <div class="row">
                 <div class="col-12 text-center">
                     <h1 class="text-white strong-600">We address every school's challenges</h1>
@@ -294,7 +294,7 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
 
 
         <section class="slice slice-lg">

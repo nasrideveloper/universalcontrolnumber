@@ -39,6 +39,8 @@
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" />
        
         <link type="text/css" href="{{url('template/assets/css/style.css')}}" rel="stylesheet" async>
+     
+                  
    
        
         <script type="text/javascript">
@@ -176,9 +178,7 @@
                 </div>
             </div>
 
-            <!-- Main navbar -->
-    
-
+         
             <nav class="navbar  navbar-expand-lg navbar-fixed-top  navbar-dark bg-dark" id="navbar-main">
                 <div class="container">
                     <a class="navbar-brand mr-lg-5" href="{{url('')}}">
@@ -204,6 +204,9 @@
                                                 </li>-->
                             
                              <li>
+                             <li class="nav-item">
+                                <a href="modules" class="nav-link">Features</a>
+                            </li>
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Resources<i class="fas fa-caret-down px-2" ></i></a>
                         <div class="dropdown-menu dropdown-menu-single mt-1">
@@ -225,9 +228,9 @@
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Company<i class="fas fa-caret-down px-2" ></i></a>
                         <div class="dropdown-menu dropdown-menu-single mt-1">
-                            <!-- <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a> -->
+                            <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a>
                             
-                            <!-- <a href="press" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a> -->
+                            <a href="press" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
                             <a href="http://bit.do/shulesoft_career" class="dropdown-item"><i class="fa fa-chart-line" style="color:#1cbfa2;"></i>Career</a>
                             <a href="{{url('contact-us')}}" class="dropdown-item"><i class="fa fa-envelope" style="color:#1cbfa2;"></i>Contact</a>
                             <a href="{{url('privacy')}}" class="dropdown-item"><i class="fa fa-lock" style="color:#1cbfa2;"></i>Privacy</a>
