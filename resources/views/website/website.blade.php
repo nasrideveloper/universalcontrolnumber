@@ -364,7 +364,7 @@
 
 
 
-            <!-- <div class="testimonial3 py-5 bg-light">
+          <!--    <div class="testimonial3 py-5 bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 text-center">
@@ -373,8 +373,8 @@
       </div>
     </div>
   
-    <div class="owl-carousel owl-theme testi3 mt-4">
-     
+   <div class="owl-carousel owl-theme testi3 mt-4">
+    foreach($schools_details as $school_details)
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
@@ -389,57 +389,13 @@
           </div>
         </div>
       </div>
-      
-      <div class="item">
-        <div class="card card-shadow border-0 mb-4">
-          <div class="card-body">
-            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
-            <div class="d-block d-md-flex align-items-center">
-              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/2.jpg" alt="wrapkit" class="rounded-circle"/></span>
-              <div class="ml-3">
-                <h6 class="mb-0 customer">Madam Mecry</h6>
-              
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    
-      <div class="item">
-        <div class="card card-shadow border-0 mb-4">
-          <div class="card-body">
-            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
-            <div class="d-block d-md-flex align-items-center">
-              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/3.jpg" alt="wrapkit" class="rounded-circle"/></span>
-              <div class="ml-3">
-                <h6 class="mb-0 customer">Limpsy adam</h6>
-               
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-     
-      <div class="item">
-        <div class="card card-shadow border-0 mb-4">
-          <div class="card-body">
-            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
-            <div class="d-flex no-block align-items-center">
-              <span class="thumb-img"><img src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/testimonial/1.jpg" alt="wrapkit" class="rounded-circle"/></span>
-              <div class="ml-3">
-                <h6 class="mb-0 customer">Michelle Anderson</h6>
-           
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      endforeach
     
     </div>
   </div>
-</div>
+</div> -->
 
-    -->
+   
             <div class="container border-left border-right ">
                 <div class="row">
                     <?php
