@@ -325,7 +325,10 @@
                                 <select class="form-control select2" name="location">
                                     <option></option>
                                     <?php
-                                    $schools = DB::select("select distinct ward||' - '||district||' - '||region as location from admin.schools");
+                                    $schools = DB::select("
+                                    select distinct a.name||' - '||b.name||' - '||c.name as location from admin.wards a, admin.districts b, admin.regions c
+	where a.district_id=b.id and b.region_id=c.id
+                                    ");
                                     foreach ($schools as $school) {
                                         ?>
                                         <option value="<?= $school->location ?>"><?= $school->location ?></option>
