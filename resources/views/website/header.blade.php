@@ -18,6 +18,26 @@
         crossorigin="anonymous"></script>
         <script src="https://code.jquery.com/jquery-2.x-git.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.js" integrity="sha512-gY25nC63ddE0LcLPhxUJGFxa2GoIyA5FLym4UJqHDEMHjp8RET6Zn/SHo1sltt3WuVtqfyxECP38/daUc/WVEA==" crossorigin="anonymous"></script>
+         <!-- Core -->
+   
+    <script src="{{url('template/assets/vendor/popper/popper.min.js')}}"></script>
+    <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}"></script>
+    <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}"></script>
+   <!-- Page plugins -->
+   <script src="{{url('template/assets/vendor/typed/typed.min.js')}}"></script>
+
+    <!-- Page plugins -->
+    <script src="{{url('template/assets/vendor/swiper/js/swiper.min.js')}}"></script>
+    <script src="{{url('template/assets/vendor/viewportchecker/viewportchecker.min.js')}}"></script>
+    <script src="{{url('template/assets/vendor/count-to/count-to.min.js')}}" type="text/javascript"></script>
+
+
+    <!-- Theme JS -->
+    <script src="{{url('template/assets/js/theme.min.js')}}"></script>
+        
+        
+        
+        
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com/css?family=Nunito:300,400,600,700,800" rel="stylesheet">
 
@@ -28,6 +48,7 @@
 
         <link type="text/css" href="{{url('template/assets/vendor/fancybox/css/jquery.fancybox.min.css')}}" defer rel="stylesheet">
         <link rel="stylesheet" href="{{url('template/assets/vendor/animate/animate.min.css')}}" async>
+        <link type="text/css" href="{{url('template/assets/vendor/swiper/css/swiper.min.css')}}" async rel="stylesheet">
         <link type="text/css" href="{{url('template/assets/vendor/highlight/css/highlight.min.css')}}" async rel="stylesheet">
         <link type="text/css" href="{{url('template/assets/vendor/highlight/css/styles/atom-one-dark.css')}}" async rel="stylesheet">
 
@@ -56,130 +77,11 @@
 
 
         <header class="header-transparent" id="header-main">
-
-            <!-- Search -->
-            <div id="search-main" class="navbar-search">
-                <div class="container">
-                    <!-- Search form -->
-                    <form class="navbar-search-form" role="form">
-                        <div class="form-group">
-                            <div class="input-group input-group-transparent">
-                                <div class="input-group-prepend">
-                                    <span class="input-group-text"><i class="far fa-search"></i></span>
-                                </div>
-                                <input type="text" class="form-control" placeholder="Type and hit enter ...">
-                            </div>
-                        </div>
-                    </form>
-                    <div class="navbar-search-suggestions">
-                        <h6>Search Suggestions</h6>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <ul class="list-unstyled mb-0">
-                                    <li>
-                                        <a class="list-link" href="#">
-                                            <i class="far fa-search"></i>
-                                            <span>support</span> in Exam reports
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="list-link" href="#">
-                                            <i class="far fa-search"></i>
-                                            <span>marking</span> in Student marks
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="list-link" href="#">
-                                            <i class="far fa-search"></i>
-                                            <span>make payment</span> in Parents
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="list-link" href="#">
-                                            <i class="far fa-search"></i>
-                                            <span>creating invoices</span> in Accounts
-                                        </a>
-                                    </li>
-                                    <li>
-                                        <a class="list-link" href="#">
-                                            <i class="far fa-search"></i>
-                                            <span>how to clear payments</span> in Accounts
-                                        </a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-
-            <!-- Topbar -->
-            <div id="navbar-top-main" class="navbar-top  navbar-dark bg-dark border-bottom">
-                <div class="container">
-                    <div class="navbar-nav align-items-center">
-                        <div class="d-none d-lg-inline-block">
-        <!--                    <span class="navbar-text mr-3">ShuleSoft</span>-->
-                        </div>
-                        <div>
-                            <ul class="nav">
-                                <li class="nav-item dropdown ml-lg-2 dropdown-animate" data-toggle="hover">
-                                    <a class="nav-link px-0" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                        <img alt="Image placeholder" src="{{url('template/assets/img/icons/flags/us.svg')}}">
-                                        <span class="d-none d-lg-inline-block">English</span>
-                                        <span class="d-lg-none">EN</span>
-                                    </a>
-                                    <!-- <div class="dropdown-menu dropdown-menu-sm dropdown-menu-arrow">
-                                         <a href="#" class="dropdown-item">
-                                             <img alt="Image placeholder" src="{{url('template/assets/img/icons/flags/tz.svg')}}">Swahili</a>
-                                     </div>-->
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="row">
-                            <div class="col-lg-6 col-sm-0"></div>
-                            <div class="col-lg-3 col-sm-12 col-md-12">
-
-                                <?php
-                                if (strlen(request('source') > 2) && sha1(request('source')) == request('token')) {
-                                    ?>
-                                    <div class="d-none d-lg-inline-block alert alert-warning">
-
-                                        <span class="badge badge-warning">School Name <b><?= request('source') ?></b> is not Registered. Kindly contact ShuleSoft Team</span>
-                                    </div>
-                                <?php } else { ?>
-                                    <!-- <div class="d-none d-lg-inline-block">
-
-                                        <a href="{{url('digital')}}"><span class="badge badge-warning">ShuleSoft Digital Learning Solution & COVID-19 Response</span></a>
-                                    </div> -->
-                                <?php } ?>
-                            </div>
-                            <div class="col-lg-3 col-sm-0"></div>
-                        </div>
-                        <div class="ml-auto">
-                            <ul class="nav">
-                                <!-- <li class="nav-item ">
-                                    <a class="nav-link " href="{{url('support')}}">ShuleSupport</a>
-                                </li> -->
-                                <li class="nav-item">
-                                <a class="nav-link " href="{{url('contact-us')}}" >
-                                <button class="btn btn-outline-white my-2 my-sm-0">Contact Us</button></a>
-                            </li>
-                                <!-- <li class="nav-item">
-                                     <a href="#" class="nav-link" data-action="search-open" data-target="#search-main"><i class="far fa-search"></i></a>
-                                 </li>-->
-                                <!-- <li class="nav-item">
-                                     <a class="nav-link" href="#our-clients"><i class="far fa-user-circle"></i> Login</a>
-                                 </li>-->
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+            <!-- Navbar -->
          
-            <nav class="navbar  navbar-expand-lg navbar-fixed-top  navbar-dark bg-dark" id="navbar-main">
+
+            <nav class="navbar navbar-main navbar-expand-lg navbar-fixed-top navbar-transparent navbar-dark bg-dark" id="navbar-main">
+
                 <div class="container">
                     <a class="navbar-brand mr-lg-5" href="{{url('')}}">
                         <img alt="Image placeholder" src="{{url('template/assets/img/brand/white.png')}}" style="height: 50px;">
@@ -190,26 +92,17 @@
                     </button>
 
                     <div class="collapse navbar-collapse" id="navbar-main-collapse">
-                        <ul class="navbar-nav align-items-lg-center">
-           
-                        </ul>
+                    
              
                         <ul class="navbar-nav align-items-lg-center ml-lg-auto">
-                            <!-- <li class="nav-item">
-                                <a class="nav-link" href="{{url('faq')}}">FAQ</a>
-                            </li> -->
-                            
-                            <!--                    <li class="nav-item">
-                                                    <a href="{{url('demo-request')}}" class="nav-link">Public Relations</a>
-                                                </li>-->
-                            
-                             <li>
+                           
+                           
                              <li class="nav-item">
                                 <a href="modules" class="nav-link">Features</a>
                             </li>
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Resources<i class="fas fa-caret-down px-2" ></i></a>
-                        <div class="dropdown-menu dropdown-menu-single mt-1">
+                        <div class="dropdown-menu dropdown-menu-single dropdown-menu-arrow mt-1">
                          
                             <!-- <a href="https://blog.shulesoft.com" class="dropdown-item"><i class="fa fa-file-edit" style="color:#1cbfa2;"></i>News</a> -->
                           
@@ -227,7 +120,7 @@
                             <li>
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                             <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Company<i class="fas fa-caret-down px-2" ></i></a>
-                        <div class="dropdown-menu dropdown-menu-single mt-1">
+                        <div class="dropdown-menu dropdown-menu-single dropdown-menu-arrow mt-1">
                             <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a>
                             <a href="{{ url('press') }}" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
                             <a href="http://bit.do/shulesoft_career" class="dropdown-item"><i class="fa fa-chart-line" style="color:#1cbfa2;"></i>Career</a>
@@ -238,9 +131,9 @@
                     </li>
 
                             </li>
-                            <!-- <li class="nav-item">
-                                <a href="live-study" class="btn btn-sm btn-warning btn-circle"> Live Study</a>
-                            </li> -->
+                            <li class="nav-item">
+                            <a href="{{url('contact-us')}}" class="nav-link">Contact</a>
+                            </li>
                             <li class="nav-item">
                                 <a href="join-now" class="btn btn-sm btn-light btn-circle">Join ShuleSoft (only Schools)</a>
                             </li>

@@ -51,12 +51,37 @@
     ?>
 
     <main>
+        
     <section class="section-rotate">
         <div class="section-inner bg-gradient-primary"></div>
         <!--Illustration -->
         <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block">
-            <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
-           
+            <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
+            -->
+            <div class="frame-laptop swiper-js-container">
+                                <img alt="Image placeholder" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
+                                <div class="frame-inner">
+                                    <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
+                                        <div class="swiper-wrapper">
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                    <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website.png">
+                                                </div>
+                                            </div>
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website2.png">
+                                                </div>
+                                            </div>
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website3.png">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
         </div>
         <!-- SVG shapes background -->
         <div class="bg-absolute-cover bg-size--contain d-flex align-items-center">
@@ -161,7 +186,7 @@
                 </div>
             </div>
              <div class="text-center mt-5">
-  <h2>Eliminate the Paperwork from your Organisation</h2>
+  <h2>Eliminate the Paperwork from your Organization</h2>
   <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/system.svg" class="img-saturate lozad py-5 img-fluid" style="width: 300px;">
                 <p><strong class="text-primary"></strong> Our clients and users enjoy the system that minimize their expenses , If you want your school to start using ShuleSoft<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a> </p>
             </div>
@@ -343,7 +368,7 @@
                     </div>
                     <div class="col-lg-6">
                         
-                            <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/laptop.svg" class="img-saturate lozad img-fluid" style="width: 600px;">
+                            <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-saturate lozad img-fluid" style="width: 600px;">
                             
                     </div>
                 </div>
