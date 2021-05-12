@@ -24,21 +24,7 @@
     <section class="slice">
         <div class="container">
             <div class="row row-grid">
-                <div class="col-lg-3">
-
-                    <div class="card" data-toggle="sticky" data-sticky-offset="100" data-negative-margin=".card-profile-cover">
-                        <div class="pr-md-4 card-body">
-                            <span class="badge badge-lg badge-success opacity-8 text-uppercase ls-1 font-weight-600 mb-3">Learn More</span>
-<!--                            <p class="lead my-4">If you agree to use ShuleSoft as a school, please download the agreement form below, sign it and then send directly to <a href="mailto:sales@shulesoft.com">sales@shulesoft.com</a></p>-->
-                            <p class="lead my-4">ShuleSoft Digital Learning can be activated for few minutes after registration. In case you need any clarification about sales, kindly send your request directly to <a href="mailto:sales@shulesoft.com">sales@shulesoft.com</a></p>
-                            <div>
-                                <!--<a class="btn btn-sm btn-primary btn-block" href="<?= url('agreement-form') ?>">Agreement form <i class="fas fa-cloud-download"></i></a>-->
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
+               
                 <div class="col-lg-9">
                     <!-- Change avatar -->
 
@@ -225,7 +211,7 @@
                                             <div class="col-lg-2">  <b style="font-size: 2.4em;"> https://</b> </div>
                                             <div id="col-lg-6">
                                                 <input style="max-width: 13em;
-                                                       resize: none" class="form-control " id="school_username" name="username" type="text" placeholder="school name" value=""  required="" onkeyup="validateForm()"> 
+                                                       resize: none;border:none" class="form-control " id="school_username" name="username" type="text" placeholder="school name" value=""  required="" onkeyup="validateForm()"> 
 
                                             </div>
                                             <div id="col-lg-4">

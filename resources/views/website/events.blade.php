@@ -46,7 +46,7 @@
       <!-- Column -->
       <div class="col-md-8 text-center">
         <h3 class="mb-3">Latest from ShuleSoft</h3>
-        <h6 class="subtitle font-weight-normal">You can relay on our amazing features list and also our customer services will be great experience for you without doubt</h6>
+        <h6 class="subtitle font-weight-normal">See the latest events in ShuleSoft</h6>
       </div>
       <!-- Column -->
     </div>
