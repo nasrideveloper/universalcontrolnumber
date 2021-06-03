@@ -94,8 +94,7 @@
                     <h5 class="h3 text-success">Academics</h5>
                        
                        <p>
-                       A complete set of modules to support the foundation of your school academics, right from managing exams, school reporting through to timetable management. Giving your staff the right tools to efficiently do their job
-                       and give them more time to focus on students
+                       A complete set of modules to support the foundation of your school academics, right from managing exams, the school reporting through to timetable management. Giving your staff the right tools to efficiently do their job and give them more time to focus on students.
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="academic" >
                                 Learn More</a>
@@ -114,7 +113,7 @@
                     <h5 class="h3 text-warning">Professional Accounting</h5>
                        
                        <p>
-                       Every schools’ accountants  requires comprehensive systems to support the practice of effectively managing money and budgets to support the schools’ long-term financial strategy. Our account modules  support these important financial tasks giving your accountant  the best tools to align with the school’s strategic plan to help you minimize your expense and gain more revenue
+                       Every schools’ accountants require comprehensive systems to support the practice of effectively managing money and budgets to support the schools’ long-term financial strategy. Our account modules support these important financial tasks, giving your accountant the best tools to align with the school’s strategic plan to help you minimize your expense and gain more revenue.
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="account management" >
                                 Learn More</a>
@@ -236,7 +235,7 @@
                     <h5 class="h3 text-primary">Free SMS and Emails Communication</h5>
                        
                        <p>
-                       Any  great school want  successful implementation of the right communication channels to inform students, parents and teachers.ShuleSoft gives your entire school community the right information at the right time.
+                       Any great school wants successful implementation of the right communication channels to inform students, parents and teachers. ShuleSoft gives your entire school community the right information at the right time.
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="smsandcommunication" >
                                 Learn More</a>
@@ -255,7 +254,7 @@
                     <h5 class="h3 text-warning">User Management</h5>
                        
                        <p>
-                       Find and store information on users in seconds using the intuitive designs and lightning-fast response time of ShuleSoft.Every User tend to access the system according to their roles and group defined in the system . 
+                       Find and store information on users in seconds using the intuitive designs and lightning-fast response time of ShuleSoft.Every User tend to access the system according to their roles and group defined in the system. 
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="user" >
                                 Learn More</a>
@@ -341,11 +340,11 @@
                                 <div class="d-flex align-items-center">
                                     <div>
                                         <div class="icon icon-md icon-shape bg-dark rounded-circle mr-3 text-success">
-                                            <i class="fas fa-user"></i>
+                                            <i class="fas fa-book"></i>
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0"> Add students to specific routes</span>
+                                        <span class="h6 mb-0"> Enter new books & record books borrowed by the members</span>
                                     </div>
                                 </div>
                             </li>
@@ -365,10 +364,10 @@
                         </ul>     
                     </div>
                     <div class="col-lg-6 order-lg-1">
-                    <h5 class="h3">Transport Routes Management</h5>
+                    <h5 class="h3">Operations Management</h5>
                        
                        <p>
-                       Any school want to successful manage the transport of their student  implementation of the right system  to drivers ,students  and parents.ShuleSoft gives you the right tools to manage your school transport  .
+                       Any school wants to successfully manage their library, transport their student as the implementation of the right system to drivers, librarians, students, and parents.ShuleSoft gives you the right tools to manage your school operations.
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="transport" >
                                 Learn More</a>

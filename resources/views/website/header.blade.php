@@ -80,7 +80,7 @@
             <!-- Navbar -->
          
 
-            <nav class="navbar navbar-main navbar-expand-lg navbar-fixed-top navbar-transparent navbar-dark bg-dark" id="navbar-main">
+            <nav class="navbar navbar-main navbar-expand-lg navbar-fixed-top navbar-transparent navbar-dark bg-gradient-primary" id="navbar-main">
 
                 <div class="container">
                     <a class="navbar-brand mr-lg-5" href="{{url('')}}">

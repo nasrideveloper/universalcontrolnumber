@@ -116,7 +116,7 @@
                             <span class="display-4 font-weight-light">A Real Solution to Real Problems</span>
                             <span class="d-block">ShuleSoft <strong class="font-weight-light">School Management System</strong></span>
                         </h2>
-                        <p class="lead text-white">ShuleSoft is an extensible, scalable and easy to use school management system that  simplifies school operations and interconnects parents, teachers, students and other school stakeholders</p>
+                        <p class="lead text-white">ShuleSoft is an extensible, scalable and easy to use school management system that simplifies school operations and interconnects parents, teachers, students and other school stakeholders</p>
                         <div class="mt-5">
                             
                         
@@ -179,7 +179,7 @@
                             </div>
                             <div class="px-4 pb-5 text-center">
                                 <p class="btn btn-sm btn-secondary btn-circle">24/7 Support</p>
-                                <p class="mt-4 text-white">With multiple means of support (WhatsApp bot,Telegram bot, SMS, calls and on site), we support schools, parents and partners that use ShuleSoft </p>
+                                <p class="mt-4 text-white">By multiple means of support (WhatsApp bot, Telegram bot, SMS, calls and on site), we support schools, parents and partners that use ShuleSoft </p>
                             </div>
                         </div>
                     </div>
@@ -188,7 +188,7 @@
              <div class="text-center mt-5">
   <h2>Eliminate the Paperwork from your Organization</h2>
   <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/system.svg" class="img-saturate lozad py-5 img-fluid" style="width: 300px;">
-                <p><strong class="text-primary"></strong> Our clients and users enjoy the system that minimize their expenses , If you want your school to start using ShuleSoft<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a> </p>
+                <p><strong class="text-primary"></strong> Our clients and users enjoy the system that minimizes their expenses, If you want your school to start using ShuleSoft<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a> </p>
             </div>
         </div>
     </section> 
@@ -204,7 +204,7 @@
                 <span class="badge badge-lg badge-success badge-pill">Why ShuleSoft?</span>
                 <h3 class="mt-4 text-white">The benefits <strong class="font-weight-700">of using ShuleSoft</strong></h3>
                 <div class="text-left mt-4 text-white">
-                    <p class="lead lh-180">ShuleSoft has a number of benefits to the school using it that in turn leads to growth, improved performance and attaining school goals and objectives.</p>
+                    <p class="lead lh-180">ShuleSoft has a number of benefits to the school using it that in turn leads to growth, improved performance and attaining school goals and objectives</p>
                 </div>
             </div>
   </div>
@@ -219,7 +219,7 @@
                                     <h5 class="font-weight-bold">Organization of school information</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">With ShuleSoft, all of your school information is organized into one place where you can easily access it, analyze and make a quick decision.</p>
+                            <p class="mt-4">With ShuleSoft, all of your school information is organized into one place where you can easily access it, analyse and make a quick decision</p>
                         </div>
                     </div>
     </div>
@@ -234,7 +234,7 @@
                                     <h5 class="font-weight-bold">Effective Financial Management</h5>
                                 </div>
                             </div>
-                            <p class="mt-4">ShuleSoft automates school fees collection, allow easily creation of fee structure, generation of school invoices, record revenue/expenses and financial statements.</p>
+                            <p class="mt-4">ShuleSoft automates school fees collection, allow easily creation of fees, generation of school invoices, record revenue/expenses and financial statements.</p>
                         </div>
                     </div>
     </div>
@@ -269,7 +269,7 @@
                                     <h5 class="font-weight-bold">Improvement of school's academic performance</h5>
                                 </div>
                             </div>
-                            <p class="mt-4" style="font-size:13px;">With Few clicks, ShuleSoft generates academic reports including student report cards,  performance evaluation graphs, statistical analysis and much more. We save teachers time, helping them focus more on teaching.</p>
+                            <p class="mt-4">With Few clicks, ShuleSoft generates academic reports including student report cards, performance evaluation graphs, statistical analysis and much more.</p>
                         </div>
                     </div>
     </div>
@@ -294,32 +294,7 @@
 </div>
 </section>
 
-        <!-- <section class="slice pb-4 bg-gradient-dark ">
-            <div class="row">
-                <div class="col-12 text-center">
-                    <h1 class="text-white strong-600">We address every school's challenges</h1>
-                    <div class="row justify-content-center mt-4">
-
-                    </div>
-                </div>
-            </div>
-           
-            <div class="container">
-                <div class="row row-grid justify-content-around">
-                    <div class="col-lg-5 order-lg-2 align-self-center">
-                        <div class="pr-md-4 text-center text-lg-left blockquote-border-left pl-4 blockquote-reverse">
-                            <h3 class="text-white">Where <b>ShuleSoft</b> meets real problems</h3>
-                            <p class="lead text-white my-4 ">
-                            Our approach is on <b>listening</b> to our clients, gathering challenges and all inconveniences then address them in an <b>easy to use</b> and understand interface that clearly meets their needs
-                            </p>
-                        </div>
-                    </div>
-                    <div class="col-lg-6 order-lg-1 align-self-end">
-                        <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" src="template/assets/img/prv/img-6-1-800x600.jpg" class="img-center img-fluid">
-                    </div>
-                </div>
-            </div>
-        </section> -->
+       
 
 
         <section class="slice slice-lg">

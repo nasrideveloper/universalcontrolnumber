@@ -17,7 +17,7 @@
             <div class="col-lg-6">
 
 
-                <h5 class="h3 display-5 text-white">Transport Management</h5>
+                <h5 class="h3 display-5 text-white">Operations Management</h5>
 
             </div>
         </div>
@@ -76,7 +76,53 @@
                     </div>
 
                 </div>
-              
+                <div class="row row-grid justify-content-between">
+
+<div class="col-lg-6">
+
+
+    <ul class="list-display mt-4">
+    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon reading.svg" class="img-saturate lozad" style="width: 100px;">
+
+        <h5 class="mt-4">library Management</h5>
+        <li>
+        Add New Books and Members.
+        </li>
+        <li>
+            Keep records and borrow books to any library member.
+        </li>
+        <li>
+        Issue fine for every delay of book submission.
+        </li>
+        <li>
+        Each book will have a unique identification number and other details including a rack number which will help to physically locate the book.
+        </li>
+
+    </ul>
+
+</div>
+<div class="col-lg-6">
+
+    <ul class="list-display mt-4">
+    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon library.svg" class="img-saturate lozad" style="width: 100px;">
+    <h5 class="mt-4">Library Management</h5>
+        <li>
+        Send notifications whenever the reserved books become available.
+        </li>
+        <li>
+        Remind your members when the book is not returned within the due date.
+        </li>
+        
+
+        
+      
+
+    </ul>
+
+</div>
+
+</div>
+
             </div>
 
         </div>
