@@ -135,7 +135,7 @@
                             <a href="{{url('contact-us')}}" class="nav-link">Contact</a>
                             </li>
                             <li class="nav-item">
-                                <a href="join-now" class="btn btn-sm btn-light btn-circle">Join ShuleSoft (only Schools)</a>
+                                <a href="join-now" class="btn btn-sm btn-outline-white ">Join ShuleSoft (only Schools)</a>
                             </li>
 
                         </ul>

@@ -51,37 +51,29 @@
     ?>
 
     <main>
-        
+    <!-- <section class="position-relative pb-lg-lg pt-lg-xl">
+            <div class="bg-img-holder top-0 right-0 col-lg-6 zindex-100" data-bg-size="cover">
+                <img alt="Image placeholder" src="../assets/img/prv/team-1-800x800.jpg">
+            </div>
+            <div class="container py-md">
+                <div class="row">
+                    <div class="col-lg-5">
+                        <div class="text-center text-lg-left">
+                            <h2 class="heading h1 text-white mb-3">Unleash your creativity</h2>
+                            <p class="lead lh-180 text-white">Build responsive, mobile-first projects on the web with the world's most popular front-end component library.</p>
+                            <a href="#" class="btn btn-white btn-circle mt-4">Learn more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section> -->
     <section class="section-rotate">
         <div class="section-inner bg-gradient-primary"></div>
         <!--Illustration -->
         <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block">
             <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
             -->
-            <div class="frame-laptop swiper-js-container">
-                                <img alt="Image placeholder" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
-                                <div class="frame-inner">
-                                    <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
-                                        <div class="swiper-wrapper">
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                    <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website.png">
-                                                </div>
-                                            </div>
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website2.png">
-                                                </div>
-                                            </div>
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website3.png">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+          
         </div>
         <!-- SVG shapes background -->
         <div class="bg-absolute-cover bg-size--contain d-flex align-items-center">
@@ -109,37 +101,41 @@
         <!-- Hero container -->
         <div class="container pt-lg pb-xl-md position-relative zindex-100">
             <div class="row">
-                <div class="col-lg-5 text-center text-lg-left">
+                <div class="col-lg-6 text-center text-lg-left">
                   
                     <div class="">
                         <h2 class="text-white my-4">
-                            <span class="display-4 font-weight-light">A Real Solution to Real Problems</span>
-                            <span class="d-block">ShuleSoft <strong class="font-weight-light">School Management System</strong></span>
+                            <span class="display-5 font-weight-light">The Easiest And Most Effective Way </span>
+                            <span class="d-block">To <strong class="font-weight-light">Manage Your School Operation</strong></span>
                         </h2>
-                        <p class="lead text-white">ShuleSoft is an extensible, scalable and easy to use school management system that simplifies school operations and interconnects parents, teachers, students and other school stakeholders</p>
-                        <div class="mt-5">
-                            
+                        <p class="lead text-white">Improve academic performance,Connect with parents, teachers, students and other school stakeholders , Boost revenue collection</p>
                         
-                            <a href="https://youtu.be/NDiqQeyl1UE" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
-                            <span class="btn-inner--text">Watch Now</span>
-                            <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
-                            </a>
-
-                           
-                        </div>
+                        <div class="mt-5">
+                                <a href="#" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
+                                <a href="modules" class="btn btn-outline-white btn-icon  px-4">
+                                    <span class="btn-inner--icon"><i class="far fa-book"></i></span>
+                                    <span class="btn-inner--text">Learn More</span>
+                                </a>
+                            </div>
                        
        
 
                     </div>
                 </div>
+                <div class="col-lg-5 bg-img-holder top-0 right-0  zindex-100">
+                        <div class="d-none d-lg-block  opacity-8">
+                            <img alt="Image placeholder"  src="template/assets/img/backgrounds/happy client.jpg" class="img-fluid">
+                        </div>
+                    </div>
             </div>
         </div>
     </section>
 
   <section id="how" class="slice">
         <div class="container">
+        
             <div class="row">
-          
+         
                 <div class="col-lg-4 mb-5 mb-lg-0">
                     <div data-animate-hover="1" data-toggle="hidden">
                        
@@ -148,9 +144,9 @@
                                 <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/ux-design.svg" class="img-saturate lozad" style="width: 100px;">
                             </div>
                             <div class="px-4 pb-5 text-center">
-                                <p class="btn btn-sm btn-secondary btn-circle">ShuleSoft Academy</p>
-                                 <p class=" mt-4">ShuleSoft is easy to use , simple to learn, consistent and clearly organized. Get to Our Academy<br>
-                                <a class="btn btn-sm btn-outline-warning mt-3" href="https://academy.shulesoft.com/">Start learning today</a>
+                                <p class="btn btn-sm btn-secondary btn-circle">Reduce Operation Cost</p>
+                                 <p class=" mt-4">With ShuleSoft, only a few teachers can accomplish more tasks in just a short period of time
+                                
                             </div>
                         </div>
                        
@@ -165,8 +161,8 @@
                                 <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/deadline.svg" class="img-saturate lozad" style="width: 100px;">
                             </div>
                             <div class="px-4 pb-5 text-center">
-                                <p  class="btn btn-sm btn-secondary btn-circle">Low Load Time</p>
-                                <p class="mt-4">ShuleSoft is backed by powerful and high performing servers that makes it run very fast</p>
+                                <p  class="btn btn-sm btn-secondary btn-circle">Make better decisions</p>
+                                <p class="mt-4">You’ll have a proven system that organizes all your school data so that you can easily access and use them to make better decisions quickly and accurately</p>
                             </div>
                         </div>
                     </div>
@@ -178,167 +174,81 @@
                                 <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/discussion.svg" class="img-saturate lozad" style="width: 100px;">
                             </div>
                             <div class="px-4 pb-5 text-center">
-                                <p class="btn btn-sm btn-secondary btn-circle">24/7 Support</p>
-                                <p class="mt-4 text-white">By multiple means of support (WhatsApp bot, Telegram bot, SMS, calls and on site), we support schools, parents and partners that use ShuleSoft </p>
+                                <p class="btn btn-sm btn-secondary btn-circle">Simplify your communications</p>
+                                <p class="mt-4 text-white">Now you can connect with parents faster and bring your entire school community together, wherever they are</p>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
              <div class="text-center mt-5">
-  <h2>Eliminate the Paperwork from your Organization</h2>
-  <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/system.svg" class="img-saturate lozad py-5 img-fluid" style="width: 300px;">
-                <p><strong class="text-primary"></strong> Our clients and users enjoy the system that minimizes their expenses, If you want your school to start using ShuleSoft<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a> </p>
+  
+ 
+                 <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a> 
             </div>
         </div>
     </section> 
 
   
-    <section class="slice bg-gradient-primary overflow-hidden">
-        
-
-        <div class="container">
-  <div class="row justify-content-md-center">
-  <div class="col col-lg-4 ">
-  <div class="mb-md text-left text-white">
-                <span class="badge badge-lg badge-success badge-pill">Why ShuleSoft?</span>
-                <h3 class="mt-4 text-white">The benefits <strong class="font-weight-700">of using ShuleSoft</strong></h3>
-                <div class="text-left mt-4 text-white">
-                    <p class="lead lh-180">ShuleSoft has a number of benefits to the school using it that in turn leads to growth, improved performance and attaining school goals and objectives</p>
+    <section class="slice slice-xl bg-cover bg-size--cover">
+            <div class="mask bg-dark opacity-7"></div>
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6">
+                        <div class="text-center">
+                            <h2 class="heading h1 text-white"><strong>See</strong> How it Works</h2>
+                            <p class="lead text-white mt-4">ShuleSoft system has helped many schools improve academic performance and boost revenue collection. It can also help your school.</p>
+                            <div class="btn-container mt-5">
+                            <a href="https://youtu.be/NDiqQeyl1UE" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
+                            <span class="btn-inner--text">Watch Now</span>
+                            <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
+                            </a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-  </div>
-    <div class="col col-lg-4">
-    <div class="card shadow border-0 mb-4 mr-2" style="height:300px;">
-                        <div class="card-body py-5">
-                            <div class="d-flex align-items-center">
-                                <div class="icon icon-shape icon-green rounded-circle">
-                                    <i class="fa fa-address-book"></i>
-                                </div>
-                                <div class="icon-text pl-4">
-                                    <h5 class="font-weight-bold">Organization of school information</h5>
-                                </div>
+        </section>
+
+        <section class="slice slice-lg bg-section-secondary">
+          
+            <div class="container">
+                <div class="row row-grid justify-content-between align-items-center">
+                    <div class="col-lg-12">
+                        <div class="text-center">
+                            <h2 class="text-gray">Why great schools are using ShuleSoft every day</h2>
+                            <p class="lead text-gray mt-4">Every school has a large number of operations to manage. Schools that manage these operations manually waste a lot of time, and a lot of money. This kind of management can cause a lot of problems. And it can be inefficient. ShuleSoft is an integrated school management system that helps school leaders manage all academic and administrative operations with a simple software. </p>
+                            <div class="btn-container mt-5">
+                            <a class="btn  btn-outline-warning mt-3 " href="{{url('modules')}}" >
+                               Learn More</a>
                             </div>
-                            <p class="mt-4">With ShuleSoft, all of your school information is organized into one place where you can easily access it, analyse and make a quick decision</p>
-                        </div>
-                    </div>
-    </div>
-    <div class="col-md-4">
-    <div class="card shadow border-0 mb-4" style="height:300px;">
-                        <div class="card-body py-5">
-                            <div class="d-flex align-items-center">
-                                <div class="icon icon-shape icon-orange rounded-circle">
-                                    <i class="fa fa-building"></i>
-                                </div>
-                                <div class="icon-text pl-4">
-                                    <h5 class="font-weight-bold">Effective Financial Management</h5>
-                                </div>
-                            </div>
-                            <p class="mt-4">ShuleSoft automates school fees collection, allow easily creation of fees, generation of school invoices, record revenue/expenses and financial statements.</p>
-                        </div>
-                    </div>
-    </div>
-   
-  </div>
-  <div class="container">
-  <div class="row">
-  <div class="col-md-4">
-    <div class="card shadow border-0 mb-4"style="height:300px;">
-                        <div class="card-body py-5">
-                            <div class="d-flex align-items-center">
-                                <div class="icon icon-shape icon-green rounded-circle">
-                                    <i class="fa fa-book-reader"></i>
-                                </div>
-                                <div class="icon-text pl-4">
-                                    <h5 class="font-weight-bold">Streamline Communication</h5>
-                                </div>
-                            </div>
-                            <p class="mt-4">All School information can reach parents and other stakeholders easily via inbuilt SMS/Email communication, web portal, and mobile app where each user can access it.</p>
                         </div>
                     </div>
                 </div>
-
-    <div class="col-md-4">
-    <div class="card shadow border-0 mb-4" style="height:300px;">
-                        <div class="card-body py-5">
-                            <div class="d-flex align-items-center">
-                                <div class="icon icon-shape icon-green rounded-circle">
-                                    <i class="fa fa-school"></i>
-                                </div>
-                                <div class="icon-text pl-4">
-                                    <h5 class="font-weight-bold">Improvement of school's academic performance</h5>
-                                </div>
-                            </div>
-                            <p class="mt-4">With Few clicks, ShuleSoft generates academic reports including student report cards, performance evaluation graphs, statistical analysis and much more.</p>
-                        </div>
-                    </div>
-    </div>
-    <div class="col-md-4">
-    <div class="card shadow border-0 mb-4" style="height:300px;">
-                        <div class="card-body py-5">
-                            <div class="d-flex align-items-center">
-                                <div class="icon icon-shape icon-green rounded-circle">
-                                    <i class="fa fa-folder-open"></i>
-                                </div>
-                                <div class="icon-text pl-4">
-                                    <h5 class="font-weight-bold">Improved Accountability and Transparency</h5>
-                                </div>
-                            </div>
-                            <p class="mt-4">ShuleSoft provides a transparent working processes. All reports and statistics are easily generated which leads to efficient and accountable staff.</p>
-                        </div>
-                    </div>
-    </div>
-   
-   </div>
-  </div>
-</div>
-</section>
-
-       
-
+            </div>
+        </section>
 
         <section class="slice slice-lg">
         <div class="container">
             
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
-                    <div class="col-lg-5 ">
-                    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/payment.svg" class="img-saturate lozad img-fluid" style="width: 500px;">
-                    </div>
-                    <div class="col-lg-6">
-                    <h5 class="h3">Accept Banks and Mobile Money Payments</h5>
-                        <p class="lead my-4">
-                        It's even easier now with ShuleSoft, pay for fees wherever you are. Get an instant notification of your payment, For  schools, check payment reports to see real time payments of fees.
-                        </p>
-                        <p class="lead my-4">
-                        ShuleSoft works so well and maximizes your savings,If you want your school to start using ShuleSoft.<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Join ShuleSoft Now</a>
-                        </p>
-                        
-                           
-                            
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    </section>
-    <section class="slice slice-lg">
-        <div class="container">
-            
-            <div class="py-6">
-                <div class="row row-grid justify-content-between align-items-center">
                     <div class="col-lg-5">
-                        <h5 class="h3">Managing school life has never been easier</h5>
+                        <h5 class="h3">
+More Than 17 Easy Modules. Each Module Is A Powerful System
+</h5>
                         <p class="lead my-4">
-                        ShuleSoft is tailored to your specific needs as a school. With more than 17 modules, ShuleSoft covers a wide range of features that help schools improve their performance
+                        This powerful system can help you address every school challenge. WHY?
+Because ShuleSoft is the only software that provides a complete package of modules for managing all aspects of your school life. 
+And the beauty of it is that each individual module functions as a complete system designed to manage a specific area of your school. 
+
                         </p>
                         <p class="lead my-4">
-                        ShuleSoft works so well because it was designed for schools. It brings your entire school community together, wherever they are.
+                        Think of ShuleSoft as the POWER to manage all your school operations with a single click of button. And it’s easier than you think. 
                         </p>
                         
                                 <a class="btn  btn-outline-warning mt-3 " href="{{url('modules')}}" >
-                                View the modules</a>
+                                Learn More</a>
                            
                     </div>
                     <div class="col-lg-6">
@@ -350,14 +260,70 @@
             </div>
         </div>
     </section>
-    
+
+  
+
+        <section class="slice slice-lg">
+        <div class="container">
+            
+            <div class="py-6">
+                <div class="row row-grid justify-content-between align-items-center">
+                    <div class="col-lg-5 ">
+                    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/payment.svg" class="img-saturate lozad img-fluid" style="width: 500px;">
+                    </div>
+                    <div class="col-lg-6">
+                    <h5 class="h3">Get access to the fastest way to “collect fees” and manage your school accounts more effectively</h5>
+                        <p class="lead my-4">
+                        ShuleSoft includes features that allow parents to pay fees directly to your bank account by using their mobile phones. This means that parents can pay school fees wherever they are. 
+                        </p>
+                        <p class="lead my-4">
+                        And your school can send them receipts and payment notifications via our automatic communication system. This is the fastest way to collect fees that simplifies work for both your school and parents.<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a>
+                        </p>
+                        
+                           
+                            
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+   
         <section class="slice bg-gradient-secondary overflow-hidden text-center" id="our-clients">
             <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"><i class="far fa-angle-up"></i></a>
-            <div class="mb-md text-center">
-                <!--You minus to give you a corres answer of more than-->
-                <h3 class="h3">More than <b><?=$total_schools-1?>+</b>  schools are Loyal clients to ShuleSoft</h3>
-                <div class="fluid-paragraph text-center mt-4">
-                    <p class="lead lh-180">Our clients are a huge part of what we do as they want the best for their school. </p>
+            <div class="mb-md  text-center">
+                <!--You minus to give you a correct answer of more than-->
+                <h3 class="h3">More than <b><?=$total_schools-1?>+</b> schools are using ShuleSoft system every day <br>to improve academic performance and boost school revenue. </h3>
+                <div class="text-center mt-4">
+                
+            <div class="row mt-5">
+                <div class="col-md-3 ">
+                
+                            <p class="text-muted mb-5">Pre−schools and nurseries  </p>
+                            
+                        </div>
+                       
+                        
+                <div class="col-md-3" >
+               
+
+                            <p class="text-muted mb-5">Primary schools</p>
+                        </div>
+                        <div class="col-md-3" >
+               
+
+               <p class="text-muted mb-5">Secondary schools  </p>
+           </div>
+           <div class="col-md-3" >
+               
+
+                            <p class="text-muted mb-5">Colleges and other learning institutions</p>
+                        </div>    
+                        
+                
+            </div>
+            <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a>
                 </div>
 
             </div>
@@ -426,16 +392,9 @@
 
 
                 </div>
-<!--                <div class=" row text-center">
-                    <div class="col-lg-4"></div>
-                    <div class="col-lg-4">
-                        {{$schools_details->fragment('our-clients')->links()}}
-                    </div>
-                    <div class="col-lg-4"></div>
 
-                </div>-->
                 <div class="fluid-paragraph text-center mt-5">
-                    <p> Start using ShuleSoft now, <a class="btn btn-sm btn-outline-warning" href="{{url('join-now')}}">click here</a> </p>
+                    
                     <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshulesoft%2F&tabs=timeline&width=340&height=70&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=163562817176856" width="380" height="70" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true"></iframe>
                 </div>
             </div>
