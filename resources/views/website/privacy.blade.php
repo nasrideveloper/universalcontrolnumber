@@ -20,18 +20,41 @@
             </a>
         </section>
 
-        <section class="slice slice-lg" id="sct-faq">
-            <div class="container">
-                <div class="row row-grid">
-                    <div class="col-lg-12">
-                        <article id="post-1360" class="post-1360 page type-page status-publish hentry">
+      <!-- Demo header-->
+<section class="py-5 header">
+    <div class="container py-4">
+      
+
+
+        <div class="row">
+            <div class="col-md-3">
+                <!-- Tabs nav -->
+                <div class="nav flex-column nav-pills nav-pills-custom" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+                    <a class="nav-link mb-3 p-3 shadow active" id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">
+                
+                        <span class="font-weight-bold small text-uppercase"></span>ShuleSoft School Management System</a>
+
+                    <a class="nav-link mb-3 p-3 shadow" id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">
+                    
+                        <span class="font-weight-bold small text-uppercase">ShuleSoft SMS GATEWAY APP</span></a>
+
+                  
+                    </div>
+            </div>
+
+
+            <div class="col-md-9">
+                <!-- Tabs content -->
+                <div class="tab-content" id="v-pills-tabContent">
+                    <div class="tab-pane fade shadow rounded bg-white show active p-5" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                    <article id="post-1360" class="post-1360 page type-page status-publish hentry">
                             <h1 class="entry-title main_title">ShuleSoft School Management System Privacy Policy</h1>
                             <div class="entry-content">
                                 <section id="introduction" class="block-started">
                                     <div id="attachment_1362" style="width: 100%" class="spotlight bg-cover bg-size--cover">
                                         <p class="wp-caption-text">ShuleSoft School Management System, Dar es Salaam, Tanzania</p></div>
                                     <h2 class="item1">Introduction<small></small></h2>
-                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) ,ShuleSoft SMS GATEWAY APP and all its affiliates (“sub-domains”).</p>
+                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) and all its affiliates (“sub-domains”).</p>
                                     <p>We believe your business is no one else’s. Your privacy is important to you and to us. So we will protect the information you share with us. To protect your privacy, ShuleSoft follows different principles in accordance with world-wide practices for customer privacy and data protection.</p>
                                     <ul>
                                         <li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
@@ -42,8 +65,7 @@
                                     <h2 class="item2"><i class="icon-check"></i>Information we Collect</h2>
                                     <p>ShuleSoft and its sub-domains may collect the following information from and about you: Personal Information</p>
                                     <p>“Personal Information” for purposes of this Privacy Policy is the information that identifies you as an individual or relates to an identifiable person, such as name, postal address (including billing addresses), telephone number, email address, credit or debit card number, or profile picture.</p>
-                                    <h4>Data we collect</h4>
-                                    <p>The information our servers access such as device name, serial number and device location. Also we may request access or permission to certain features from your mobile device such as SEND_SMS and RECEIVE_SMS </p>
+                                    <h4></h4>
                                     <h4>Personal Information from You</h4>
                                     <p>We collect Personal Information when, for example, you are registered for or subscribe to certain products or services; create a profile; take a survey; visit our site and its sub-domains; use an interactive feature (such as Chat or Email); participate in a community forum; or contact customer service.</p>
                                     <h4></h4>
@@ -54,8 +76,7 @@
                                     <h2 class="item3"></h2>
                                     <h2 class="item3"><i class="icon-play"></i>ShuleSoft Access</h2>
                                     <p>The following are shulesoft access level.</p>
-                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com, or its sub-domains and ShuleSoft SMS GATEWAY APP
-. There, you can:<p></p>
+                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com and/or its sub-domains. There, you can:<p></p>
                                         <ol>
                                             <li>View and edit personal information you have already given us.</li>
                                             <li>Tell us whether you want us to send you marketing information.</li>
@@ -66,12 +87,7 @@
                                 <section id="attendance" class="block-templates">
                                     <h2 class="item5"></h2>
                                     <h2 class="item5">Security Measures</h2>
-                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction. Your personal information is never shared outside the company without your permission, except under conditions explained above. Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.
-                                    also we use commercially reasonable security practices to help keep the information collected through the App secure and take reasonable steps to verify your identity before granting you access to your account by giving you special code from our servers, also connection is secure with SSL connections
-
-Kindly  do your part to help us. You are responsible for maintaining the confidentiality of your connection code and device identifiers, and for controlling access to communications between you and the app
-
-                                    </section>
+                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction. Your personal information is never shared outside the company without your permission, except under conditions explained above. Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.</section>
                                 </section>
                                 <section id="Promotion" class="block-templates">
                                     <h2 class="item6"></h2>
@@ -81,23 +97,95 @@ Kindly  do your part to help us. You are responsible for maintaining the confide
                                 <section id="mail_sms" class="block-templates">
                                     <h2 class="item7"></h2>
                                     <h2 class="item7">&nbsp;Your Acceptance of these Terms</h2>
-                                    <section>By using this Site or its sub-domains and ShuleSoft SMS GATEWAY APP, you signify your acceptance of this policy and terms of service. If you do not agree to this policy, please do not use our Site and/or its sub-domains. Your continued use of the Site following the posting of changes to this policy will be deemed your acceptance of those changes.</section>
+                                    <section>By using this Site and/or its sub-domains, you signify your acceptance of this policy and terms of service. If you do not agree to this policy, please do not use our Site and/or its sub-domains. Your continued use of the Site following the posting of changes to this policy will be deemed your acceptance of those changes.</section>
                                 </section>
-                                <section></section>
-                                <section></section>
-                                <section></section>
-                                <section></section>
-                                <section></section>
+                               
                             </div> <!-- .entry-content -->
 
 
                         </article>
                     </div>
+                    
+                    <div class="tab-pane fade shadow rounded bg-white p-5" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
+                    <article id="post-1360" class="post-1360 page type-page status-publish hentry">
+                            <h1 class="entry-title main_title">ShuleSoft SMS GATEWAY APP Privacy Policy</h1>
+                            <div class="entry-content">
+                                <section id="introduction" class="block-started">
+                                   
+                                    <h2 class="item1">Introduction<small></small></h2>
+                                   <p>This is an an sms gateway that facilitates our customers with easy sending of sms to their specific customers stored on our cloud servers via  ShuleSoft School management system</p>
+                                   
+                                </section>
+                                <section id="modules" class="block-templates">
+                                    <h2 class="item2"><i class="icon-check"></i>Data we Collect</h2>
+                                    <p>
+                                    The information our servers access such as device name, serial number and device location. Also we may request access or permission to certain features from your mobile device such as SEND_SMS and RECEIVE_SMS 
+                                    </p>
 
+                                  
+                                </section>
+                                <section id="modules" class="block-templates">
+                                    <h2 class="item3">How do we collect data</h2>
+                                    <p>
+                                    The  app automatically captures the device name,serial number,location and retrieves the phone numbers saved in our servers by a client, however the user can change the setting from an application
+                                    </p>
+
+                                  
+                                </section>
+                                <section id="general-information" class="block-templates">
+                                    <h2 class="item3"></h2>
+                                    <h2 class="item3"><i class="icon-play"></i>Use of your Information</h2>
+                                    <p> We do not use the details  you provide when you use the App for any reason other than to provide you with the linking functionality with your server data via the app. We may use information for the following purposes too.</p>
+                                    <section id="features">To operate and improve the App:<p></p>
+                                        <ol>
+                                            <li>Enable you to use the App’s features.</li>
+                                            <li>Provide technical support and maintenance for the App.</li>
+                                            <li>Perform statistical analysis about use of the App (including through the use of Google Analytics).</li>
+                                        </ol>
+                                        <h2 class="item4">For compliance, fraud prevention, and safety.</h2>
+                                        <p> We may use your personal information and disclose it to law enforcement, government authorities, and private parties as we believe necessary or Appropriate to: (a) protect our, your or others’ rights, privacy, safety or property (including by making and defending legal claims); (b) enforce the terms and conditions that govern the Service; and (c) protect, investigate and deter against fraudulent, harmful, unauthorized, unethical or illegal activity</p>
+                                    </section>
+                                </section>
+                                <section id="attendance" class="block-templates">
+                                    <h2 class="item5"></h2>
+                                    <h2 class="item5">How we share your information</h2>
+                                    <section id="attendance">
+                                    We do not disclose the user data  to any third party, unless otherwise for the compliance,fraud prevention and safety as described above
+                                    </section>
+                                </section>
+                                <section id="Promotion" class="block-templates">
+                                    <h2 class="item6"></h2>
+                                    <h2 class="item6">Compliance with Law</h2>
+                                    <section>We may be required to use and share your personal information to comply with applicable laws, lawful requests, and legal process, such as to respond to mobile networks or requests from government authorities
+                                    <p>
+                                    Your choices
+Device permissions. You may revoke any permissions you previously granted to us, such as permission to send_sms, receive_sms  through the settings on your mobile device.
+                                    </p>
+                                    </section>
+                                </section>
+                                <section id="mail_sms" class="block-templates">
+                                    <h2 class="item7"></h2>
+                                    <h2 class="item7">Security practices</h2>
+                                    <section>
+                                    We use commercially reasonable security practices to help keep the information collected through the App secure and take reasonable steps to verify your identity before granting you access to your account by giving you special code from our servers, also connection is secure with SSL connections
+
+Kindly  do your part to help us. You are responsible for maintaining the confidentiality of your connection code and device identifiers, and for controlling access to communications between you and the app
+
+                                    .</section>
+                                </section>
+                               
+                            </div> <!-- .entry-content -->
+
+
+                        </article>
+                    </div>
+                    
+                   
                 </div>
             </div>
-        </section>
-
+        </div>
+    </div>
+</section>
 
 
     </main>
