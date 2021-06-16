@@ -31,7 +31,7 @@
                                     <div id="attachment_1362" style="width: 100%" class="spotlight bg-cover bg-size--cover">
                                         <p class="wp-caption-text">ShuleSoft School Management System, Dar es Salaam, Tanzania</p></div>
                                     <h2 class="item1">Introduction<small></small></h2>
-                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) and all its affiliates (“sub-domains”).</p>
+                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) ,ShuleSoft SMS GATEWAY APP and all its affiliates (“sub-domains”).</p>
                                     <p>We believe your business is no one else’s. Your privacy is important to you and to us. So we will protect the information you share with us. To protect your privacy, ShuleSoft follows different principles in accordance with world-wide practices for customer privacy and data protection.</p>
                                     <ul>
                                         <li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
@@ -42,7 +42,8 @@
                                     <h2 class="item2"><i class="icon-check"></i>Information we Collect</h2>
                                     <p>ShuleSoft and its sub-domains may collect the following information from and about you: Personal Information</p>
                                     <p>“Personal Information” for purposes of this Privacy Policy is the information that identifies you as an individual or relates to an identifiable person, such as name, postal address (including billing addresses), telephone number, email address, credit or debit card number, or profile picture.</p>
-                                    <h4></h4>
+                                    <h4>Data we collect</h4>
+                                    <p>The information our servers access such as device name, serial number and device location. Also we may request access or permission to certain features from your mobile device such as SEND_SMS and RECEIVE_SMS </p>
                                     <h4>Personal Information from You</h4>
                                     <p>We collect Personal Information when, for example, you are registered for or subscribe to certain products or services; create a profile; take a survey; visit our site and its sub-domains; use an interactive feature (such as Chat or Email); participate in a community forum; or contact customer service.</p>
                                     <h4></h4>
@@ -53,7 +54,8 @@
                                     <h2 class="item3"></h2>
                                     <h2 class="item3"><i class="icon-play"></i>ShuleSoft Access</h2>
                                     <p>The following are shulesoft access level.</p>
-                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com and/or its sub-domains. There, you can:<p></p>
+                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com, or its sub-domains and ShuleSoft SMS GATEWAY APP
+. There, you can:<p></p>
                                         <ol>
                                             <li>View and edit personal information you have already given us.</li>
                                             <li>Tell us whether you want us to send you marketing information.</li>
@@ -64,7 +66,12 @@
                                 <section id="attendance" class="block-templates">
                                     <h2 class="item5"></h2>
                                     <h2 class="item5">Security Measures</h2>
-                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction. Your personal information is never shared outside the company without your permission, except under conditions explained above. Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.</section>
+                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction. Your personal information is never shared outside the company without your permission, except under conditions explained above. Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.
+                                    also we use commercially reasonable security practices to help keep the information collected through the App secure and take reasonable steps to verify your identity before granting you access to your account by giving you special code from our servers, also connection is secure with SSL connections
+
+Kindly  do your part to help us. You are responsible for maintaining the confidentiality of your connection code and device identifiers, and for controlling access to communications between you and the app
+
+                                    </section>
                                 </section>
                                 <section id="Promotion" class="block-templates">
                                     <h2 class="item6"></h2>
@@ -74,7 +81,7 @@
                                 <section id="mail_sms" class="block-templates">
                                     <h2 class="item7"></h2>
                                     <h2 class="item7">&nbsp;Your Acceptance of these Terms</h2>
-                                    <section>By using this Site and/or its sub-domains, you signify your acceptance of this policy and terms of service. If you do not agree to this policy, please do not use our Site and/or its sub-domains. Your continued use of the Site following the posting of changes to this policy will be deemed your acceptance of those changes.</section>
+                                    <section>By using this Site or its sub-domains and ShuleSoft SMS GATEWAY APP, you signify your acceptance of this policy and terms of service. If you do not agree to this policy, please do not use our Site and/or its sub-domains. Your continued use of the Site following the posting of changes to this policy will be deemed your acceptance of those changes.</section>
                                 </section>
                                 <section></section>
                                 <section></section>

@@ -49,32 +49,64 @@
         }
     }
     ?>
+    <style>
+    .container-inner {
+  clip-path: path(
+    "M 390,400 C 390,504.9341 304.9341,590 200,590 95.065898,590 10,504.9341 10,400 V 10 H 200 390 Z"
+  );
+  position: relative;
+  transform-origin: 50%;
+  top: -80px;
+}
+.circle {
+  background-color: #fee7d3;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 380px;
+  left: 10px;
+  pointer-events: none;
+  position: absolute;
+  top: 210px;
+  width: 380px;
+}
+    </style>
 
     <main>
-    <!-- <section class="position-relative pb-lg-lg pt-lg-xl">
-            <div class="bg-img-holder top-0 right-0 col-lg-6 zindex-100" data-bg-size="cover">
-                <img alt="Image placeholder" src="../assets/img/prv/team-1-800x800.jpg">
-            </div>
-            <div class="container py-md">
-                <div class="row">
-                    <div class="col-lg-5">
-                        <div class="text-center text-lg-left">
-                            <h2 class="heading h1 text-white mb-3">Unleash your creativity</h2>
-                            <p class="lead lh-180 text-white">Build responsive, mobile-first projects on the web with the world's most popular front-end component library.</p>
-                            <a href="#" class="btn btn-white btn-circle mt-4">Learn more</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section> -->
+    
+        
     <section class="section-rotate">
         <div class="section-inner bg-gradient-primary"></div>
         <!--Illustration -->
         <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block">
             <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
             -->
-          
+            <div class="frame-laptop swiper-js-container">
+                                <img alt="Image placeholder" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
+                                <div class="frame-inner">
+                                    <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
+                                        <div class="swiper-wrapper">
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                    <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website.png">
+                                                </div>
+                                            </div>
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website2.png">
+                                                </div>
+                                            </div>
+                                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website3.png">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
         </div>
+       
+       
         <!-- SVG shapes background -->
         <div class="bg-absolute-cover bg-size--contain d-flex align-items-center">
             <figure class="w-100">
@@ -106,12 +138,12 @@
                     <div class="">
                         <h2 class="text-white my-4">
                             <span class="display-5 font-weight-light">The Easiest And Most Effective Way </span>
-                            <span class="d-block">To <strong class="font-weight-light">Manage Your School Operation</strong></span>
+                            <span class="d-block">To <strong class="font-weight-light">Manage Your School Operations</strong></span>
                         </h2>
-                        <p class="lead text-white">Improve academic performance,Connect with parents, teachers, students and other school stakeholders , Boost revenue collection</p>
+                        <p class="lead text-white">Improve academic performance,Connect with parents, Boost revenue collection</p>
                         
                         <div class="mt-5">
-                                <a href="#" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
+                                <a href="join-now" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
                                 <a href="modules" class="btn btn-outline-white btn-icon  px-4">
                                     <span class="btn-inner--icon"><i class="far fa-book"></i></span>
                                     <span class="btn-inner--text">Learn More</span>
@@ -122,11 +154,7 @@
 
                     </div>
                 </div>
-                <div class="col-lg-5 bg-img-holder top-0 right-0  zindex-100">
-                        <div class="d-none d-lg-block  opacity-8">
-                            <img alt="Image placeholder"  src="template/assets/img/backgrounds/happy client.jpg" class="img-fluid">
-                        </div>
-                    </div>
+               
             </div>
         </div>
     </section>
@@ -263,7 +291,7 @@ And the beauty of it is that each individual module functions as a complete syst
 
   
 
-        <section class="slice slice-lg">
+        <section class="slice slice-lg bg-gradient-secondary">
         <div class="container">
             
             <div class="py-6">
@@ -289,6 +317,58 @@ And the beauty of it is that each individual module functions as a complete syst
     </section>
 
     </section>
+
+    <section class="slice slice-lg">
+           
+            <div class="container">
+                <div class="row justify-content-center mb-md">
+                    <div class="col-lg-8">
+                      
+                            
+                            
+                                <p class="lead">
+                                We partner with “reputable banks” and the best “mobile money services” to provide schools with the most effective financial management system
+                                </p>
+                                
+                          
+                    </div>
+                </div>
+
+                
+                    <a href="partners">
+                        <div class="row  justify-content-center">
+                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+
+                                <div class="px-4 py-4">
+                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/nmb.png')}}" class="img-fluid lozad">
+                                </div>
+
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+
+                                <div class="px-4 py-4">
+                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/crdb.png')}}" class="img-fluid lozad">
+                                </div>
+
+                            </div>
+                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+
+                                <div class="px-4 py-4">
+                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/selcom.png')}}" class="img-fluid lozad">
+                                </div>
+
+                            </div>
+                           
+             
+                        </div>
+                       
+                    </a>
+              
+
+            </div>
+        </section>
+
+     
    
         <section class="slice bg-gradient-secondary overflow-hidden text-center" id="our-clients">
             <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"><i class="far fa-angle-up"></i></a>
