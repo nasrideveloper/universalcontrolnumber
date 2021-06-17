@@ -54,7 +54,15 @@
                 <p class="text-sm"></p>
             </div>
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
-
+            <h6 class="heading mb-3">Product</h6>
+                <ul class="list-unstyled text-small">
+                    <li><a href="{{url('parent_app')}}">Parent Experience</a>
+                    </li>
+                    <li><a href="#">SMS GateWay App</a>
+                    </li>
+                    
+                    </li>
+                </ul>
             </div>
             <div class="col-lg-2 col-6 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">About</h6>
@@ -122,7 +130,7 @@
 <!-- Page plugins -->
 <script src="{{url('template/assets/vendor/highlight/js/highlight.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/fancybox/js/jquery.fancybox.min.js')}}" ></script>
-<script src="{{url('public/sweetalert2.all.js')}}"></script>
+
 
 
 @yield('page-footer')

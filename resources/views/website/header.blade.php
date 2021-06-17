@@ -108,6 +108,8 @@
                           
                             <a href="https://forum.shulesoft.com" class="dropdown-item"><i class="fa fa-users" style="color:#1cbfa2;"></i>Community</a>
                             <a href="{{ url('events') }}" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a>
+                            <a href="{{url('parent_app')}}" class="dropdown-item"><i class="fab fa-android" style="color:#1cbfa2;"></i>Parent Experience</a>
+                    
                             <a href="partners" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
