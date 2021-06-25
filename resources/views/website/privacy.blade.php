@@ -119,7 +119,7 @@
                                 <section id="modules" class="block-templates">
                                     <h2 class="item2"><i class="icon-check"></i>Data we Collect</h2>
                                     <p>
-                                    The information our servers access such as device name, serial number and device location. Also we may request access or permission to certain features from your mobile device such as SEND_SMS and RECEIVE_SMS 
+                                    The information our servers access such as device name, serial number and device location. Also we may request access or permission to certain features from your mobile device such as SEND SMS and RECEIVE SMS 
                                     </p>
 
                                   

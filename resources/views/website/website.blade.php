@@ -124,7 +124,7 @@
                         
                         <div class="mt-5">
                                 <a href="join-now" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
-                                <a href="modules" class="btn btn-outline-white btn-icon  px-4">
+                                <a href="learnmore" class="btn btn-outline-white btn-icon  px-4">
                                     <span class="btn-inner--icon"><i class="far fa-book"></i></span>
                                     <span class="btn-inner--text">Learn More</span>
                                 </a>
@@ -218,7 +218,7 @@
             </div>
         </section>
 
-        <section class="slice slice-lg bg-section-secondary">
+        <section class="slice slice-lg ">
           
             <div class="container">
                 <div class="row row-grid justify-content-between align-items-center">
@@ -227,7 +227,7 @@
                             <h2 class="text-gray">Why great schools are using ShuleSoft every day</h2>
                             <p class="lead text-gray mt-4">Every school has a large number of operations to manage. Schools that manage these operations manually waste a lot of time, and a lot of money. This kind of management can cause a lot of problems. And it can be inefficient. ShuleSoft is an integrated school management system that helps school leaders manage all academic and administrative operations with a simple software. </p>
                             <div class="btn-container mt-5">
-                            <a class="btn  btn-outline-warning mt-3 " href="{{url('modules')}}" >
+                            <a class="btn  btn-outline-warning mt-3 " href="learnmore" >
                                Learn More</a>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
             </div>
         </section>
 
-        <section class="slice slice-lg">
+        <section class="slice slice-lg bg-section-secondary">
         <div class="container">
             
             <div class="py-6">
@@ -255,7 +255,7 @@ And the beauty of it is that each individual module functions as a complete syst
                         Think of ShuleSoft as the POWER to manage all your school operations with a single click of button. And it’s easier than you think. 
                         </p>
                         
-                                <a class="btn  btn-outline-warning mt-3 " href="{{url('modules')}}" >
+                                <a class="btn  btn-outline-warning mt-3 " href="learnmore" >
                                 Learn More</a>
                            
                     </div>
@@ -271,7 +271,7 @@ And the beauty of it is that each individual module functions as a complete syst
 
   
 
-        <section class="slice slice-lg bg-gradient-secondary">
+        <section class="slice slice-lg ">
         <div class="container">
             
             <div class="py-6">
@@ -298,7 +298,7 @@ And the beauty of it is that each individual module functions as a complete syst
 
     </section>
 
-    <section class="slice slice-lg">
+    <section class="slice slice-lg bg-section-secondary">
            
             <div class="container">
                 <div class="row justify-content-center mb-md">
@@ -350,8 +350,8 @@ And the beauty of it is that each individual module functions as a complete syst
 
      
    
-        <section class="slice bg-gradient-secondary overflow-hidden text-center" id="our-clients">
-            <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"><i class="far fa-angle-up"></i></a>
+        <section class="slice  overflow-hidden text-center" id="our-clients">
+            <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"></a>
             <div class="mb-md  text-center">
                 <!--You minus to give you a correct answer of more than-->
                 <h3 class="h3">More than <b><?=$total_schools-1?>+</b> schools are using ShuleSoft system every day <br>to improve academic performance and boost school revenue. </h3>

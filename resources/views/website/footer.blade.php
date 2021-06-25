@@ -78,7 +78,7 @@
             <div class="col-lg-2 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">Company</h6>
                 <ul class="list-unstyled">
-                    <li><a href="#" target="_blank">About</a>
+                    <li><a href="#" target="_blank">About Us</a>
                     </li>
                     <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
                     </li>
