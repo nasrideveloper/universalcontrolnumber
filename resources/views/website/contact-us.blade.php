@@ -100,7 +100,7 @@ Kinondoni,<br>3
     </div>
 </section>
 
-    <script>
+<script>
         function submitMessage(){
             $.ajaxSetup({
                 headers: {
@@ -125,13 +125,13 @@ Kinondoni,<br>3
                         $('#success_alert').addClass('show');
                         $('#success_alert').removeAttr('hidden');
                         $('#contact-form').trigger("reset");
-                        Swal(':-)', 'Your message has been sent, will get back to you as soon as we receive it!', 'success')
+                        Swal(':-)', 'Your message has been sent, will get back to you as soon as we receive it!', 'success');
                     },
                     error: function(data){
 
                         $('#error_alert').removeAttr('hidden');
                         $('#error_alert').addClass('show');
-                        Swal(':-(', 'Sorry, something went wrong, your message couldn\'t be sent, please try again later!', 'warning')
+                        Swal(':-(', 'Sorry, something went wrong, your message couldn\'t be sent, please try again later!', 'warning');
                     }
                 })
 

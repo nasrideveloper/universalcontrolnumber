@@ -130,7 +130,7 @@
 <!-- Page plugins -->
 <script src="{{url('template/assets/vendor/highlight/js/highlight.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/fancybox/js/jquery.fancybox.min.js')}}" ></script>
-
+<script src="{{url('public/sweetalert2.all.js')}}"></script>
 
 
 @yield('page-footer')
