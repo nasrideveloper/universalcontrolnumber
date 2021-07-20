@@ -66,6 +66,13 @@ Route::get('/{page}', function ($data) {
 });
 //
 
+Route::get('/morepress/{any}', function ($data) {
+    return view('website.morepress');
+});
+
+Route::get('/readmore/{any}', function ($data) {
+    return view('website.readmore');
+});
 
 Route::get('/', function () {
     return view('website.website');

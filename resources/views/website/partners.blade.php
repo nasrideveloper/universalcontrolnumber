@@ -47,7 +47,7 @@
                     <h5 class="h3">Intergrate With ShuleSoft</h5>
                        
                        <p>
-                       As a ShuleSoft Partner you will get  access to the system . We will intergrate with our schools and  work together on requirements. 
+                       As a ShuleSoft Partner you will get  access to the system . Have an excellent opportunity for ShuleSoft partners to expand your business with a quality, approved and trusted product. 
                        </p>
                     </div>
                 </div>

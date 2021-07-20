@@ -1,32 +1,20 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
 <main>
-   
+   <?php
+      $id = request()->segment(2);
+      $event = \App\Model\Events::where('id', $id)->first();
+   ?>   
     <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
             <div class="row">
-      
-            <div class="col-md-12 order-md-1 pr-md-5">
-                    <!-- Heading -->
-                    <h3 class="text-center  mt-4 mb-3 text-white">
-                    <span class=" font-weight-light">ShuleSoft WhatsApp Bot and Telegram release</span>
-                         
-                    </h3>
-               
-                   
-                   
+                <div class="col-md-12 order-md-1 pr-md-5">
+                    <h6 class="text-center  mt-4 mb-3 text-white">{{ $event->title  }}</h6>
                 </div>
-      
-               
             </div>
         </div>
     </section>
@@ -38,81 +26,87 @@
   
     <div class="row mt-4">
       <!-- Column -->
-      <div class="col-md-10 on-hover">
-        <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img3.jpg" alt="wrappixel kit"></a>
-          <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
-          <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">Release of WhatsApp and Telegram Bot on ShuleSoft</a></h5>
-          <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis amet nisi pariatur, aliquid omnis totam fuga facilis libero excepturi aspernatur unde qui? Laboriosam dolor eveniet non neque adipisci architecto cumque.</p>
-
-
-          <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis amet nisi pariatur, aliquid omnis totam fuga facilis libero excepturi aspernatur unde qui? Laboriosam dolor eveniet non neque adipisci architecto cumque.</p>
-
-
-        </div>
-      </div>
-
-     
+      <div class="col-md-8 on-hover">
+       
       <!-- Column -->
-      
+      <div id="carousel1_indicator" class="carousel slide" data-ride="carousel">
+  <ol class="carousel-indicators">
+    <li data-target="#carousel1_indicator" data-slide-to="0" class="active"></li>
+    <li data-target="#carousel1_indicator" data-slide-to="1"></li>
+    <li data-target="#carousel1_indicator" data-slide-to="2"></li>
+  </ol>  
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img class="d-block w-100" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System"> 
     </div>
+    <!-- <div class="carousel-item">
+      <img class="d-block w-100" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img2.jpg" alt="Second slide">
+    </div>
+    <div class="carousel-item">
+      <img class="d-block w-100" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img1.jpg" alt="Third slide">
+    </div> -->
+  </div>
+  <a class="carousel-control-prev" href="#carousel1_indicator" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="sr-only">Previous</span>
+  </a>
+  <a class="carousel-control-next" href="#carousel1_indicator" role="button" data-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="sr-only">Next</span>
+  </a>
+</div>
 
-
-   
-    </section>
-
-  
-    <section class="slice slice-lg  bg-section-secondary text-center">
-        <div class="container">
-    <div class="row mb-3 justify-content-center text-center">
-                <div class="col-lg-6">
-                   
-                    <h2 class=" mt-4">More from Press</h2>
-                    
-                </div>
-            </div>
-            <div class="row mt-4">
-      <!-- Column -->
-    
-      <div class="col-md-4 on-hover">
-        <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img3.jpg" alt="wrappixel kit"></a>
-          <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
-          <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">Release of WhatsApp and Telegram Bot on ShuleSoft</a></h5>
-          <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis amet nisi pariatur, aliquid omnis totam fuga facilis libero excepturi aspernatur unde qui? Laboriosam dolor eveniet non neque adipisci architecto cumque.</p>
-          <a href="readmore"> <span class="btn1 danger">Read More</span></a>
-        </div>
-      </div>
-      <!-- Column -->
-      <div class="col-md-4 on-hover">
-        <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img2.jpg" alt="wrappixel kit"></a>
-          <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
-          <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">New the System can be used by Colleges and University</a></h5>
-          <p class="mt-3">Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ratione obcaecati quam consequatur itaque molestiae cumque ullam eligendi, sapiente autem et excepturi. Delectus sunt ad minus. Deleniti dolores id perspiciatis ipsa?</p>
-          <a href="#"> <span class="btn1 danger">Read More</span></a>
-        </div>
-      </div>
-      <!-- Column -->
-      <div class="col-md-4 on-hover">
-        <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img1.jpg" alt="wrappixel kit"></a>
-          <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">Oct<span class="d-block">23</span></div>
-          <h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">Televesion Media Visit HQ</a></h5>
-          <p class="mt-3">Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam id quis, vel necessitatibus saepe iste doloremque aut quia dolor, dolore, magni voluptatem. Optio quas nam rerum voluptate. Ex, nesciunt id.</p>
-          <a href="#"> <span class="btn1 danger">Read More</span></a>
-        </div>
-      </div>
-      <!-- Column -->
+<h5 class="font-weight-medium mt-3"><a href="#" class="text-decoration-none link">{{ $event->title  }}</a></h5>
+          <p class="mt-3"><?= $event->note  ?></p>
       
     </div>
   </div>
-</div>
-            </div>
-            </div>
+
     </section>
 
-  
+    <section class="slice slice-lg">
+    <div class="blog-home5 py-5">
+  <div class="container">
+    <!-- Row  -->
+    <div class="row justify-content-center">
+      <!-- Column -->
+      <div class="col-md-8 text-center">
+        <h3 class="mb-3">More Latest Events</h3>
+      </div>
+      <!-- Column -->
+    </div>
+    <!-- Row  -->
+    <div class="row mt-4">
+    <?php
+          $events = \App\Model\Events::where('category', 'event')->orderBy('id', 'DESC')->limit(4)->get();
+          if(count($events)){
+          foreach($events as $event){
+      ?>
+      <div class="col-md-4">
+          <a href="<?=url('readmore/'.$event->id )?>">
+          <div class="card b-h-box position-relative font-14 border-0 mb-4">
+          <img class="card-img" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System">
+          <div class="card-img-overlay overflow-hidden">
+            <div class="d-flex align-items-center">
+								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
+                <div class="ml-2">
+									<span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
+								</div>
+						</div>
+            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
+            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
+          </div>
+        </div>   
+          </a>
+      </div>
+      <!-- Column -->
+      <?php } } ?>
+
+    </div>
+  </div>
+</div>
+    </section>
+
     
    
    

@@ -17,7 +17,7 @@
       
             <div class="col-12 col-md-5 col-lg-6 order-md-2 text-center">
                     <!-- Image -->
-                    <figure class="w-100">
+                    <figure class="w-100 opacity-4">
                         <img alt="Image placeholder" src="{{url('public/images/shulesoft_pattern.svg')}}" class="img-fluid mw-md-120" style="opacity:0.8">
                     </figure>
                 </div>
@@ -173,7 +173,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
                
                             
                             <h5 class="h4 lh-130 mb-3">Get one-on-one attention</h5>
-                            <p class="text-muted mb-5">We'll assign a dedicated personnel for your, for free</p>
+                            <p class="text-muted mb-5">We'll assign a dedicated personnel for you,for free</p>
                      
                 </div>
             </div>
@@ -184,7 +184,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
     <div class="row mb-5 justify-content-center text-center">
                 <div class="col-lg-6">
                    
-                    <h2 class="text-white mt-4 mb-4">Become Shulesoft Associate Now</h2>
+                    <h2 class="text-white mt-4 mb-4">Become a Shulesoft Associate Now</h2>
                    <div><a href="register">
                             <span class="btn1 danger mb-5" >Join The Program</span>
                          

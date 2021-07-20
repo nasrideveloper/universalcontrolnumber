@@ -1,12 +1,12 @@
 
  .btn1 {
-  border: 2px solid black;
+  border: 1px solid black;
   background-color: white;
   color: black;
   padding: 14px 28px;
   font-size: 16px;
   cursor: pointer;
-  border-radius:50px;
+  border-radius:10px;
 }
 
 .danger {
@@ -228,47 +228,6 @@
  
   opacity: 0.8;
 }
-.navbar-fixed-top {
-    -webkit-backface-visibility: hidden;
-  }
-  
-  @media screen and (max-width: 991px) {
-  .navbar-collapse {
-    position: relative;
-    display: block !important;
-    top: 0;
-    height: 100%;
-    width: auto;
-    right: 0;
-    z-index: 1032;
-    visibility: visible;
-    background-color: #000;
-    overflow-y: visible;
-    border-top: none;
-    text-align: left;
-    border-left: 1px solid #CCC5B9;
-    padding-right: 0px;
-    padding-left: 40px;
-    padding-top: 15px;
-    margin: 20px;
-    -webkit-transform: translateX(230px);
-    -moz-transform: translateX(230px);
-    -o-transform: translateX(230px);
-    -ms-transform: translateX(230px);
-    transform: translateX(230px);
-    -webkit-transition: all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1);
-    -moz-transition: all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1);
-    -o-transition: all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1);
-    -ms-transition: all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1);
-    transition: all 0.33s cubic-bezier(0.685, 0.0473, 0.346, 1);
-  }
-  .navbar-collapse ul {
-    position: relative;
-    z-index: 3;
-    height: 95%;
-  }
-}
-  
 
 
 .blog-home5 {
@@ -486,3 +445,74 @@
   background: #316ce8;
 }
 
+.service-33 {
+  font-family: "Montserrat", sans-serif;
+	color: #8d97ad;
+  font-weight: 300;
+}
+
+.service-33 h1, .service-33 h2, .service-33 h3, .service-33 h4, .service-33 h5, .service-33 h6 {
+  color: #3e4555;
+}
+
+.service-33 .badge {
+	line-height: 14px;
+}
+
+.service-33 .badge-danger {
+	background: #ff4d7e;
+}
+
+.service-33 .btn-danger {
+	background-color: #ff4d7e !important;
+	border-color: #ff4d7e !important;
+}
+
+.service-33 .wrap-service-33 .play-btn {
+  position: relative;
+}
+
+.service-33 .wrap-service-33 .play-btn span.display-1 {
+  font-weight: 500;
+  opacity: 0.15;
+}
+
+.service-33 .wrap-service-33 .play-btn a {
+  position: absolute;
+  left: 40px;
+  top: 20px;
+  color: #263238;
+  font-weight: 500;
+}
+
+.service-33 .wrap-service-33 .play-btn a span {
+  -webkit-box-shadow: 2px 8px 20px rgba(255, 77, 126, 0.5);
+  box-shadow: 2px 8px 20px rgba(255, 77, 126, 0.5);
+}
+
+.service-33 .wrap-service-33 .play-btn a:hover {
+  color: #ff4d7e;
+}
+
+.service-33 a {
+	text-decoration: none;
+}
+
+.service-33 .btn-md {
+    padding: 18px 0px;
+    width: 60px;
+    height: 60px;
+    font-size: 20px;
+}
+
+.list-display li {
+  margin-bottom: .4rem;
+  font-size: .9rem;
+}
+
+
+
+
+
+
+.

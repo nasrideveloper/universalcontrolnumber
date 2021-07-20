@@ -54,12 +54,20 @@
                 <p class="text-sm"></p>
             </div>
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
-
+            <h6 class="heading mb-3">Product</h6>
+                <ul class="list-unstyled text-small">
+                    <li><a href="{{url('parent_app')}}">Parent Experience</a>
+                    </li>
+                    <li><a href="#">SMS GateWay App</a>
+                    </li>
+                    
+                    </li>
+                </ul>
             </div>
             <div class="col-lg-2 col-6 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">About</h6>
                 <ul class="list-unstyled text-small">
-                    <li><a href="{{url('website#ss_features')}}">Features</a>
+                    <li><a href="{{url('modules')}}">Features</a>
                     </li>
                     <li><a href="{{url('privacy')}}">Privacy</a>
                     </li>
@@ -70,11 +78,11 @@
             <div class="col-lg-2 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">Company</h6>
                 <ul class="list-unstyled">
-                    <li><a href="http://www.inetstz.com/about" target="_blank">About</a>
+                    <li><a href="#" target="_blank">About Us</a>
                     </li>
                     <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
                     </li>
-                    <li><a href="http://www.inetstz.com/contact-us" target="_blank">Contact</a>
+                    <li><a href="{{url('contact-us')}}" target="_blank">Contact</a>
                     </li>
                 </ul>
             </div>
