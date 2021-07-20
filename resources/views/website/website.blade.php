@@ -426,33 +426,7 @@ And the beauty of it is that each individual module functions as a complete syst
    
             <div class="container border-left border-right ">
                 <div class="row">
-                    <?php
-                        $selection = ['badge-info','badge-warning','badge-primary'];
-                        $i=0;
-                    ?>
-<!--                    foreach($schools_details as $school_details)
-
-                    <div class="col-lg-3 mb-5 mb-lg-2">
-                        <div data-animate-hover="1" data-toggle="hidden">
-                            <div class="card shadow animate-this border-0">
-                                <div class="py-5 text-center">
-                                    <img alt="{{$school_details->sname}}, School Management System, Dar es salaam Tanzania" data-src="{{'https://demo.shulesoft.com/storage/uploads/images/'.$school_details->photo}}" class="img-saturate lozad" style="width: 100px;">
-                                </div>
-                                <div class="px-4 pb-5 text-center">
-                                    <a href="http://{{$school_details->schema_name.'.shulesoft.com'}}" target="_blank">{{$school_details->sname}}</a>
-                                </div>
-                                <div class="px-4 pb-5 text-center">
-                                    <p>{{$school_details->address}}</p>
-                                    <p class="text-black-50" style="background-color: {{'#'.get_gradient($i)}};">Hits: <strong>{{$school_details->count}}</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-<?php $i=+60;?>
-
-                    @endforeach-->
-
-
+                   
                 </div>
 
                 <div class="fluid-paragraph text-center mt-5">
