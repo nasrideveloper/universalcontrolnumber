@@ -362,9 +362,9 @@
 
             </div>
 
-
-
-          <!--    <div class="testimonial3 py-5 bg-light">
+    <?php
+    /*
+ <div class="testimonial3 py-5 bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 text-center">
@@ -372,28 +372,30 @@
 
       </div>
     </div>
-  
+        $feedbacks = \App\Model\Feedback::whereRaw('LENGTH(feedback) > 20')->orderBy('id', 'desc')->paginate();
+    ?>
    <div class="owl-carousel owl-theme testi3 mt-4">
-    foreach($schools_details as $school_details)
+    @foreach($feedbacks as $feedback)
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
-            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <h6 class="font-weight-light mb-3">“<?= $feedback->feedback ?>”</h6>
+            <p><?= date('d M Y h:m:i', strtotime($feedback->created_at)) ?></p> 
             <div class="d-block d-md-flex align-items-center">
               <span class="thumb-img"><img src="template/assets/img/schools/stfrancis.png" alt="wrapkit" class="rounded-circle"/></span>
               <div class="ml-3">
-                <h6 class="mb-0 customer">Madam Mecry</h6>
+                <h6 class="mb-0 customer"><?= $feedback->schema ?></h6>
               
               </div>
             </div>
           </div>
         </div>
       </div>
-      endforeach
-    
+      @endforeach
     </div>
   </div>
-</div> -->
+</div>
+    */ ?>
 
    
             <div class="container border-left border-right ">
@@ -402,7 +404,7 @@
                         $selection = ['badge-info','badge-warning','badge-primary'];
                         $i=0;
                     ?>
-<!--                    @foreach($schools_details as $school_details)
+<!--                    foreach($schools_details as $school_details)
 
                     <div class="col-lg-3 mb-5 mb-lg-2">
                         <div data-animate-hover="1" data-toggle="hidden">
