@@ -71,6 +71,7 @@
                 <ul class="list-unstyled text-small">
                     <li><a href="{{url('modules')}}">Features</a>
                     </li>
+                    
                     <li><a href="{{url('privacy')}}">Privacy</a>
                     </li>
                     <li><a href="https://www.instagram.com/explore/tags/safariyashulesoft/" target="_blank"  data-src="">#SafariYaShuleSoft</a>
@@ -81,6 +82,9 @@
                 <h6 class="heading mb-3">Company</h6>
                 <ul class="list-unstyled">
                     <li><a href="#" target="_blank">About Us</a>
+                    </li>
+                    <li>
+                    <a href="https://blog.shulesoft.com" >Blog</a>
                     </li>
                     <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
                     </li>
