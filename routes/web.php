@@ -81,7 +81,3 @@ Route::post('contact-us', 'SupportController@contact_us');
 Route::post('demo-request', 'SupportController@demo_request');
 Route::post('join_now_request', 'SupportController@join_now_request');
 Route::post('register', 'SupportController@register');
-
-
-
-
