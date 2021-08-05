@@ -391,9 +391,9 @@ And the beauty of it is that each individual module functions as a complete syst
 
             </div>
 
-
-
-          <!--    <div class="testimonial3 py-5 bg-light">
+    <?php
+    /*
+ <div class="testimonial3 py-5 bg-light">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-md-8 text-center">
@@ -401,59 +401,35 @@ And the beauty of it is that each individual module functions as a complete syst
 
       </div>
     </div>
-  
+        $feedbacks = \App\Model\Feedback::whereRaw('LENGTH(feedback) > 20')->orderBy('id', 'desc')->paginate();
+    ?>
    <div class="owl-carousel owl-theme testi3 mt-4">
-    foreach($schools_details as $school_details)
+    @foreach($feedbacks as $feedback)
       <div class="item">
         <div class="card card-shadow border-0 mb-4">
           <div class="card-body">
-            <h6 class="font-weight-light mb-3">“Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Cras venene veliel vestibulum.”</h6>
+            <h6 class="font-weight-light mb-3">“<?= $feedback->feedback ?>”</h6>
+            <p><?= date('d M Y h:m:i', strtotime($feedback->created_at)) ?></p> 
             <div class="d-block d-md-flex align-items-center">
               <span class="thumb-img"><img src="template/assets/img/schools/stfrancis.png" alt="wrapkit" class="rounded-circle"/></span>
               <div class="ml-3">
-                <h6 class="mb-0 customer">Madam Mecry</h6>
+                <h6 class="mb-0 customer"><?= $feedback->schema ?></h6>
               
               </div>
             </div>
           </div>
         </div>
       </div>
-      endforeach
-    
+      @endforeach
     </div>
   </div>
-</div> -->
+</div>
+    */ ?>
 
    
             <div class="container border-left border-right ">
                 <div class="row">
-                    <?php
-                        $selection = ['badge-info','badge-warning','badge-primary'];
-                        $i=0;
-                    ?>
-<!--                    @foreach($schools_details as $school_details)
-
-                    <div class="col-lg-3 mb-5 mb-lg-2">
-                        <div data-animate-hover="1" data-toggle="hidden">
-                            <div class="card shadow animate-this border-0">
-                                <div class="py-5 text-center">
-                                    <img alt="{{$school_details->sname}}, School Management System, Dar es salaam Tanzania" data-src="{{'https://demo.shulesoft.com/storage/uploads/images/'.$school_details->photo}}" class="img-saturate lozad" style="width: 100px;">
-                                </div>
-                                <div class="px-4 pb-5 text-center">
-                                    <a href="http://{{$school_details->schema_name.'.shulesoft.com'}}" target="_blank">{{$school_details->sname}}</a>
-                                </div>
-                                <div class="px-4 pb-5 text-center">
-                                    <p>{{$school_details->address}}</p>
-                                    <p class="text-black-50" style="background-color: {{'#'.get_gradient($i)}};">Hits: <strong>{{$school_details->count}}</strong></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-<?php $i=+60;?>
-
-                    @endforeach-->
-
-
+                   
                 </div>
 
                 <div class="fluid-paragraph text-center mt-5">
