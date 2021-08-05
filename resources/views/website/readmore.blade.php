@@ -38,7 +38,7 @@
   </ol>  
   <div class="carousel-inner">
     <div class="carousel-item active">
-      <img class="d-block w-100" src="<?= isset($event->attachment_path) ? $event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System"> 
+      <img class="d-block w-100" src="<?= isset($event->attachment_path) ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System"> 
     </div>
     <!-- <div class="carousel-item">
       <img class="d-block w-100" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img2.jpg" alt="Second slide">
@@ -87,7 +87,7 @@
       <div class="col-md-4">
           <a href="<?=url('readmore/'.$event->id )?>">
           <div class="card b-h-box position-relative font-14 border-0 mb-4">
-          <img class="card-img" src="<?= isset($event->attachment_path) ? $event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System">
+          <img class="card-img" src="<?= isset($event->attachment_path) ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System">
           <div class="card-img-overlay overflow-hidden">
             <div class="d-flex align-items-center">
 								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
