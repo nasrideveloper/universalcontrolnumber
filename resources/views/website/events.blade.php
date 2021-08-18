@@ -10,9 +10,7 @@
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
 <main>
-
-
-      
+     
     <section class="slice bg-gradient-primary pb-50">
     <div class="bg-overlay position-absolute"></div>
         <div class="container position-relative zindex-1 pt-3 pb-3">
@@ -58,64 +56,58 @@ amidst covid-19</strong></h1>
           </div>
         </div>
     </section>
-    
+
     <section class="slice slice-lg">
-    <div class="blog-home5 py-5">
-  <div class="container">
-    <!-- Row  -->
-    <div class="row justify-content-center">
-      <!-- Column -->
-      <div class="col-md-8 text-center">
-        <h3 class="mb-3">Latest from ShuleSoft</h3>
-        <h6 class="subtitle font-weight-normal">See the latest events in ShuleSoft</h6>
-      </div>
-      <!-- Column -->
-      
-<?php
-          $events = \App\Model\Events::where('category', 'event')->orderBy('id', 'DESC')->get();
-          if(count($events)){
-          foreach($events as $event){
-      ?>
-    </div>
-    <!-- Row  -->
-    <div class="row mt-4">
-      <!-- Column -->
-      
-      <div class="col-md-4">
-      <a href="<?=url('readmore/'.$event->id )?>">
-          <div class="card b-h-box position-relative font-14 border-0 mb-4">
-          <img class="card-img" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
-          <div class="card-img-overlay overflow-hidden">
-            <div class="d-flex align-items-center">
-								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
-                <div class="ml-2">
-									<span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
-								</div>
-						</div>
-            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
-            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
-          </div>
-        </div>   
-          </a>
-      </div>
+        <div class="blog-home5 py-5">
+            <div class="container">
+                <!-- Row  -->
+                <div class="row justify-content-center">
+                    <!-- Column -->
+                    <div class="col-md-8 text-center">
+                        <h3 class="mb-3">Latest from ShuleSoft</h3>
+                        <h6 class="subtitle font-weight-normal">See the latest events in ShuleSoft</h6>
+                    </div>
+                    <!-- Column -->
+                </div>
+                <!-- Row  -->
+                <div class="row mt-4">
+                    <!-- Column -->
+                    <?php
+                 
+                    $events = DB::select('select  a.id,a.title, a.note, a.event_date,a.start_time,a.end_time, a.meeting_link, b.path as file_path, c.path as attachment_path from admin.events a left join admin.company_files b on b.id=a.file_id left join admin.company_files c on c.id=a.attach_id order by a.id desc');
+              
+                    if (!empty($events)) {
+                        foreach ($events as $event) {
+                            ?>
+                            <div class="col-md-4">
+                                <a href="<?= url('readmore/' . $event->id) ?>">
+                                    <div class="card b-h-box position-relative font-14 border-0 mb-4">
+                                        <img class="card-img" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
+                                        <div class="card-img-overlay overflow-hidden">
+                                            <div class="d-flex align-items-center">
+                                                <span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
+                                                <div class="ml-2">
+                                                    <span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
+                                                </div>
+                                            </div>
+                                            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
+                                            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
+                                        </div>
+                                    </div>   
+                                </a>
+                            </div>
+                            <!-- Column -->
 
+                            <?php
+                        }
+                    }
+                    ?>
 
-      <!-- Column -->
+                </div>
+            </div>
+        </div>
 
-      <?php
-       } 
-    }
-    ?>
-
- 
-    </div>
-  </div>
-</div>
     </section>
 
 </main>
-
-  
-
-
 @endsection

@@ -51,10 +51,10 @@ return [
         'pgsql' => [
            'driver' => 'pgsql',
             'host' => '127.0.0.1',
-            'port' => 5432,
-            'database' => 'shulesoft',
+            'port' =>5432,
+            'database' => 'vps',
             'username' => 'postgres',
-            'password' =>'rich40nal',
+            'password' =>'tabita',
             'charset' => 'utf8',
             'prefix' => '',
             'schema' =>'admin',
