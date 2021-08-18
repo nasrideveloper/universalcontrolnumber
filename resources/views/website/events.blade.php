@@ -46,8 +46,8 @@ amidst covid-19</strong></h1>
               <div class="mt-5">
                             
                         
-                            <a href="https://admin.shulesoft.com/register" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6">
-                            <span class="btn-inner--text">Register Now</span>
+                            <a href="https://us02web.zoom.us/j/85178832151?pwd=VlZpck1WQmVQelVRWEM5b1R3UUd0QT09" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6">
+                            <span class="btn-inner--text">Join Us Now</span>
                             <span class="btn-inner--icon"> <i class="far fa-edit"></i></span>
                             </a>
 
