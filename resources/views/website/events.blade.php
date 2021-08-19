@@ -36,21 +36,10 @@
                             </div>
         </div>  
           <div class="col-12 col-md-7 pr-md-5 text-left align-self-center "> 
-              <h1 class="mb-4 text-white font-weight-bold  "><strong>Sustain your school academic 
-and financial growth 
-amidst covid-19</strong></h1>
+              <h1 class="mb-4 text-white font-weight-bold  "><strong>ShuleSoft Events</strong></h1>
              
-              <p class="lead text-white" style="font-size: 20px;" ><i class="fa fa-calendar"></i> 18th August 2021</p>
-              <div class="mt-5">
-                            
-                        
-                            <a href="https://us02web.zoom.us/j/85178832151?pwd=VlZpck1WQmVQelVRWEM5b1R3UUd0QT09" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6">
-                            <span class="btn-inner--text">Join Us Now</span>
-                            <span class="btn-inner--icon"> <i class="far fa-edit"></i></span>
-                            </a>
-
-                           
-                        </div>
+             
+              
             </div>
           
           </div>
@@ -85,7 +74,7 @@ amidst covid-19</strong></h1>
                                         <img class="card-img" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
                                         <div class="card-img-overlay overflow-hidden">
                                             <div class="d-flex align-items-center">
-                                                <span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
+                                                <span class="bg-danger-gradient badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
                                                 <div class="ml-2">
                                                     <span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
                                                 </div>
