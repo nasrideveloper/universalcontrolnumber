@@ -13,44 +13,24 @@
      
     <section class="slice bg-gradient-primary pb-50">
     <div class="bg-overlay position-absolute"></div>
-        <div class="container position-relative zindex-1 pt-3 pb-3">
-          <div class="row  text-center align-content-center justify-content-between ">
-          <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block">
-            <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
-            -->
-            <div class="frame-laptop swiper-js-container">
-                                <img alt="Image placeholder" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
-                                <div class="frame-inner">
-                                    <div class="swiper-container h-100">
-                                        <div class="swiper-wrapper">
-                                            <div class="swiper-slide">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                    <img alt="Image placeholder" src="template/assets/img/backgrounds/webinar.png">
-                                                </div>
-                                            </div>
-                                           
-                                          
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-        </div>  
-          <div class="col-12 col-md-7 pr-md-5 text-left align-self-center "> 
-              <h1 class="mb-4 text-white font-weight-bold  "><strong>ShuleSoft Events</strong></h1>
-             
-             
-              
+    <div class="container pt-lg">
+            <div class="row">
+      
+            
+                <div class="col-12 col-md-7 col-lg-6 order-md-1 pr-md-5">
+                <h1 class="mb-4 text-white font-weight-bold  "><strong>ShuleSoft Events</strong></h1>
+                </div>
+      
+               
             </div>
-          
-          </div>
+        </div>
+        
         </div>
     </section>
-
-    <section class="slice slice-lg">
-        <div class="blog-home5 py-5">
+    <section class="slice slice-lg bg-secondary">
+    
             <div class="container">
-                <!-- Row  -->
-                <div class="row justify-content-center">
+            <div class="row justify-content-center">
                     <!-- Column -->
                     <div class="col-md-8 text-center">
                         <h3 class="mb-3">Latest from ShuleSoft</h3>
@@ -58,9 +38,9 @@
                     </div>
                     <!-- Column -->
                 </div>
-                <!-- Row  -->
-                <div class="row mt-4">
-                    <!-- Column -->
+                <div class="row row-grid">
+                    
+
                     <?php
                  
                     $events = DB::select('select  a.id,a.title, a.note, a.event_date,a.start_time,a.end_time, a.meeting_link, b.path as file_path, c.path as attachment_path from admin.events a left join admin.company_files b on b.id=a.file_id left join admin.company_files c on c.id=a.attach_id order by a.id desc');
@@ -68,35 +48,35 @@
                     if (!empty($events)) {
                         foreach ($events as $event) {
                             ?>
-                            <div class="col-md-4">
+                            <div class="col-lg-4">
                                 <a href="<?= url('readmore/' . $event->id) ?>">
-                                    <div class="card b-h-box position-relative font-14 border-0 mb-4">
-                                        <img class="card-img" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
-                                        <div class="card-img-overlay overflow-hidden">
-                                            <div class="d-flex align-items-center">
-                                                <span class="bg-danger-gradient badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
-                                                <div class="ml-2">
-                                                    <span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
+                                    <div class="card shadow-sm shadow--hover">
+                                        <img class="card-img-top" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image">
+                                        <div class="card-body py-5 text-center">
+                                        <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
+                                        <h6 class="text-muted mt-4 mb-0">{{ date('d M, Y', strtotime($event->event_date)) }}</h6>
                                                 </div>
-                                            </div>
-                                            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
+                                            
+                                            
                                             <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
                                         </div>
+                                        </a>
                                     </div>   
-                                </a>
-                            </div>
-                            <!-- Column -->
+                                
 
-                            <?php
+                                    <?php
                         }
                     }
                     ?>
-
-                </div>
+                        </div>
+                    
+                    
+                    
+               
+               
             </div>
-        </div>
-
-    </section>
+        </section>
+   
 
 </main>
 @endsection
