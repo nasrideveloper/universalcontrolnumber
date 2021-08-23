@@ -58,7 +58,7 @@
                                                 </div>
                                             
                                             
-                                            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
+                                            <p class="card-text text-center">{{ substr(strip_tags($event->note), 0, 30) }}....</p>
                                         </div>
                                         </a>
                                     </div>   
