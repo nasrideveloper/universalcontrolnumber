@@ -3,17 +3,21 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-        <meta name="description" content="An online school management system in Dar es Salaam, Tanzania">
+        <meta name="description" content=" An online school management system that address every school challenge gives you power to improve academic performance,connect with parents, boost revenue collection | Dar es Salaam, Tanzania">
         <meta name="author" content="INETS Company Limited | ShuleSoft School Management System">
         <meta name="theme-color" content="#ed3bga">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="google-site-verification" content="jGPlTAvM4q5v8mVtcQzIv2XDXfsGJ4cSN1ogC_YYt30" />
-        <title>ShuleSoft School Management System</title>
+        <title> ShuleSoft School Management System</title>
 
         <!-- Favicon -->
+        <link rel="apple-touch-icon" sizes="180x180" href="{{url('template/assets/img/backgrounds/apple-touch-icon.png')}}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{url('template/assets/img/backgrounds/favicon-32x32.png')}}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{url('template/assets/img/backgrounds/favicon-16x16.png')}}">
+        <link rel="manifest" href="{{url('template/assets/img/backgrounds/site.webmanifest')}}">
+
         <link href="{{url('images/shulesoft_logo.png')}}" rel="icon">
-        <script
-            src="https://code.jquery.com/jquery-3.4.1.min.js"
+        <script src="https://code.jquery.com/jquery-3.4.1.min.js"
             integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
         crossorigin="anonymous"></script>
         <script src="https://code.jquery.com/jquery-2.x-git.min.js"></script>
@@ -84,7 +88,7 @@
 
                 <div class="container">
                     <a class="navbar-brand mr-lg-5" href="{{url('')}}">
-                        <img alt="Image placeholder" src="{{url('template/assets/img/brand/white.png')}}" style="height: 50px;">
+                        <img alt="School Management System" src="{{url('template/assets/img/brand/white.png')}}" style="height: 50px;">
                     </a>
 
                     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbar-main-collapse" aria-controls="navbar-main-collapse" aria-expanded="false" aria-label="Toggle navigation">

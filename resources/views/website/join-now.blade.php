@@ -1,11 +1,6 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 <main>

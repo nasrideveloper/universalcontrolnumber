@@ -40,12 +40,7 @@
     <div class="carousel-item active">
       <img class="d-block w-100" src="<?= isset($event->attachment_path) ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System"> 
     </div>
-    <!-- <div class="carousel-item">
-      <img class="d-block w-100" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img2.jpg" alt="Second slide">
-    </div>
-    <div class="carousel-item">
-      <img class="d-block w-100" src="https://www.wrappixel.com/demos/ui-kit/wrapkit/assets/images/blog/blog-home/img1.jpg" alt="Third slide">
-    </div> -->
+   
   </div>
   <a class="carousel-control-prev" href="#carousel1_indicator" role="button" data-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
@@ -90,7 +85,7 @@
           <img class="card-img" src="<?= isset($event->attachment_path) ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System">
           <div class="card-img-overlay overflow-hidden">
             <div class="d-flex align-items-center">
-								<span class="bg-danger-gradiant badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
+								<span class="bg-danger-gradient badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
                 <div class="ml-2">
 									<span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
 								</div>

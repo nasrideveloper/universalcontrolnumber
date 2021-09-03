@@ -8,15 +8,15 @@
 
 use App\Model\All_setting;
 
-//use Illuminate\Support\Facades\DB;
+// use Illuminate\Support\Facades\DB;
 //  $schools_details = All_setting::with(['all_logs'])->orderBy('schema_name','ASC')
 //        ->paginate(16);
-// $schools_details = All_setting::
-//         whereNotIn("schema_name", ['accounts', 'public', 'admin'])->where('payment_status', 1)
-//         ->select('sname', 'photo', 'schema_name', 'address')
-//         ->paginate(16);
+$schools_details = All_setting::
+        whereNotIn("schema_name", ['accounts', 'public', 'admin'])->where('payment_status', 1)
+        ->select('sname', 'photo', 'schema_name', 'address')
+        ->paginate(16);
 
-// $total_schools = DB::table('admin.all_classlevel')->count();
+$total_schools = DB::table('admin.all_classlevel')->count();
 
 //Query for schools with logs, sort them in descending order
 //$schools_details = DB::select('select  count(b.*), a."schema_name",a.photo,a.schema_name,a.sname,a.address from admin.all_setting a join admin.all_log b on a."schema_name"=b."schema_name" where a."schema_name" not in (\'accounts\',\'public\',\'admin\') and a."payment_status"=1 group by a."schema_name",a.photo,a.schema_name,a.sname,a.address order by count desc;');
@@ -59,13 +59,13 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
             <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
             -->
             <div class="frame-laptop swiper-js-container">
-                                <img alt="Image placeholder" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
+                                <img alt="School Management System" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
                                 <div class="frame-inner">
                                     <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
                                         <div class="swiper-wrapper">
                                             <div class="swiper-slide" data-swiper-autoplay="8000">
                                                 <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                    <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website.png">
+                                                    <img alt="School" src="template/assets/img/laptop/shulesoft website.png">
                                                 </div>
                                             </div>
                                             <div class="swiper-slide" data-swiper-autoplay="8000">
@@ -356,7 +356,7 @@ And the beauty of it is that each individual module functions as a complete syst
             <div class="mb-md  text-center">
                 <!--You minus to give you a correct answer of more than-->
                 <h3 class="h3">More 
-                    <!--than <b>+</b>-->
+                    <!--than <b>+<?=$total_schools-1?></b>-->
                     schools are using ShuleSoft system every day <br>to improve academic performance and boost school revenue. </h3>
                 <div class="text-center mt-4">
                 
