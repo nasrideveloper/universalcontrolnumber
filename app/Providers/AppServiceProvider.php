@@ -168,8 +168,6 @@ class AppServiceProvider extends ServiceProvider {
             'longitude' => $longtude,
             'zip_code' => $zip_code,
         );
-
-
         return DB::table('admin.website_logs')->insert($logs);
     }
 
@@ -235,7 +233,6 @@ class AppServiceProvider extends ServiceProvider {
         );
 
         foreach ($browser_array as $regex => $value) {
-
             if (preg_match($regex, $user_agent)) {
                 $browser = $value;
             }

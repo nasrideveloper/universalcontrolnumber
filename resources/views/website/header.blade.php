@@ -127,7 +127,7 @@
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                             <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Company<i class="fas fa-caret-down px-2" ></i></a>
                         <div class="dropdown-menu dropdown-menu-single dropdown-menu-arrow mt-1">
-                            <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a>
+                            <!-- <a href="#" class="dropdown-item"><i class="fa fa-exclamation-circle" style="color:#1cbfa2;"></i>About Us</a> -->
                             <a href="{{ url('press') }}" class="dropdown-item"><i class="fa fa-newspaper" style="color:#1cbfa2;"></i>Press</a>
                             <a href="http://bit.do/shulesoft_career" class="dropdown-item"><i class="fa fa-chart-line" style="color:#1cbfa2;"></i>Career</a>
                             <a href="{{url('contact-us')}}" class="dropdown-item"><i class="fa fa-envelope" style="color:#1cbfa2;"></i>Contact</a>
