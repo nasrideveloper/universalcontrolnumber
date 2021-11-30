@@ -31,10 +31,10 @@
             <div class="col-lg-6 align-self-center"> <span class="badge badge-success rounded-pill px-3 py-1 font-weight-light">Interview</span>
                 <h3 class="my-3 text-uppercase">{{ $event->title }}</h3>
                 <p class="mt-3"><?=$event->note?></p>
-                <div>  <a href="{{ $event->meeting_link }}" class="btn btn-danger buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
+                <a href="{{ $event->meeting_link }}" class="btn btn-danger buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
                             <span class="btn-inner--text">Play Now</span>
                             <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
-                            </a></div>
+                            </a>
             </div>
             <div class="col-lg-6">
 							<img src="<?= !empty($event->meeting_link) ? 'https://img.youtube.com/vi/'.$event->meeting_link.'/hqdefault.jpg' : 'https://img.youtube.com/vi/NDiqQeyl1UE/hqdefault.jpg' ?>" class="img-fluid"/>
