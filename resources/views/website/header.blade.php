@@ -120,7 +120,7 @@
                             
                     </li>
                             <li class="nav-item">
-                                <a href="associates" class="nav-link">Associates</a>
+                                <a href="associates" class="nav-link">Partner</a>
                             </li>
                             
                             <li>
