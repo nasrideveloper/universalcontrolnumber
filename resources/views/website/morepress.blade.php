@@ -31,10 +31,13 @@
             <div class="col-lg-6 align-self-center"> <span class="badge badge-success rounded-pill px-3 py-1 font-weight-light">Interview</span>
                 <h3 class="my-3 text-uppercase">{{ $event->title }}</h3>
                 <p class="mt-3"><?=$event->note?></p>
-                <div class="play-btn">  <a href="<?=  !empty($event->file_id) ? $event->file->path : '#' ?>"><span class="btn rounded-circle btn-danger btn-md mr-3"><i class="icon-doc"></i></span> View Attachment</a> </div>
+                <div class="play-btn">  <a href="{{ $event->meeting_link }}" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
+                            <span class="btn-inner--text">Watch Now</span>
+                            <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
+                            </a></div>
             </div>
             <div class="col-lg-6">
-							<img src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" class="img-fluid"/>
+							<img src="<?= !empty($event->meeting_link) ? 'https://img.youtube.com/vi/'.$event->meeting_link.'/hqdefault.jpg' : 'https://img.youtube.com/vi/NDiqQeyl1UE/hqdefault.jpg' ?>" class="img-fluid"/>
 						</div>
         </div>
     </div>

@@ -27,7 +27,7 @@
                             </div>
                             <div class="icon-text">
                                 <h3 class="h4">1 month free trial period</h3>
-                                <p class="mb-0">Use our system customized for your needs for free for a month: talk to us <strong class="text-dark">support@shulesoft.com </strong> or <strong class="text-dark">+255754406004</strong>
+                                <p class="mb-0">Use our system customized for your needs for free for a month: talk to us <strong class="text-dark">support@shulesoft.com </strong> or <strong class="text-dark">+255655406004</strong>
                                 </p>
                                 <a href="{{url('join-now')}}" class="alert alert-news" data-toggle="tooltip" data-original-title="Start Now">
                                     <span class="badge badge-pill badge-warning">New</span>
