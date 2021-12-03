@@ -13,7 +13,7 @@
                 <div class="col-12 col-md-7 col-lg-6 order-md-1 pr-md-5">
                     <!-- Heading -->
                     <h3 class="display-6 text-center text-md-left mb-3 text-white">
-                    <span class="display-4 font-weight-light"> Apply to become a ShuleSoft Associate</span>
+                    <span class="display-4 font-weight-light"> Apply to become a ShuleSoft Partner</span>
                          
                     </h3>
                    
