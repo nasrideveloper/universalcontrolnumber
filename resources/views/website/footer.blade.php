@@ -59,10 +59,15 @@
                     <li><a href="{{url('parent_app')}}">Parent Experience</a>
                     </li>
                 
-                    <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience">
+                   <li> <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience">
                     <img src="{{url('template/assets/img/brand/google.png')}}" alt="Footer logo" style="height: 70px;">
+                </a></li>
+                <li>
+                <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627">
+                    <img src="{{url('template/assets/img/brand/appstore.png')}}" alt="Footer logo" style="height: 55px;">
                 </a>
-                    
+                </li>
+               
                 </ul>
                 
             </div>
