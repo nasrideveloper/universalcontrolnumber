@@ -7,12 +7,12 @@
 use App\Model\All_setting;
 
 // use Illuminate\Support\Facades\DB;
- $schools_details = All_setting::with(['all_logs'])->orderBy('schema_name','ASC')
-       ->paginate(16);
-$schools_details = All_setting::
-        whereNotIn("schema_name", ['accounts', 'public', 'admin'])->where('payment_status', 1)
-        ->select('sname', 'photo', 'schema_name', 'address')
-        ->paginate(16);
+//  $schools_details = All_setting::with(['all_logs'])->orderBy('schema_name','ASC')
+//        ->paginate(16);
+// $schools_details = All_setting::
+//         whereNotIn("schema_name", ['accounts', 'public', 'admin'])->where('payment_status', 1)
+//         ->select('sname', 'photo', 'schema_name', 'address')
+//         ->paginate(16);
 
 $total_schools = DB::table('admin.all_classlevel')->count();
 
