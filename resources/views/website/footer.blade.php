@@ -52,21 +52,28 @@
                     <img src="{{url('template/assets/img/brand/white.png')}}" alt="Footer logo" style="height: 70px;">
                 </a>
                 <p class="text-sm"></p>
+                <ul class="list-unstyled text-small">
+                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover mr-4 mb-4">
+                                    <i class="fab fa-google-play "></i> 
+                                    <span class="btn-inner--text">Download on the</span> 
+                                    <span class="btn-inner--brand ">Play Store</span>
+                                </a>
+
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                                    <i class="fab fa-apple "></i> 
+                                    <span class="btn-inner--text ">Get it on</span> 
+                                    <span class="btn-inner--brand ">App Store</span>
+                                </a>
+                </ul>
             </div>
+            
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
             <h6 class="heading mb-3">Product</h6>
                 <ul class="list-unstyled text-small">
                     <li><a href="{{url('parent_app')}}">Parent Experience</a>
                     </li>
-                
-                   <li> <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience">
-                    <img src="{{url('template/assets/img/brand/google.png')}}" alt="Footer logo" style="height: 70px;">
-                </a></li>
-                <li>
-                <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627">
-                    <img src="{{url('template/assets/img/brand/appstore.png')}}" alt="Footer logo" style="height: 55px;">
-                </a>
-                </li>
+                 
+                   
                
                 </ul>
                 
