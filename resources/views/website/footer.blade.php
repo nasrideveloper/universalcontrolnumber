@@ -3,7 +3,7 @@
     <div class="container">
 
         <div class="row">
-            <div class="col-md-6 mb-5 mb-md-0">
+            <div class="col-md-6 mb-5 mb-md-0 h-50">
                 <div class="card bg-gradient-dark shadow shadow-lg--hover border-0 position-relative zindex-100">
                     <div class="card-body py-5">
                         <div class="d-flex align-items-start">
@@ -18,7 +18,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-6 mb-5 mb-md-0">
+            <div class="col-md-6 mb-5 mb-md-0 h-50">
                 <div class="card bg-gradient-secondary shadow shadow-lg--hover border-0 position-relative zindex-100">
                     <div class="card-body py-5">
                         <div class="d-flex align-items-start">
@@ -44,7 +44,7 @@
 </section>
 </main>
 
-<footer class="footer footer-dark bg-gradient-primary footer-rotate">
+<footer class="footer footer-dark bg-gradient-primary">
     <div class="container">
         <div class="row pt-md">
             <div class="col-lg-4 mb-5 mb-lg-0">
@@ -72,6 +72,9 @@
                 <ul class="list-unstyled text-small">
                     <li><a href="{{url('parent_app')}}">Parent Experience</a>
                     </li>
+                    <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a>
+                    </li>
+                   
                  
                    
                
@@ -102,6 +105,8 @@
                     </li>
                     <li><a href="{{url('contact-us')}}" target="_blank">Contact</a>
                     </li>
+                    <li><a href="https://supports.shulesoft.com" target="_blank">Support</a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -112,20 +117,25 @@
                 </div>
             </div>
             <div class="col-md-6">
-                <ul class="nav justify-content-center justify-content-md-end mt-3 mt-md-0">
+                <ul class="nav justify-content-center justify-content-md-center mt-3 mt-md-0">
                     <li class="nav-item">
                         <a class="nav-link" href="https://twitter.com/shulesoft" target="_blank">
-                            <i class="fab fa-twitter"></i>
+                            <i class="fab fa-twitter fa-2x"></i>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link active" href="https://instagram.com/shulesoft_" target="_blank">
-                            <i class="fab fa-instagram"></i>
+                            <i class="fab fa-instagram fa-2x"></i>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link" href="https://facebook.com/shulesoft" target="_blank">
-                            <i class="fab fa-facebook"></i>
+                            <i class="fab fa-facebook fa-2x"></i>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://facebook.com/shulesoft" target="_blank">
+                            <i class="fab fa-linkedin fa-2x"></i>
                         </a>
                     </li>
                 </ul>

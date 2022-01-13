@@ -7,23 +7,12 @@
 
 <main>
     <section class="slice pb-50 bg-gradient-primary" >
-   
-        <div class="container  pt-lg pb-xl-md">
-            <div class="row">
-            <div class="container position-relative zindex-100">
-                <div class="row row-grid justify-content-around align-items-center">
-                    <div class="col-lg-12">
-                        <div class="pt-lg-md text-center">
-                            <h2 class="heading display-3 font-weight-500 text-white text-uppercase mb-2"><span class="text-white font-weight-500" id="type_1" data-type-this="ShuleSoft Features, ShuleSoft Modules "></span></h2>
-                           
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-               
-      
-               
+    <div class="container  pt-lg">
+            <div class="col-lg-6">
+
+
+                <h5 class="h3 display-5 text-white">ShuleSoft Features</h5>
+
             </div>
         </div>
     </section>
