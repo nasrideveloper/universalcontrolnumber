@@ -134,7 +134,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="https://facebook.com/shulesoft" target="_blank">
+                        <a class="nav-link" href="https://www.linkedin.com/company/shulesoft-tz" target="_blank">
                             <i class="fab fa-linkedin fa-2x"></i>
                         </a>
                     </li>
