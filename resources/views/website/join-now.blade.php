@@ -107,7 +107,7 @@
                                             <label class="form-control-label">Country</label>
                                             <select class="form-control" id="country_select" required="" name="country_id">
 
-                                                <?php
+                                            <?php
                                                 $countries = DB::table('constant.refer_countries')->get();
                                                 foreach ($countries as $country) {
                                                     echo '<option value="' . $country->id . '" class="form-control" id="cv' . $country->id . '">' . $country->country . '</option>';
@@ -156,6 +156,43 @@
                                                 <div class="checkbox">
                                                     <label>
                                                         <input type="checkbox" class="school_level"  name="classlevel[]" value="Nursery"> Nursery 
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8" id="school_zones">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Select School Zone </label>
+                                            <div class="col-sm-12">
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"  value="A-level"> Eastern Zone (Dar, Pwani , Morogoro) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"  value="O-level"> Central Zone (Dodoma, Singida)
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"  value="Primary"> Northern Zone (Arusha, Tanga, Kilimanjaro)
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"   value="Nursery"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"   value="Nursery"> Southern Highlands (Mbeya,Iringa) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="checkbox" class="school_level"   value="Nursery"> Lake Zone (Mwanza,Kagera) 
                                                     </label>
                                                 </div>
                                             </div>
@@ -303,7 +340,8 @@
                         <div class="col-lg-6"> <div class="form-group">
                                 <label for="Location">Location</label>
 
-                                <select class="form-control select2" name="location">
+                               
+<select class="form-control select2" name="location">
                                     <option></option>
                                     <?php
                                     $schools = DB::select("
