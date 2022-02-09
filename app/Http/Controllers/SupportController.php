@@ -189,13 +189,31 @@ class SupportController extends Controller {
             'user_id' => 1,
             'status' => 0
         ]);
+        $level = '';
+        if(request('classlevel') != ''){
+            $level = 'School Level - ';
+            foreach(request('classlevel') as $schoollevel){
+                $level .= $schoollevel.' - ';
+            }
+        }
+        $message =  'Contact Person Details'. chr(10) . 'School Name:' . request('name'). chr(10) . 'Phone:' . request('phone'). chr(10) . 'Email:' . request('email') . chr(10) . $level;
         DB::table('public.sms')->insert([
-            'body' => 'Hello, New Customer on Board : Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' . Call  or Confirm with Sales Team',
-            'phone_number' => '+255714825469,+255756465778',
+            'body' => 'Hello, New Customer on Board Request from ShuleSoft Website: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client'.$message,
+            'phone_number' => request('school_zone'),
             'type' => 0,
             'user_id' => 1,
+            'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
+        DB::table('public.sms')->insert([
+            'body' => 'Hello, New Customer on Board Request: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client'.$message,
+            'phone_number' => request('school_zone'),
+            'type' => 0,
+            'user_id' => 1,
+            'sent_from' => 'whatsapp,phonesms',
+            'status' => 0
+        ]);
+
         DB::table('public.email')->insert([
             'body' => 'Hello, New Customer on Board : Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' . Call  or Confirm with Sales Team',
             'subject' => 'ShuleSoft  Join Request',

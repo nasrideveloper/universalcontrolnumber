@@ -4,7 +4,7 @@
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 <main>
-    <section class="slice bg-gradient-primary pb-50">
+    <!-- <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
             <div class="row">
                 <div class="col-lg-5">
@@ -13,14 +13,14 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
 
     <section class="slice">
         <div class="container">
             <div class="row row-grid">
                
-                <div class="col-lg-9">
+                <div class="col-lg-12">
                     <!-- Change avatar -->
 
                     <div class="card bg-gradient-primary border-0 shadow mb-4">
@@ -92,7 +92,7 @@
                             </div>
 
                             <!-- Address -->
-                            <div class="pt-5 mt-5 delimiter-top">
+                            <div class="pt-5 delimiter-top">
 
                                 <div class="page-inner-header mb-4">
                                     <h5 class="mb-1">School details</h5>
@@ -167,32 +167,32 @@
                                             <div class="col-sm-12">
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"  value="A-level"> Eastern Zone (Dar, Pwani , Morogoro) 
+                                                        <input type="radio" name="school_zone"  value="+255765991469"> Eastern Zone (Dar, Pwani , Morogoro) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"  value="O-level"> Central Zone (Dodoma, Singida)
+                                                        <input type="radio" name="school_zone"  value="+255786294394"> Central Zone (Dodoma, Singida)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"  value="Primary"> Northern Zone (Arusha, Tanga, Kilimanjaro)
+                                                        <input type="radio" name="school_zone"  value="+255627126788"> Northern Zone (Arusha, Tanga, Kilimanjaro)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"   value="Nursery"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
+                                                        <input type="radio" name="school_zone"   value="+255763800004"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"   value="Nursery"> Southern Highlands (Mbeya,Iringa) 
+                                                        <input type="radio" name="school_zone"   value="+255783980922"> Southern Highlands (Mbeya,Iringa, Njombe) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="checkbox" class="school_level"   value="Nursery"> Lake Zone (Mwanza,Kagera) 
+                                                        <input type="radio" name="school_zone"   value="+255744886903"> Lake Zone (Mwanza,Kagera, Mara) 
                                                     </label>
                                                 </div>
                                             </div>
@@ -252,9 +252,7 @@
                                         </div>
                                         <small  style="max-width: 13em;" id="username_message_reply"></small>
                                     </div>
-                                    <hr/>
-                                    <h3>Add Your Signature</h3>
-                                    <hr/>
+                                    <hr>
                                     <div class="form-group">
                                         <div class="col-md-12 col-sm-12 col-xs-12">
                                             <div class="bs-example" data-example-id="simple-jumbotron">
@@ -287,7 +285,9 @@
                                 <br/>
                                 <p><input type="checkbox" value="1" checked="" name="accept"/> I Accept <a href="<?= url('/privacy') ?>" target="_blank">Terms and Conditions</a></p>
 
-                                <button type="button" id="save_btn"  data-action="save" class="btn btn-sm btn-primary btn-block btn-icon">Send details</button>
+                               <div class="col-sm-3">
+                               <button type="button" id="save_btn"  data-action="save" class="btn btn-sm btn-primary btn-block btn-icon">Send details</button>
+                               </div>
                                 <span class="btn-inner--icon" hidden id="spinner"><i class="fas fa-spinner"></i></span>
                             </div>
                         </form>

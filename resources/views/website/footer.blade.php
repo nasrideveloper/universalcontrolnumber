@@ -3,7 +3,7 @@
     <div class="container">
 
         <div class="row">
-            <div class="col-md-6 mb-5 mb-md-0 h-50">
+            <div class="col-md-6 mb-md-0 h-30">
                 <div class="card bg-gradient-dark shadow shadow-lg--hover border-0 position-relative zindex-100">
                     <div class="card-body py-5">
                         <div class="d-flex align-items-start">
