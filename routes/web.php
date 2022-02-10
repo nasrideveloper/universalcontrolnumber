@@ -18,16 +18,16 @@ Route::prefix('help')->group(function () {
 
 Route::get('/get_school_lists', function () {
     if (strlen(request('term')) > 1) {
-        $sql = "SELECT id,upper(name)|| ' '||upper(type)||' - '||upper(region) as name FROM admin.schools 
-			WHERE lower(name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%'
-			LIMIT 10";
+        $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
+        left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
+        on d.id=c.region_id WHERE lower(a.name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%' LIMIT 10";
         die(json_encode(DB::select($sql)));
     }
 });
 Route::get('/get_username', function () {
     if ((int) request('school') > 0) {
         $school = DB::table('admin.schools')->where('id',request('school'))->first();
-        if(count($school)==1){
+        if(!empty($school)){
             echo preg_replace('/[^a-z]/', null, strtolower($school->name));
             exit;
         }
@@ -36,7 +36,7 @@ Route::get('/get_username', function () {
 Route::get('/check_school',function(){
       $school_id = request('school_id');
         $admins = DB::table('admin.all_setting')->where('school_id', $school_id)->first();
-        if (count($admins) == 1) {
+        if (!empty($admins)) {
             echo '<div class="alert alert-warning">'
             . 'This School is already using ShuleSoft'
             . '<br/>'
@@ -56,6 +56,7 @@ Route::get('/get_location_lists', function () {
 });
 
 Route::post('join-now', 'SupportController@add_new_school');
+Route::post('join_now_request', 'SupportController@join_now_request');
 
 Route::get('download-brochure', 'SupportController@download_brochure');
 
