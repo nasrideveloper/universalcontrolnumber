@@ -81,8 +81,8 @@ If you would like speak to us  please complete the form below to let us know how
  
   <div class="card-body">
     <p class="card-text text-white">
-    Shamo Park House,<br>
-    3rd Floor,Bagamoyo Road,<br>
+    Shamo Park House,3rd Floor,
+    Along Bagamoyo Road,<br>
     Dar es Salaam Tanzania
                 <p class="my-4 text-white">E: <span class="text-success">support@shulesoft.com</span>
                     <br>M: +255 655 406 004</p>
