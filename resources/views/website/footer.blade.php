@@ -1,70 +1,11 @@
 
-<section class="slice slice-lg">
-    <div class="container">
-
-        <div class="row">
-            <div class="col-md-6 mb-md-0 h-30">
-                <div class="card bg-gradient-dark shadow shadow-lg--hover border-0 position-relative zindex-100">
-                    <div class="card-body py-5">
-                        <div class="d-flex align-items-start">
-                            <div class="icon">
-                                <i class="fas fa-question-square text-white"></i>
-                            </div>
-                            <div class="icon-text">
-                                <h3 class="text-white h4">24/7 Customer Support</h3>
-                                <p class="text-white mb-0">We listen to your concerns and support you whenever</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 mb-5 mb-md-0 h-50">
-                <div class="card bg-gradient-secondary shadow shadow-lg--hover border-0 position-relative zindex-100">
-                    <div class="card-body py-5">
-                        <div class="d-flex align-items-start">
-                            <div class="icon text-primary">
-                                <i class="fas fa-calendar-alt"></i>
-                            </div>
-                            <div class="icon-text">
-                                <!-- <h3 class="h4">1 month free trial period</h3> -->
-                                <p class="mb-0">Our system is customized for your needs: talk to us <strong class="text-dark">support@shulesoft.com </strong> or <strong class="text-dark">+255655406004</strong>
-                                </p>
-                                <a href="{{url('join-now')}}" class="alert alert-news" data-toggle="tooltip" data-original-title="Start Now">
-                                    <span class="badge badge-pill badge-warning">New</span>
-                                    <span class="alert-content">Start Now</span>
-                                    <i class="far fa-angle-right"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-</main>
-
 <footer class="footer footer-dark bg-gradient-primary">
     <div class="container">
         <div class="row pt-md">
-            <div class="col-lg-4 mb-5 mb-lg-0">
+            <div class="col-lg-2 mb-5 mb-lg-0">
                 <a href="{{url('')}}">
                     <img src="{{url('template/assets/img/brand/white.png')}}" alt="Footer logo" style="height: 70px;">
                 </a>
-                <p class="text-sm"></p>
-                <ul class="list-unstyled text-small">
-                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover mr-4 mb-4">
-                                    <i class="fab fa-google-play "></i> 
-                                    <span class="btn-inner--text">Download on the</span> 
-                                    <span class="btn-inner--brand ">Play Store</span>
-                                </a>
-
-                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
-                                    <i class="fab fa-apple "></i> 
-                                    <span class="btn-inner--text ">Get it on</span> 
-                                    <span class="btn-inner--brand ">App Store</span>
-                                </a>
-                </ul>
             </div>
             
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
@@ -74,10 +15,6 @@
                     </li>
                     <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a>
                     </li>
-                   
-                 
-                   
-               
                 </ul>
                 
             </div>
@@ -108,6 +45,17 @@
                     <li><a href="https://supports.shulesoft.com" target="_blank">Support</a>
                     </li>
                 </ul>
+            </div>
+            <div class="col-lg-3 col-sm-4 mb-5 mb-lg-0">
+                <!-- <h6 class="heading mb-3">Location</h6> -->
+                <span>Head Office <br> 3rd Floor,Shamo Park House</span><br>
+                <span>Mbezi Beach,Bagamoyo Road</span><br>
+                <span>P.O BOX 32282, Dar es salaam</span><br>
+                <span class="text-white mb-4">Contact Us:<br>+255655 406 004</span><br>
+                <aside>
+                            <h6 class="title">Download app</h6> <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
+                        </aside>
+               
             </div>
         </div>
         <div class="row align-items-center justify-content-md-between py-4 mt-4 delimiter-top">

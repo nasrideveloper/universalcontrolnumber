@@ -61,7 +61,7 @@
     </section>
 
     <section class="slice slice-lg">
-    <div class="blog-home5 py-5">
+    <div class="blog-home2 py-5">
   <div class="container">
     <!-- Row  -->
     <div class="row justify-content-center">
@@ -79,20 +79,13 @@
           if(!empty($events)){
           foreach($events as $event){
       ?>
-      <div class="col-md-4">
+      <div class="col-md-4 on-hover">
           <a href="<?=url('readmore/'.$event->id )?>">
           <div class="card b-h-box position-relative font-14 border-0 mb-4">
           <img class="card-img" src="<?= isset($event->attachment_path) ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft System">
-          <div class="card-img-overlay overflow-hidden">
-            <div class="d-flex align-items-center">
-								<span class="bg-danger-gradient badge overflow-hidden text-white px-3 py-1 font-weight-normal">Accounts Webinar</span>
-                <div class="ml-2">
-									<span class="ml-2">{{ date('d M, Y', strtotime($event->event_date)) }}</span>
-								</div>
-						</div>
-            <h5 class="card-title my-3 font-weight-normal">{{ $event->title }}</h5>
-            <p class="card-text">{{ substr(strip_tags($event->note), 0, 100) }}</p>
-          </div>
+          <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">{{ date("M", strtotime($event->event_date)) }}<span class="d-block">{{ date("d", strtotime($event->event_date)) }}</span></div>
+          <h5 class="font-weight-medium mt-3"><a href="<?=url('readmore/'.$event->id )?>" class="text-decoration-none link">{{ $event->title }}</a></h5>
+          <p class="mt-3">{{ substr(strip_tags($event->note), 0, 150) }}</p>
         </div>   
           </a>
       </div>
@@ -105,7 +98,7 @@
     </section>
 
     
-   
+  
    
 </main>
 
