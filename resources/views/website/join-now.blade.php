@@ -119,8 +119,9 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="form-control-label">School name</label>
                                             <div id="tz_schools">
+                                            <label class="form-control-label">School name</label>
+                                            
                                                 <input class="form-control"  name="school_id" id="school_name" type="text" placeholder="Enter your school name" value=""  required="" onchange="check_school()">
                                                 <span><a href="#" data-toggle="modal" data-target="#exampleModal">If your school is not available, click here to add</a> </span>
                                             </div>
@@ -174,7 +175,7 @@
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"  value="+255627126788"> Northern Zone (Arusha, Tanga, Kilimanjaro)
+                                                        <input type="radio" name="school_zone"  value="+255763800004"> Northern Zone (Arusha, Tanga, Kilimanjaro)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
@@ -272,7 +273,8 @@
 </main>
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog large" role="document">
-        <form action="#" method="post" id="add_school">
+        <form  id="add_school">
+            
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Register Your School</h5>
@@ -284,7 +286,7 @@
 
                     <div class="form-group">
                         <label for="School">School Name</label>
-                        <input type="text" required="required" class="form-control" name="school_name" id="new_school_name" aria-describedby="School" placeholder="Enter School Name"> 
+                        <input type="text" required="required" class="form-control" name="school_name" id="new_school_name" aria-describedby="School" id="school_name" placeholder="Enter School Name"> 
                         <small id="School" class="form-text text-muted">As Registered by Government Agencies</small>
                     </div>
                     <div class="row">
@@ -298,7 +300,7 @@
                         <div class="col-lg-6">
                             <div class="form-group">
                                 <label for="Level">Level</label>
-                                <select class="form-control" name="level">
+                                <select class="form-control" name="level" id="level">
                                     <option>Nursery</option>
                                     <option>Primary</option>
                                     <option>Secondary</option>
@@ -317,19 +319,19 @@
                                     <option></option>
                                     <?php
                                     $schools = DB::select("
-                                    select distinct a.name||' - '||b.name||' - '||c.name as location from admin.wards a, admin.districts b, admin.regions c
+                                    select distinct a.name||' - '||b.name||' - '||c.name as location, a.id from admin.wards a, admin.districts b, admin.regions c
 	where a.district_id=b.id and b.region_id=c.id
                                     ");
                                     foreach ($schools as $school) {
                                         ?>
-                                        <option value="<?= $school->location ?>"><?= $school->location ?></option>
+                                        <option value="<?= $school->id ?>"><?= $school->location ?></option>
                                     <?php } ?>
                                 </select>
                                 <span>Ward -District -Region</span>
                             </div></div>
                         <div class="col-lg-6"> <div class="form-group">
                                 <label for="Ownership">Ownership</label>
-                                <select class="form-control select2" name="ownership">
+                                <select class="form-control select2" name="ownership" id="ownership">
                                     <option>Government</option>
                                     <option>Private -Personal/company Ownership</option>
                                     <option>Private -Church Ownership</option>
@@ -346,7 +348,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <?= csrf_field() ?>
-                    <button type="button" class="btn btn-primary" id="add_school_btn">Save changes</button>
+                    <button type="button" class="btn btn-primary" onclick="submitSchool()">Save changes</button>
                 </div>
 
             </div>
@@ -361,6 +363,33 @@
 <script>
                                          //window.location.href='htpps://stjosephcathedral.shulesoft.com/install/index';
                                        
+
+            function submitSchool(){
+              $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+           
+                
+                $.ajax({
+                    type: 'POST',
+                    url: 'add_new_school',
+                    data: $('#add_school').serialize(),
+                    success: function(data){
+                        $('#add_school').trigger("reset");
+                        $('#exampleModal').modal('toggle');
+                        Swal(':-)', 'Your School has been added', 'success');
+                    },
+                    error: function(data){
+                       
+                        Swal(':-(', 'Sorry, something went wrong, your school couldn\'t be sent, please try again later!', 'warning');
+                    }
+                })
+            }
+        
+
+
                                                                 $(document).ready(function () {
                                
                                                                     $('.phoneNumber').blur(function () {
@@ -409,36 +438,71 @@
                                                                         $('#tz_schools').hide();
                                                                         $('#not_tz_schools').show();
                                                                         $('#school_levels').hide();
+                                                                        $('#school_zones').hide();
                                                                     } else {
                                                                         $('#country_status').hide();
                                                                         $('#tz_schools').show();
                                                                         $('#not_tz_schools').hide();
                                                                         $('#school_levels').show();
+                                                                        $('#school_zones').show();
+                                                                        
                                                                     }
                                                                 });
-                                                                add_school = function () {
-                                                                    $('#add_school_btn').mousedown(function () {
-                                                                        var data = $('#add_school').serialize();
-                                                                        $.ajax({
 
-                                                                            type: 'POST',
-                                                                            url: '<?= url('join-now') ?>',
-                                                                            data: data,
-                                                                            success: function (data) {
-                                                                                if (data == '1') {
-                                                                                    Swal(':-)', 'Your school has been added successfull!', 'success');
-                                                                                } else {
-                                                                                    Swal(':-)', data, 'warning');
-                                                                                }
-                                                                            },
-                                                                            error: function (data) {
 
-                                                                                Swal(':-)', 'Sorry, there appears to be a problem submitting your request, please try again later', 'warning');
+                                                        function ssubmitSchool(){
+                                                            data = $('#add_school').serialize();
+                                                            console.log(data);
+                                                             $.ajax({
+                                                                type: 'POST',
+                                                                headers: {
+                                                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                  },
+                                                              url: 'add_new_school',
+                                                              data: data,
+                                                         success: function(data){
+                                                        //   $('#success_alert').addClass('show');
+                                                        //     $('#success_alert').removeAttr('hidden');
+                                                        //     $('#add_school').trigger("reset");
+                                                        //     Swal(':-)', 'Your School Have Been added', 'success');
+                                                        },
+                                                     error: function(data){
+                                                    //    $('#error_alert').removeAttr('hidden');
+                                                    //    $('#error_alert').addClass('show');
+                                                    //    Swal(':-(', 'Sorry, something went wrong, your school couldn\'t be sent, please try again later!', 'warning');
+                                                    //   }
+                                                     }
+                                                     });
+                                                    }
 
-                                                                            }
-                                                                        });
-                                                                    });
-                                                                }
+
+        
+                                                                // add_school = function () {
+                                                                //     $('#add_school_btn').lick(function () {
+                                                                //         var data = $('#add_school').serialize();
+                                                                //         $.ajax({
+                                                                //             method: POST,
+                                                                //             url: "<?= url('add_new_school') ?>",
+                                                                //             headers: {
+                                                                //                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                //               },
+                                                                //             data: data,
+                                                                //             success: function (data) {
+                                                                //                  if (data == '1') {
+                                                                //                     Swal(':-)', 'Your school has been added successfull!', 'success');
+                                                                //                   } else {
+                                                                //                       Swal(':-)', data, 'warning');
+                                                                //                   }
+                                                                //             },
+                                                                //             error: function (data) {
+
+                                                                //                // Swal(':-)', 'Sorry, there appears to be a problem submitting your request, please try again later', 'warning');
+
+                                                                //             }
+                                                                //         });
+                                                                //     }); 
+                                                                // }
+
                                                                 $(document).ready(add_school);
                                                                 $(".select2").select2({placeholder: "Select ", maximumSelectionSize: 20});
                                                                 $("#location").select2({

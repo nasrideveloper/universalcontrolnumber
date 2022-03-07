@@ -35,7 +35,7 @@ Route::get('/get_username', function () {
 });
 Route::get('/check_school',function(){
       $school_id = request('school_id');
-        $admins = DB::table('admin.all_setting')->where('school_id', $school_id)->first();
+        $admins = DB::table('admin.schools')->where('school_id', $school_id)->first();
         if (!empty($admins)) {
             echo '<div class="alert alert-warning">'
             . 'This School is already using ShuleSoft'
@@ -79,6 +79,7 @@ Route::get('/', function () {
     return view('website.website');
 });
 Route::post('contact-us', 'SupportController@contact_us');
+Route::post('add_new_school', 'SupportController@add_new_school');
 Route::post('demo-request', 'SupportController@demo_request');
 Route::post('join_now_request', 'SupportController@join_now_request');
 Route::post('register', 'SupportController@register');

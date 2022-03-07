@@ -6,7 +6,7 @@ use DB;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\SendEmailJob;
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Support\Facades\App;
 class SupportController extends Controller {
 
     /**
@@ -337,23 +337,26 @@ class SupportController extends Controller {
     }
 
     public function add_new_school() {
-
-        $location = explode('-', request('location'));
+    
+        $ward = request('location');
+        $location = \App\Model\Ward::where('id', $ward)->first();
         if (strlen(request('school_name')) < 3 && strlen(request('registration_number')) < 3) {
             return 'Woops: School name or Registration Number must be valid';
         }
-        $data = [
-            'region' => $location[2],
-            'district' => $location[1],
-            'ward' => $location[0],
+     //   dd($location);
+        DB::table('admin.schools')->insert([
+            'region' => $location->district->region->name,
+            'district' => $location->district->name,
+            'ward' => $location->name,
+            'ward_id' => $location->id,
             'name' => request('school_name'),
             'ownership' => request('ownership'),
             'type' => request('level'),
             'registration_number' => request('registration_number'),
             'status' => 0
-        ];
-        DB::table('admin.schools')->insert($data);
-        return 1;
+        ]);
+    //    DB::statement('REFRESH MATERIALIZED VIEW admin.all_setting');
+     
     }
 
     public function register() {

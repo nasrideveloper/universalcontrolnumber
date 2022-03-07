@@ -107,16 +107,11 @@ If you would like speak to us  please complete the form below to let us know how
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-
-
-
             if($('#name').val() == '' || $('#message').val() == '' || $('#email').val() == '' ){
                 $('#warning_alert').addClass('show');
                 $('#warning_alert').removeAttr('hidden');
             }else {
-
                 Swal(':-)', 'Loading...', 'info');
-
                 $.ajax({
                     type: 'POST',
                     url: 'contact-us',
@@ -128,16 +123,12 @@ If you would like speak to us  please complete the form below to let us know how
                         Swal(':-)', 'Your message has been sent, will get back to you as soon as we receive it!', 'success');
                     },
                     error: function(data){
-
                         $('#error_alert').removeAttr('hidden');
                         $('#error_alert').addClass('show');
                         Swal(':-(', 'Sorry, something went wrong, your message couldn\'t be sent, please try again later!', 'warning');
                     }
                 })
-
             }
-
-
         }
     </script>
     @endsection
