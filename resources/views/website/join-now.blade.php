@@ -42,7 +42,7 @@
                        
                     </div>
                     <div id="school_reg_form">
-                        <form id="join-now-request-form " method="post" action="{{ url('join_now_request') }}" name="join-now-request-form">
+                        <form id="join-now-request-form"  method="post" action="{{ url('join_now_request') }}" name="join-now-request-form">
                             <!-- General -->
 
                             <div class="page-inner-header mb-4">
@@ -122,9 +122,10 @@
                                             <div id="tz_schools">
                                             <label class="form-control-label">School name</label>
                                             
-                                                <input class="form-control"  name="school_id" id="school_name" type="text" placeholder="Enter your school name" value=""  required="" onchange="check_school()">
+                                                <input class="form-control"  name="school_id" id="school_name" type="text" placeholder="Enter your school name"   onchange="check_school()">
                                                 <span><a href="#" data-toggle="modal" data-target="#exampleModal">If your school is not available, click here to add</a> </span>
                                             </div>
+                                           
 
                                         </div>
                                     </div>
@@ -170,7 +171,7 @@
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"  value="+255786294394"> Central Zone (Dodoma, Singida)
+                                                        <input type="radio" name="school_zone"  value="+255765991469"> Central Zone (Dodoma, Singida)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
@@ -185,7 +186,7 @@
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"   value="+255783980922"> Southern Highlands (Mbeya,Iringa, Njombe) 
+                                                        <input type="radio" name="school_zone"   value="+255763800004"> Southern Highlands (Mbeya,Iringa, Njombe) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
@@ -439,6 +440,8 @@
                                                                         $('#not_tz_schools').show();
                                                                         $('#school_levels').hide();
                                                                         $('#school_zones').hide();
+                                                                        
+
                                                                     } else {
                                                                         $('#country_status').hide();
                                                                         $('#tz_schools').show();
@@ -579,7 +582,11 @@
                                                                     }
                                                                 });
                                                                 function submitMessage() {
-
+                                                                    $.ajaxSetup({
+                                                                    headers: {
+                                                               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                   }
+                                                                      });
                                                                     if ($('#name').val() == '' || $('#message').val() == '' || $('#email').val() == '' || $('#phone').val() == ''
                                                                             || $('#address').val() == '' || $('#school_name').val() == '' || $('#students_number').val() == '' || $('#registration_number').val() == '') {
                                                                         $('#warning_alert').addClass('show');
@@ -613,8 +620,7 @@
                                                                     }
                                                                 }
                                                 
-                                                                
-
+        
                                                                
 
                                                                 $('#save_btn').click(function (event) {

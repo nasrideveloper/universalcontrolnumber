@@ -9,7 +9,7 @@ class Ward extends Model {
     /**
      * Generated
      */
-    protected $table = 'wards';
+    protected $table = 'admin.wards';
     protected $fillable = ['id', 'name', 'district_id', 'created_at', 'updated_at'];
     
     public function district() {

@@ -94,12 +94,12 @@
 
 
 <!-- Core -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.min.js" integrity="sha512-eyHL1atYNycXNXZMDndxrDhNAegH2BDWt1TmkXJPoGf1WLlNYt08CSjkqF5lnCRmdm3IrkHid8s2jOUY4NIZVQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="{{url('template/assets/vendor/popper/popper.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}" async></script>
 
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js" ></script>
-
 
 
 

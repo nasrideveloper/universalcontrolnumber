@@ -227,25 +227,26 @@ class SupportController extends Controller {
 
     public function join_now_request() {
 
-        //dd(request()->all());
-        if (strlen(request('name')) < 1 || (int) request('school_id') < 1 || strlen(request('phone')) < 5) {
-
+  
+        if (strlen(request('name')) < 1  || strlen(request('phone')) < 5) {
+           
             echo json_encode(array(
                 'status' => 'warning',
                 'message' => 'Warning: Please submit all details'
             ));
         } else {
 
-            if ((int) request('school_id') == 0) {
+            if ((int) request('school_id') == 0 ) {
                 $school_id = DB::table('schools')->insertGetId(['name' => request('username'), 'country_id' => request('school_id')]);
             } else {
                 $school_id = request('school_id');
             }
             $school = \App\Model\School::where('id', $school_id)->first();
+          //  dd($school->ward_id);
             DB::table('admin.website_join_shulesoft')->insert([
                 'school_id' => $school_id,
                 'school_name' => $school->name,
-                'school_address' => !empty($school) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
+                'school_address' => !empty($school) && !empty($school->ward) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
                 'country_id' => request('country_id'),
                 'contact_name' => request('name'),
                 'contact_phone' => request('phone'),
@@ -257,10 +258,11 @@ class SupportController extends Controller {
             $username = strlen(request('username')) > 3 ?
                     preg_replace('/[^a-z]/', null, strtolower(request('username'))) :
                     preg_replace('/[^a-z]/', null, strtolower($school->name));
-            $code = rand(343, 32323);
-            DB::table('admin.clients')->insert([
+                    $code = rand(343, 32323);
+            if(empty(DB::table('clients')->where('username', $username)->first())){
+                    DB::table('admin.clients')->insert([
                 'name' => $school->name,
-                'address' => !empty($school) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
+                'address' => !empty($school) && !empty($school->ward)  ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
                 'phone' => request('phone'),
                 'email' => request('email'),
                 'status' => 3,
@@ -269,12 +271,13 @@ class SupportController extends Controller {
                 'phone_verified' => 0,
                 'username' => $username
             ]);
+        }
 
             $this->send_verification_code($code, $username);
 
             $body = '<h2>Join ShuleSoft Request:</h2>'
                     . ' <br/> School Name: ' . $school->name . '<br/>'
-                    . 'School Address: '. !empty($school) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : request('phone'). '<br/>'
+                    . 'School Address: '. !empty($school)  && !empty($school->ward) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : request('phone'). '<br/>'
                     . 'School Level: ' . json_encode(request('classlevel')) . '<br/>'
                     . '<br/><h3>Contact Person Details</h3>'
                     . '<br/>Name:' . request('name')
@@ -290,7 +293,8 @@ class SupportController extends Controller {
 
               dispatch($emailJob);
               Log::info("Request Cycle with Queues Ends"); */
-              return redirect('modules');
+             
+              return redirect('success');
 
             return json_encode(array(
                 'status' => 'success',

@@ -121,7 +121,7 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
 
                         <p class="lead text-white">Improve academic performance,Connect with parents, Boost revenue collection</p>
                         
-                        <div class="mt-5">
+                        <div class="mt-5 d-flex mr-2 justify-content-center">
                                 <a href="join-now" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
                                 <a href="learnmore" class="btn btn-outline-white btn-icon  px-4">
                                     <span class="btn-inner--icon"><i class="far fa-book"></i></span>
