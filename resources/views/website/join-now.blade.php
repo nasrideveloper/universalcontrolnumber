@@ -582,11 +582,7 @@
                                                                     }
                                                                 });
                                                                 function submitMessage() {
-                                                                    $.ajaxSetup({
-                                                                    headers: {
-                                                               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                                                   }
-                                                                      });
+                                                                
                                                                     if ($('#name').val() == '' || $('#message').val() == '' || $('#email').val() == '' || $('#phone').val() == ''
                                                                             || $('#address').val() == '' || $('#school_name').val() == '' || $('#students_number').val() == '' || $('#registration_number').val() == '') {
                                                                         $('#warning_alert').addClass('show');

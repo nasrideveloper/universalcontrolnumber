@@ -237,7 +237,7 @@ class SupportController extends Controller {
         } else {
 
             if ((int) request('school_id') == 0 ) {
-                $school_id = DB::table('schools')->insertGetId(['name' => request('username'), 'country_id' => request('school_id')]);
+                $school_id = DB::table('schools')->insertGetId(['name' => request('username')]);
             } else {
                 $school_id = request('school_id');
             }
@@ -247,7 +247,7 @@ class SupportController extends Controller {
                 'school_id' => $school_id,
                 'school_name' => $school->name,
                 'school_address' => !empty($school) && !empty($school->ward) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
-                'country_id' => request('country_id'),
+               'country_id' => request('country_id'),
                 'contact_name' => request('name'),
                 'contact_phone' => request('phone'),
                 'contact_email' => request('email'),
