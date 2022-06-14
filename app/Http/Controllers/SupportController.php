@@ -1,6 +1,6 @@
-    <?php
+<?php
 
-    namespace App\Http\Controllers;
+namespace App\Http\Controllers;
 
     use DB;
     use Illuminate\Support\Facades\Log;
