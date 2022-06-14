@@ -35,7 +35,7 @@ Route::get('/get_username', function () {
 });
 Route::get('/check_school',function(){
       $school_id = request('school_id');
-        $admins = DB::table('admin.schools')->where('school_id', $school_id)->first();
+        $admins = DB::table('admin.schools')->where('id', $school_id)->first();
         if (!empty($admins)) {
             echo '<div class="alert alert-warning">'
             . 'This School is already using ShuleSoft'
