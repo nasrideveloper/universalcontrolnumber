@@ -50,7 +50,7 @@
                 <!-- <h6 class="heading mb-3">Location</h6> -->
                 <span>Head Office <br> 3rd Floor,Shamo Park House</span><br>
                 <span>Mbezi Beach,Bagamoyo Road</span><br>
-                <span>P.O BOX 32282, Dar es salaam</span><br>
+                <span>Dar es salaam</span><br>
                 <span class="text-white mb-4">Contact Us:<br>+255655 406 004</span><br>
                 <aside>
                             <h6 class="title">Download app</h6> <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
