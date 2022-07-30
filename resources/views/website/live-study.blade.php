@@ -136,9 +136,8 @@
                             <ul>
                                 <li>
                                     You can donate any amount to support this program <br/>
-                                    <b>M-pesa: 0754406004</b><br/>
-                                    <b>NMB ACCOUNT NUMBER: 22510028669, NAME: INETS CO LTD</b><br/>
-                                    <b>CRDB ACCOUNT NUMBER: 0150265526500, NAME: INETS CO LTD</b>
+                                    <b>TigoPesa:  +255 655 406 004</b><br/>
+                                    <b>NMB ACCOUNT NUMBER: 22510077805, NAME: SHULESOFT LIMITED</b><br/>
                                 </li>
                                 <li>You can support teachers who volunteer to train these students</li>
                                 <li>You can help us with ideas on how to improve service delivery</li>

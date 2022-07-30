@@ -200,7 +200,7 @@
             <div class="container ">
                 <div class="row align-items-center py-3 border-top">
                     <div class="col-lg-6 text-center text-lg-left mb-2 mb-lg-0">
-                        &copy; {{date('Y')}} <a href="https://webpixels.io/" target="_blank">INETS Co Ltd</a>. All rights reserved.
+                        &copy; {{date('Y')}} <a href="https://shulesoft.com/" target="_blank">SHULESOFT LIMITED</a>. All rights reserved.
                     </div>
                     <div class="col-lg-6 text-center text-lg-right">
                         <ul class="nav justify-content-center justify-content-lg-end">
@@ -211,10 +211,10 @@
                                 <a class="nav-link" href="https://facebook.com/shulesoft" target="_blank"><i class="fab fa-facebook"></i></a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="https://github.com/inetscompany" target="_blank"><i class="fab fa-github"></i></a>
+                                <a class="nav-link" href="https://github.com/ShuleSoft-Africa" target="_blank"><i class="fab fa-github"></i></a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                                <a class="nav-link" href="https://www.linkedin.com/company/shulesoft-tz?originalSubdomain=tz" target="_blank"><i class="fab fa-linkedin"></i></a>
                             </li>
                         </ul>
                     </div>

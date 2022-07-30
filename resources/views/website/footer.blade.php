@@ -61,7 +61,7 @@
         <div class="row align-items-center justify-content-md-between py-4 mt-4 delimiter-top">
             <div class="col-md-6">
                 <div class="copyright text-sm font-weight-bold text-center text-md-left">
-                    &copy; {{date('Y')}} <a href="http://inetstz.com/" class="font-weight-bold" target="_blank">INETS Co Ltd</a>. All rights reserved.
+                    &copy; {{date('Y')}} <a href="https://shulesoft.com/" class="font-weight-bold" target="_blank">SHULESOFT LIMITED</a>. All rights reserved.
                 </div>
             </div>
             <div class="col-md-6">

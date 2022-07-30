@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="description" content=" An online school management system that address every school challenge gives you power to improve academic performance,connect with parents, boost revenue collection | Dar es Salaam, Tanzania">
-        <meta name="author" content="INETS Company Limited | ShuleSoft School Management System">
+        <meta name="author" content="SHULESOFT LIMITED | ShuleSoft School Management System">
         <meta name="theme-color" content="#ed3bga">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="google-site-verification" content="jGPlTAvM4q5v8mVtcQzIv2XDXfsGJ4cSN1ogC_YYt30" />
