@@ -62,8 +62,13 @@ Route::get('download-brochure', 'SupportController@download_brochure');
 
 Route::get('agreement-form', 'SupportController@download_agreement_form');
 
+Route::get('/', function () {
+    return view('website.website');
+});
+
 Route::get('/{page}', function ($data) {
-    return view('website.' . $data);
+    $view  = $data != '' ? $data : 'website';
+    return view('website.' . $view);
 });
 //
 
