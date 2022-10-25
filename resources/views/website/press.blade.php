@@ -5,18 +5,17 @@
 
 <main>
    
-    <section class="slice bg-gradient-primary pb-50">
+    <!-- <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
             <div class="row">
             <div class="col-md-12 order-md-1 pr-md-5">
-                    <!-- Heading -->
                     <h1 class="display-4 text-center  mt-4 mb-3 text-white wufoo-letter">
-                    <span class="display-6 font-weight-light">Press</span>                    </h1>
+                    <span class="display-6 font-weight-light">Press</span></h1>
                     <h6 class="text-center  mt-4 mb-3 text-white">All the latest News</h6>
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
     
     <section class="slice slice-lg">
     <div class="blog-home2 py-5">

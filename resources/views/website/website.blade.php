@@ -235,6 +235,42 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
             </div>
         </section>
 
+    <section class="slice slice-lg pb-0 bg-gradient-primary">
+    <div class="spotlight-holder ">
+        <div class="container d-flex align-items-end ">
+            <div class="col ">
+                <div class="row row-grid ">
+                    <div class="col-lg-5 align-self-center ">
+                        <div class="text-center text-lg-left pb-lg ">
+                            <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family: 'Shadows Into Light', cursive; "></span>.</h2>
+                            <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
+                            <div class="mt-5 ">
+                              
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover mr-4">
+                                    <i class="fab fa-google-play "></i> 
+                                    <span class="btn-inner--text ">Download on the</span> 
+                                    <span class="btn-inner--brand ">Play Store</span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                                    <i class="fab fa-apple "></i> 
+                                    <span class="btn-inner--text ">Get it on</span> 
+                                    <span class="btn-inner--brand ">App Store</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 ml-lg-  d-none d-lg-block">
+                        <div class="position-relative " style="z-index: 10; ">
+                            <img alt="Image placeholder " src="{{url('template/assets/img/mobile/header.png')}}" class="img-fluid img-center lozad" width="200px" height="200px">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+   
+
         <section class="slice slice-lg bg-section-secondary">
         <div class="container">
             

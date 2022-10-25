@@ -6,15 +6,18 @@
                 <a href="{{url('')}}">
                     <img src="{{url('template/assets/img/brand/white.png')}}" alt="Footer logo" style="height: 70px;">
                 </a>
+                <aside>
+                   <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
+                </aside>
             </div>
             
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
             <h6 class="heading mb-3">Product</h6>
                 <ul class="list-unstyled text-small">
-                    <li><a href="{{url('parent_app')}}">Parent Experience</a>
-                    </li>
-                    <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a>
-                    </li>
+                    <li><a href="{{url('parent_app')}}">Parent Experience</a></li>
+                    <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a></li>
+                    <li><a href="https://insurance.shulesoft.com/" target="_blank">ShuleSoft Insurance</a></li>
+                    <li><a href="https://market.shulesoft.com/" target="_blank">ShuleSoft Market</a></li>
                 </ul>
                 
             </div>
@@ -48,13 +51,11 @@
             </div>
             <div class="col-lg-3 col-sm-4 mb-5 mb-lg-0">
                 <!-- <h6 class="heading mb-3">Location</h6> -->
-                <span>Head Office <br> 3rd Floor,Shamo Park House</span><br>
-                <span>Mbezi Beach,Bagamoyo Road</span><br>
+                <span>Head Office <br> 4th Floor, Shamo Tower </span><br>
+                <span>Mbezi Beach, Bagamoyo Road</span><br>
                 <span>Dar es salaam</span><br>
-                <span class="text-white mb-4">Contact Us:<br>+255655 406 004</span><br>
-                <aside>
-                            <h6 class="title">Download app</h6> <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
-                        </aside>
+                <span class="text-white mb-4">Contact Us:<br>+255 655 406 004</span><br>
+                
                
             </div>
         </div>
