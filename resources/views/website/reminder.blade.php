@@ -9,7 +9,7 @@
             <div class="row">
                 <div class="col-lg-11">
                     <h2 class="text-white"> <b>Misinformation Alert - Lets Protect Our Reputation Together</b> </h2>
-                    <h5 class=" text-white"><b>Fraud and Scam Emails Circulating and direct to scam websites or personals claiming to be from ShuleSoft</b></h5>
+                    <h5 class=" text-white"><b>Fraud /Scam Emails and messages from people claiming to own ShuleSoft or Providing ShuleSoft Solutions</b></h5>
 
                 </div>
             </div>
@@ -34,6 +34,7 @@
                         <li>Ask Yourself: was I expecting an email from this person? For example, for our clients: you should never expect to get an email directly from non ShuleSoft  Staff. It should always come from us. We've seen a number of these cleverly crafted emails arrive at our client's inbox that are not legit.</li>
                         <li>The easiest, and still one of the most effective, ways to protect yourself is to validate the email address identity. Compare if email is coming from someone you regularly communication with, compare the new message against older ones</li>
                     </ul>
+                    <p><b>NOTE: </b> You may get a message with a spoofed logo and email address to trick you into thinking you can trust the message. Usually, the message is urgent and asks for sensitive information, or inform wrong details. Before you do that, take steps to make sure the person contacting you is who they say they are – not a scammer</p>
                     <p>
                         Review our policies for additional guidance or contact our <b>support team </b> if you have any questions. It is critical that you remain vigilant and knowledgeable about phishing and how you to avoid these emails.
                     </p>
