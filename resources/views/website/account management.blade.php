@@ -1,11 +1,6 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
@@ -44,10 +39,10 @@
                                 Create fee setup based on student as apply discount, unsubscribe from certain fee.
                             </li>
                             <li>
-                               Schedule fee collection dates and due dates with ability to notify parents on payment.
+                               Schedule fee collection dates and due dates with ability to notify parents on payment(unlimited sms reminder).
                             </li>
                             <li>
-                                Integrated payment system parents can pay anywhere at any time.
+                                Integrated payment systems with banks parents can pay through their control/invoice number anywhere at any time.
                             </li>
 
                         </ul>
@@ -115,12 +110,16 @@
                                View your income & expense for all your account.
                             </li>
                             <li>
+                               Get to know your current assets,fixed assets,capital,liabilities and much more.
+                            </li>
+                            <li>
                             Generate daily transactions reports and payments summary
                             </li>
-
                             <li>
-                                Add, View vendors and various items to your school.
+                                Reconcile without limits for every bank statement
                             </li>
+
+                           
                           
 
                         </ul>
@@ -140,7 +139,13 @@
 
         <h5 class="mt-4">Payroll Management</h5>
         <li>
+            Get statutory reports within seconds eg. NSSF, NHIF, Paye e.t.c
+        </li>
+        <li>
         Manage staff salaries and income tax deduction, also instantly generate salary slip.
+        </li>
+        <li>
+            Error free calculations(Accurate Reports)
         </li>
         <li>
         View your summary of all the payroll you create.
@@ -155,7 +160,34 @@
 
 </div>
 
+<div class="col-lg-6">
 
+
+    <ul class="list-display mt-4">
+    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon inventory.svg" class="img-saturate lozad" style="width: 100px;">
+
+        <h5 class="mt-4">Inventory</h5>
+        <li>
+        Identify vendors and items which school purchases 
+        </li>
+        <li>
+        Make  purchase either single or multiple items .
+        </li>
+        <li>
+        View stocks movement of the items at the end of the period
+        </li>
+        <li>
+        View your summary of all the inventory items.
+        </li>
+       
+        <li>
+        Automation of manual tasks.
+        </li>
+
+
+    </ul>
+
+</div>
 </div>
             </div>
 

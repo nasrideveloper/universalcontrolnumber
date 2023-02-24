@@ -1,34 +1,18 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
 
 <main>
     <section class="slice pb-50 bg-gradient-primary" >
-   
-        <div class="container  pt-lg pb-xl-md">
-            <div class="row">
-            <div class="container position-relative zindex-100">
-                <div class="row row-grid justify-content-around align-items-center">
-                    <div class="col-lg-12">
-                        <div class="pt-lg-md text-center">
-                            <h2 class="heading display-3 font-weight-500 text-white text-uppercase mb-2"><span class="text-white font-weight-500" id="type_1" data-type-this="ShuleSoft Features, ShuleSoft Modules "></span></h2>
-                           
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-               
-      
-               
+    <div class="container  pt-lg">
+            <div class="col-lg-6">
+
+
+                <h5 class="h3 display-5 text-white">ShuleSoft Features</h5>
+
             </div>
         </div>
     </section>
@@ -152,7 +136,31 @@
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0"> Fee Structure Management</span>
+                                        <span class="h6 mb-0"> Fees Management</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="py-2">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <div class="icon icon-md icon-shape bg-dark rounded-circle mr-3 text-primary">
+                                            <i class="fab fa-amazon-pay"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="h6 mb-0"> Payroll</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="py-2">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <div class="icon icon-md icon-shape bg-dark rounded-circle mr-3 text-white">
+                                            <i class="fas fa-store"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="h6 mb-0"> Inventory</span>
                                     </div>
                                 </div>
                             </li>
@@ -352,14 +360,27 @@
                                 <div class="d-flex align-items-center">
                                     <div>
                                         <div class="icon icon-md icon-shape bg-dark rounded-circle mr-3 text-warning">
-                                            <i class="fas fa-bus"></i>
+                                            <i class="fas fa-home"></i>
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0"> Modify routes/Remove students from routes</span>
+                                        <span class="h6 mb-0"> Enter members within your hostels with their respective fee</span>
                                     </div>
                                 </div>
                             </li>
+                            <li class="py-2">
+                                <div class="d-flex align-items-center">
+                                    <div>
+                                        <div class="icon icon-md icon-shape bg-dark rounded-circle mr-3 text-warning">
+                                            <i class="far fa-user"></i>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="h6 mb-0"> Attendance Management keeps track of your employee and students hours</span>
+                                    </div>
+                                </div>
+                            </li>
+                           
                            
                         </ul>     
                     </div>
@@ -367,7 +388,7 @@
                     <h5 class="h3">Operations Management</h5>
                        
                        <p>
-                       Any school wants to successfully manage their library, transport their student as the implementation of the right system to drivers, librarians, students, and parents.ShuleSoft gives you the right tools to manage your school operations.
+                       Any school wants to successfully manage their Attendance, hostel, library, transport their student as the implementation of the right system to drivers, librarians, students, and parents.ShuleSoft gives you the right tools to manage your school operations.
                        </p>
                        <a class="btn  btn-outline-warning mt-3 " href="transport" >
                                 Learn More</a>

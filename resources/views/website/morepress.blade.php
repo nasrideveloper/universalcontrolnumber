@@ -31,10 +31,13 @@
             <div class="col-lg-6 align-self-center"> <span class="badge badge-success rounded-pill px-3 py-1 font-weight-light">Interview</span>
                 <h3 class="my-3 text-uppercase">{{ $event->title }}</h3>
                 <p class="mt-3"><?=$event->note?></p>
-                <div class="play-btn">  <a href="<?=  !empty($event->file_id) ? $event->file->path : '#' ?>"><span class="btn rounded-circle btn-danger btn-md mr-3"><i class="icon-doc"></i></span> View Attachment</a> </div>
+                <a href="{{ $event->meeting_link }}" class="btn btn-danger buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
+                            <span class="btn-inner--text">Play Now</span>
+                            <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
+                            </a>
             </div>
             <div class="col-lg-6">
-							<img src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" class="img-fluid"/>
+							<img src="<?= !empty($event->meeting_link) ? 'https://img.youtube.com/vi/'.$event->meeting_link.'/hqdefault.jpg' : 'https://img.youtube.com/vi/NDiqQeyl1UE/hqdefault.jpg' ?>" class="img-fluid"/>
 						</div>
         </div>
     </div>
@@ -63,7 +66,7 @@
       <!-- Column -->
       <div class="col-md-4 on-hover">
         <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="wrappixel kit"></a>
+          <a href="#"><img class="card-img-top" src="<?= !empty($event->attach_id) ? $event->attach->path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="event image"></a>
           <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute">{{ date("M", strtotime($event->event_date)) }}<span class="d-block">{{ date("d", strtotime($event->event_date)) }}</span></div>
           <h5 class="font-weight-medium mt-3"><a href="<?=url('morepress/'.$event->id )?>" class="text-decoration-none link">{{ $event->title }}</a></h5>
           <p class="mt-3">{{ substr(strip_tags($event->note), 0, 150) }}</p>

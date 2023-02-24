@@ -18,10 +18,15 @@
                             <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
                             <div class="mt-5 ">
                               
-                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover mr-4">
                                     <i class="fab fa-google-play "></i> 
                                     <span class="btn-inner--text ">Download on the</span> 
                                     <span class="btn-inner--brand ">Play Store</span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                                    <i class="fab fa-apple "></i> 
+                                    <span class="btn-inner--text ">Get it on</span> 
+                                    <span class="btn-inner--brand ">App Store</span>
                                 </a>
                             </div>
                         </div>
@@ -175,13 +180,18 @@
     <div class="row mb-5 justify-content-center text-center">
                 <div class="col-lg-6">
                    
-                    <h2 class="text-white mt-4 mb-4">Available for android users</h2>
+                    <h2 class="text-white mt-4 mb-4">Available for mobile users</h2>
                     <p>Parents can download the ShuleSoft Parent experience mobile application and never miss anything happening at school</p>
                    <div>
-                   <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                   <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover mr-4">
                                     <i class="fab fa-google-play "></i> 
                                     <span class="btn-inner--text ">Download on the</span> 
                                     <span class="btn-inner--brand ">Play Store</span>
+                                </a>
+                                <a href="https://play.google.com/store/apps/details?id=com.shulesoft.parent_experience" class="btn btn-app-store btn-translate--hover ">
+                                    <i class="fab fa-apple "></i> 
+                                    <span class="btn-inner--text ">Get it on</span> 
+                                    <span class="btn-inner--brand ">App Store</span>
                                 </a>
                    </div>
                     

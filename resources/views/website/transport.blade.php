@@ -1,11 +1,6 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
@@ -26,7 +21,7 @@
 
     <section class="slice slice-lg">
         <div class="container">
-            <h3 class="w-500 text-center">Feature Overview Transport Management</h3>
+            <h3 class="w-500 text-center">Feature Overview Operations Management</h3>
             <div class="py-6">
                 <div class="row row-grid justify-content-between">
 
@@ -49,6 +44,12 @@
                             <li>
                             Maintain vehicle information such as routes, student allocation, fees details, and transport members.
                             </li>
+                            <li>
+                            Easily create invoices based on student transport route.
+                            </li>
+                            <li>
+                            Instantly send notification to parents on change of route.
+                            </li>
 
                         </ul>
 
@@ -56,16 +57,19 @@
                     <div class="col-lg-6">
                  
                         <ul class="list-display mt-4">
-                        <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon route.svg" class="img-saturate lozad" style="width: 100px;">
-                        <h5 class="mt-4">Transport Management</h5>
+                        <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon library.svg" class="img-saturate lozad" style="width: 100px;">
+                        <h5 class="mt-4">Attendance Management</h5>
                             <li>
-                            Assign bus routes to students and employees based on the availability of seats.
+                            Attendance Management keeps track of your employee and student hours
                             </li>
                             <li>
-                            Easily create invoices based on student transport route.
+                            Get records of your exams attendee
                             </li>
                             <li>
-                            Instantly send notification to parents on change of route.
+                                Get your attendance statistics and various report
+                            </li>
+                            <li>
+                                Ability to integrate with various solutions such as biometric,fingerprint, online,face recognition and much more
                             </li>
  
                             
@@ -84,7 +88,7 @@
     <ul class="list-display mt-4">
     <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon reading.svg" class="img-saturate lozad" style="width: 100px;">
 
-        <h5 class="mt-4">library Management</h5>
+        <h5 class="mt-4">Library Management</h5>
         <li>
         Add New Books and Members.
         </li>
@@ -104,14 +108,15 @@
 <div class="col-lg-6">
 
     <ul class="list-display mt-4">
-    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon library.svg" class="img-saturate lozad" style="width: 100px;">
-    <h5 class="mt-4">Library Management</h5>
+    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/modules/icon hostel.svg" class="img-saturate lozad" style="width: 100px;">
+    <h5 class="mt-4">Hostel Management</h5>
         <li>
-        Send notifications whenever the reserved books become available.
+        Allocate your students to respective dormitory.
         </li>
         <li>
-        Remind your members when the book is not returned within the due date.
+        Get to know your hostel members status,attendance.
         </li>
+       
         
 
         

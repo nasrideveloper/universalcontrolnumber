@@ -1,8 +1,6 @@
 @extends('website.layout')
 @section('content')
-<style>
 
-</style>
 <section class="slice bg-gradient-primary">
     <div class="container pt-lg">
         <div class="row">

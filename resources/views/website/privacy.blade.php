@@ -52,10 +52,10 @@
                             <div class="entry-content">
                                 <section id="introduction" class="block-started">
                                     <div id="attachment_1362" style="width: 100%" class="spotlight bg-cover bg-size--cover">
-                                        <p class="wp-caption-text">ShuleSoft School Management System, Dar es Salaam, Tanzania</p></div>
+                                        <p class="wp-caption-text">ShuleSoft School Management System, Dar es Salaam, Tanzania. Effective 30<sup>th</sup> November 2021 </p></div>
                                     <h2 class="item1">Introduction<small></small></h2>
                                     <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) and all its affiliates (“sub-domains”).</p>
-                                    <p>We believe your business is no one else’s. Your privacy is important to you and to us. So we will protect the information you share with us. To protect your privacy, ShuleSoft follows different principles in accordance with world-wide practices for customer privacy and data protection.</p>
+                                    <p>We believe your business is no one else’s. Your privacy is important to you and to us. So we will protect the information you share with us. To protect your privacy, is our primary target, we will.</p>
                                     <ul>
                                         <li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
                                         <li>We will use state-of-the-art security measures to protect your information from unauthorized users.</li>
@@ -67,8 +67,13 @@
                                     <p>“Personal Information” for purposes of this Privacy Policy is the information that identifies you as an individual or relates to an identifiable person, such as name, postal address (including billing addresses), telephone number, email address, credit or debit card number, or profile picture.</p>
                                     <h4></h4>
                                     <h4>Personal Information from You</h4>
-                                    <p>We collect Personal Information when, for example, you are registered for or subscribe to certain products or services; create a profile; take a survey; visit our site and its sub-domains; use an interactive feature (such as Chat or Email); participate in a community forum; or contact customer service.</p>
-                                    <h4></h4>
+                                   <ul>
+                                       <li>When you visit one of our websites or use our software, we automatically collect some basic information like how you got to the site, where you navigated within it, and what features and settings you use. We use this information to improve our websites, services and product development.
+</li>
+<li>
+Collect the content you create, upload, or receive from others when using our services,  including SMS you write and receive, photos, files and multimedia files you create, upload, save and share within our software.
+</li>
+                                   </ul>
                                     <h4>Personal Information We Receive from Third Parties</h4>
                                     <p>We may receive Personal Information about you from <a href="https://en.wikipedia.org/wiki/Third_party">third parties</a>, such as social media services, commercially available sources, ShuleSoft sub-domains, business partners, and, if applicable to you, the third party provider of your subscription to ShuleSoft sites. The Personal Information we receive from third parties may include, for example, your name, contact information, information about your transactions, purchase history, or relationships with various product and service providers, and your use of certain applications. For example, if you access a ShuleSoft site and/or its sub-domains through a social media service or connect a ShuleSoft site and/or its sub-domains to a social media service, the information we collect may also include your user name associated with that social media service, any information or content the social media service has the right to share with us, such as your profile picture, email address or friends list, and any information you have made public in connection with that social media service. When you access the ShuleSoft site and/or its sub-domains through social media services or when you connect a ShuleSoft site and/or its sub-domains to social media services, you are authorizing ShuleSoft to collect, store, and use such information and content in accordance with this Privacy Policy.</p>
                                 </section>
@@ -78,21 +83,38 @@
                                     <p>The following are shulesoft access level.</p>
                                     <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com and/or its sub-domains. There, you can:<p></p>
                                         <ol>
-                                            <li>View and edit personal information you have already given us.</li>
-                                            <li>Tell us whether you want us to send you marketing information.</li>
-                                            <li>Once you register, you won’t need to do it again. Wherever you go on www.shulesoft.com your information stays with you.</li>
+                                            <li>View and edit personal information you have already provided to the system.</li>
+                                            <li>You have an option to opt to receive information related to your activities.</li>
+                                            <li>Once you register, you won’t need to do it again. Wherever you go on www.shulesoft.com and it’s subdomains your information stays with you.</li>
                                         </ol>
+                                    </section>
+                                    <section id="general-information" class="block-templates">
+                                    <h2 class="item3"></h2>
+                                    <h2 class="item3"><i class="icon-play"></i>Why we Collect Information </h2>
+                                  
+                                    <section id="features">
+                                        <ol>
+                                            <li>We use your information to provide the services you've requested, create and maintain your online accounts and protect for unauthorized activity on your accounts.</li>
+                                            <li>We analyze the information we collect to understand user needs and to improve our software and services.</li>
+                                            
+                                        </ol>
+                                        <p>
+                                        We limit access to your personal information to our employees and contractors who have a legitimate need to use it. If we share your information with other parties (like developers, service providers, domain registrars, and reselling partners), they must have appropriate security measures and a valid reason for using your information, typically to serve you.
+                                        </p>
+                                        <p>
+                                        We keep your personal information for as long as it is required for the purposes stated in this Privacy Policy. When we no longer have a legitimate need to process your information, we will delete, anonymize, or isolate your information, whichever is appropriate.
+                                        </p>
                                     </section>
                                 </section>
                                 <section id="attendance" class="block-templates">
                                     <h2 class="item5"></h2>
                                     <h2 class="item5">Security Measures</h2>
-                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction. Your personal information is never shared outside the company without your permission, except under conditions explained above. Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.</section>
+                                    <section id="attendance">ShuleSoft has taken strong measures to protect the security of your personal information and to ensure that your choices for its intended use are honored. We take strong precautions to protect your data from loss, misuse, unauthorized access or disclosure, alteration, or destruction.  Inside the company, data is stored in password-controlled servers with limited access. You also have a significant role in protecting your information. No one can see or edit your personal information without knowing your user name and password, so do not share these with others.</section>
                                 </section>
                                 <section id="Promotion" class="block-templates">
                                     <h2 class="item6"></h2>
                                     <h2 class="item6"><i class="icon-play-circle"></i>&nbsp;Changes to this Privacy Policy</h2>
-                                    <section>ShuleSoft has the discretion to update this privacy policy at any time. When we do, we will revise the updated date at the bottom of this page. We encourage Users to frequently check this page for any changes to stay informed about how we are helping to protect the personal information we collect. You acknowledge and agree that it is your responsibility to review this privacy policy periodically and become aware of modifications.</section>
+                                    <section>ShuleSoft has the sole discretion to modify this privacy policy at any time for the service improvements, regulatory requirements, and ensure more protection of your data. When we do, we will revise the effective date. We encourage Users to frequently check this page for any changes to stay informed about how we are helping to protect the personal information we collect. You acknowledge and agree that it is your responsibility to review this privacy policy periodically and become aware of modifications.</section>
                                 </section>
                                 <section id="mail_sms" class="block-templates">
                                     <h2 class="item7"></h2>

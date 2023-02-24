@@ -1,11 +1,6 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 
@@ -24,12 +19,12 @@
                 <div class="col-12 col-md-7 col-lg-6 order-md-1 pr-md-5">
                     <!-- Heading -->
                     <h1 class="display-4 text-center text-md-left mb-3 text-white wufoo-letter">
-                    <span class="display-6 font-weight-light">Certified Associates</span>
+                    <span class="display-6 font-weight-light">Partneship Program</span>
                          
                     </h1>
                     <!-- Text -->
                     <h2 class="text-center text-md-left">
-                    Become a certified Shulesoft Associate
+                    Become a Shulesoft Partner
                     </h2>
                    
                     <!-- Buttons -->
@@ -51,7 +46,7 @@
     <div class="row mb-5 justify-content-center text-center">
                 <div class="col-lg-6">
                    
-                    <h2 class=" mt-4">How can you benefit from being a Shulesoft Associate?</h2>
+                    <h2 class=" mt-4">How can you benefit from being a Shulesoft Partner?</h2>
                     
                 </div>
             </div>
@@ -107,7 +102,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0">Get listed in Shulesoft's Associates Directory and featured to potential clients..</span>
+                                        <span class="h6 mb-0">Get listed in Shulesoft's Partners Directory and featured to potential clients..</span>
                                     </div>
                                 </div>
                             </li>
@@ -119,7 +114,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
                                         </div>
                                     </div>
                                     <div>
-                                        <span class="h6 mb-0"> Receive a percentage of the revenue share for each new client you refer through the Associates program.</span>
+                                        <span class="h6 mb-0"> Receive a percentage of the revenue share for each new client you refer through the Partners program.</span>
                                     </div>
                                 </div>
                             </li>
@@ -184,7 +179,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
     <div class="row mb-5 justify-content-center text-center">
                 <div class="col-lg-6">
                    
-                    <h2 class="text-white mt-4 mb-4">Become a Shulesoft Associate Now</h2>
+                    <h2 class="text-white mt-4 mb-4">Become a Shulesoft Partner Now</h2>
                    <div><a href="register">
                             <span class="btn1 danger mb-5" >Join The Program</span>
                          

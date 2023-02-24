@@ -1,15 +1,10 @@
 @extends('website.layout')
 @section('content')
-<!--<script>
-    var BASE_URL = '{{url('')}}';</script>
-<style>.hide{display: none;}</style>
-<script  src="<?= url('public') ?>/intlTelInput/js/intlTelInput.js"></script>
-<script  src="<?= url('public') ?>/intlTelInput/js/customTelInput.js"></script>-->
-<!--<link rel="stylesheet" href="{{url('public/intlTelInput/css/intlTelInput.css')}}" async>-->
+
 <link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
 <link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
 <main>
-    <section class="slice bg-gradient-primary pb-50">
+    <!-- <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
             <div class="row">
                 <div class="col-lg-5">
@@ -18,24 +13,24 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
 
     <section class="slice">
         <div class="container">
             <div class="row row-grid">
                
-                <div class="col-lg-9">
+                <div class="col-lg-12">
                     <!-- Change avatar -->
 
-                    <div class="card bg-gradient-primary border-0 shadow mb-4">
+                    <div class="card bg-gradient-primary border-0 shadow mb-4 mt-4">
                         <div class="card-body py-3">
                             <div class="row row-grid align-items-center">
                                 <div class="col-lg-8">
                                     <div class="media align-items-center">
                                         <div class="media-body">
                                             <h5 class="text-white mb-0">Please fill the form below to get ShuleSoft at your school</h5>
-                                            <!--<span class="text-white">Once you have filled and sent this form, we will get back to you as soon as possible and you will start using ShuleSoft</span>-->
+           
                                         </div>
                                     </div>
                                 </div>
@@ -47,7 +42,7 @@
                        
                     </div>
                     <div id="school_reg_form">
-                        <form id="join-now-request-form " name="join-now-request-form">
+                        <form id="join-now-request-form"  method="post" action="{{ url('join_now_request') }}" name="join-now-request-form">
                             <!-- General -->
 
                             <div class="page-inner-header mb-4">
@@ -97,7 +92,7 @@
                             </div>
 
                             <!-- Address -->
-                            <div class="pt-5 mt-5 delimiter-top">
+                            <div class="pt-5 delimiter-top">
 
                                 <div class="page-inner-header mb-4">
                                     <h5 class="mb-1">School details</h5>
@@ -112,7 +107,7 @@
                                             <label class="form-control-label">Country</label>
                                             <select class="form-control" id="country_select" required="" name="country_id">
 
-                                                <?php
+                                            <?php
                                                 $countries = DB::table('constant.refer_countries')->get();
                                                 foreach ($countries as $country) {
                                                     echo '<option value="' . $country->id . '" class="form-control" id="cv' . $country->id . '">' . $country->country . '</option>';
@@ -124,14 +119,13 @@
                                     </div>
                                     <div class="col-md-6">
                                         <div class="form-group">
-                                            <label class="form-control-label">School name</label>
                                             <div id="tz_schools">
-                                                <input class="form-control"  name="school_id" id="school_name" type="text" placeholder="Enter your school name" value=""  required="" onchange="check_school()">
+                                            <label class="form-control-label">School name</label>
+                                            
+                                                <input class="form-control"  name="school_id" id="school_name" type="text" placeholder="Enter your school name"   onchange="check_school()">
                                                 <span><a href="#" data-toggle="modal" data-target="#exampleModal">If your school is not available, click here to add</a> </span>
                                             </div>
-                                            <div id="not_tz_schools" style="display: none">
-                                                <input class="form-control"  name="school" type="text" placeholder="Enter your school name" value=""  required="">
-                                            </div>
+                                           
 
                                         </div>
                                     </div>
@@ -161,6 +155,43 @@
                                                 <div class="checkbox">
                                                     <label>
                                                         <input type="checkbox" class="school_level"  name="classlevel[]" value="Nursery"> Nursery 
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8" id="school_zones">
+                                        <div class="form-group">
+                                            <label class="form-control-label">Select School Zone </label>
+                                            <div class="col-sm-12">
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"  value="+255765991469"> Eastern Zone (Dar, Pwani , Morogoro) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"  value="+255765991469"> Central Zone (Dodoma, Singida)
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"  value="+255763800004"> Northern Zone (Arusha, Tanga, Kilimanjaro)
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"   value="+255763800004"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"   value="+255763800004"> Southern Highlands (Mbeya,Iringa, Njombe) 
+                                                    </label>
+                                                </div>
+                                                <div class="checkbox">
+                                                    <label>
+                                                        <input type="radio" name="school_zone"   value="+255744886903"> Lake Zone (Mwanza,Kagera, Mara) 
                                                     </label>
                                                 </div>
                                             </div>
@@ -210,8 +241,7 @@
                                         <div class="row">
                                             <div class="col-lg-2">  <b style="font-size: 2.4em;"> https://</b> </div>
                                             <div id="col-lg-6">
-                                                <input style="max-width: 13em;
-                                                       resize: none;border:none" class="form-control " id="school_username" name="username" type="text" placeholder="school name" value=""  required="" onkeyup="validateForm()"> 
+                                                <input style="max-width: 13em; resize: none;border:none" class="form-control " id="school_username" name="username" type="text" placeholder="school name" value=""  required="" onkeyup="validateForm()"> 
 
                                             </div>
                                             <div id="col-lg-4">
@@ -220,42 +250,18 @@
                                         </div>
                                         <small  style="max-width: 13em;" id="username_message_reply"></small>
                                     </div>
-                                    <hr/>
-                                    <h3>Add Your Signature</h3>
-                                    <hr/>
-                                    <div class="form-group">
-                                        <div class="col-md-12 col-sm-12 col-xs-12">
-                                            <div class="bs-example" data-example-id="simple-jumbotron">
-                                                <div class="jumbotron" style="background: none !important">
-                                                    <div id="signature-pad" class="m-signature-pad col-md-12 col-sm-12">
-                                                        <div class="m-signature-pad--body">
-                                                            <canvas width="100" height="100"></canvas>
-                                                        </div>
-                                                        <div class="m-signature-pad--footer">
-                                                            <div class="description"> <p>Add Your Signature to authorize (Work the best in mobile phones or touch screen computers)</p></div>
-
-                                                            <button class="btn btn-warning pull-left" data-action="clear" onclick="return false">Clear Signature</button>
-                                                            <!--<button class="btn btn-success pull-right" data-action="save">save</button>-->
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                                    <hr>
+                                    
                                 </div>
                             </div>
-                            <div class="row">
-                                <br/> <br/>
+                            <div class="pt-2">
                                 <br/>
-                                <br/>
-                            </div>
-                            <div class="pt-2 mt-2">
-    <!--                            <p class="alert alert-light">NB: This form is for schools that want to use ShuleSoft. We don't accept request from students/parents</p>-->
-                                <br/>
-                                <p><input type="checkbox" value="1" checked="" name="accept"/> I Accept <a href="<?= url('/privacy') ?>" target="_blank">Terms and Conditions</a></p>
-
-                                <button type="button" id="save_btn"  data-action="save" class="btn btn-sm btn-primary btn-block btn-icon">Send details</button>
+                                <p><input type="checkbox" value="1" required name="accept"/> I Accept <a href="<?= url('/privacy') ?>" target="_blank">Terms and Conditions</a></p>
+                                
+                                <?=csrf_field() ?>
+                               <div class="col-sm-4">
+                               <button type="submit"  class="btn btn-sm btn-primary btn-block btn-icon">Send details</button>
+                               </div>
                                 <span class="btn-inner--icon" hidden id="spinner"><i class="fas fa-spinner"></i></span>
                             </div>
                         </form>
@@ -268,7 +274,8 @@
 </main>
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog large" role="document">
-        <form action="#" method="post" id="add_school">
+        <form  id="add_school">
+            
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Register Your School</h5>
@@ -280,7 +287,7 @@
 
                     <div class="form-group">
                         <label for="School">School Name</label>
-                        <input type="text" required="required" class="form-control" name="school_name" id="new_school_name" aria-describedby="School" placeholder="Enter School Name"> 
+                        <input type="text" required="required" class="form-control" name="school_name" id="new_school_name" aria-describedby="School" id="school_name" placeholder="Enter School Name"> 
                         <small id="School" class="form-text text-muted">As Registered by Government Agencies</small>
                     </div>
                     <div class="row">
@@ -294,7 +301,7 @@
                         <div class="col-lg-6">
                             <div class="form-group">
                                 <label for="Level">Level</label>
-                                <select class="form-control" name="level">
+                                <select class="form-control" name="level" id="level">
                                     <option>Nursery</option>
                                     <option>Primary</option>
                                     <option>Secondary</option>
@@ -308,23 +315,24 @@
                         <div class="col-lg-6"> <div class="form-group">
                                 <label for="Location">Location</label>
 
-                                <select class="form-control select2" name="location">
+                               
+<select class="form-control select2" name="location">
                                     <option></option>
                                     <?php
                                     $schools = DB::select("
-                                    select distinct a.name||' - '||b.name||' - '||c.name as location from admin.wards a, admin.districts b, admin.regions c
+                                    select distinct a.name||' - '||b.name||' - '||c.name as location, a.id from admin.wards a, admin.districts b, admin.regions c
 	where a.district_id=b.id and b.region_id=c.id
                                     ");
                                     foreach ($schools as $school) {
                                         ?>
-                                        <option value="<?= $school->location ?>"><?= $school->location ?></option>
+                                        <option value="<?= $school->id ?>"><?= $school->location ?></option>
                                     <?php } ?>
                                 </select>
                                 <span>Ward -District -Region</span>
                             </div></div>
                         <div class="col-lg-6"> <div class="form-group">
                                 <label for="Ownership">Ownership</label>
-                                <select class="form-control select2" name="ownership">
+                                <select class="form-control select2" name="ownership" id="ownership">
                                     <option>Government</option>
                                     <option>Private -Personal/company Ownership</option>
                                     <option>Private -Church Ownership</option>
@@ -332,7 +340,8 @@
                                     <option>Private -Association/group Ownership</option>
                                 </select>
 
-                            </div></div>
+                            </div>
+                        </div>
 
                     </div>
 
@@ -340,7 +349,7 @@
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
                     <?= csrf_field() ?>
-                    <button type="button" class="btn btn-primary" id="add_school_btn">Save changes</button>
+                    <button type="button" class="btn btn-primary" onclick="submitSchool()">Save changes</button>
                 </div>
 
             </div>
@@ -350,11 +359,38 @@
 
 <link rel="stylesheet" href="https://select2.github.io/select2/select2-3.5.2/select2.css">
 <script type="text/javascript" src="<?php echo url('public/select2/select2.js'); ?>"></script>
-<script src="https://demo.shulesoft.com/public/assets/js/signature_pad.js"></script>
+
 <!--<script src="https://demo.shulesoft.com/public/assets/js/app.js"></script>-->
 <script>
                                          //window.location.href='htpps://stjosephcathedral.shulesoft.com/install/index';
                                        
+
+            function submitSchool(){
+              $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+           
+                
+                $.ajax({
+                    type: 'POST',
+                    url: 'add_new_school',
+                    data: $('#add_school').serialize(),
+                    success: function(data){
+                        $('#add_school').trigger("reset");
+                        $('#exampleModal').modal('toggle');
+                        Swal(':-)', 'Your School has been added', 'success');
+                    },
+                    error: function(data){
+                       
+                        Swal(':-(', 'Sorry, something went wrong, your school couldn\'t be sent, please try again later!', 'warning');
+                    }
+                })
+            }
+        
+
+
                                                                 $(document).ready(function () {
                                
                                                                     $('.phoneNumber').blur(function () {
@@ -403,36 +439,73 @@
                                                                         $('#tz_schools').hide();
                                                                         $('#not_tz_schools').show();
                                                                         $('#school_levels').hide();
+                                                                        $('#school_zones').hide();
+                                                                        
+
                                                                     } else {
                                                                         $('#country_status').hide();
                                                                         $('#tz_schools').show();
                                                                         $('#not_tz_schools').hide();
                                                                         $('#school_levels').show();
+                                                                        $('#school_zones').show();
+                                                                        
                                                                     }
                                                                 });
-                                                                add_school = function () {
-                                                                    $('#add_school_btn').mousedown(function () {
-                                                                        var data = $('#add_school').serialize();
-                                                                        $.ajax({
 
-                                                                            type: 'POST',
-                                                                            url: '<?= url('join-now') ?>',
-                                                                            data: data,
-                                                                            success: function (data) {
-                                                                                if (data == '1') {
-                                                                                    Swal(':-)', 'Your school has been added successfull!', 'success');
-                                                                                } else {
-                                                                                    Swal(':-)', data, 'warning');
-                                                                                }
-                                                                            },
-                                                                            error: function (data) {
 
-                                                                                Swal(':-)', 'Sorry, there appears to be a problem submitting your request, please try again later', 'warning');
+                                                        function ssubmitSchool(){
+                                                            data = $('#add_school').serialize();
+                                                            console.log(data);
+                                                             $.ajax({
+                                                                type: 'POST',
+                                                                headers: {
+                                                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                  },
+                                                              url: 'add_new_school',
+                                                              data: data,
+                                                         success: function(data){
+                                                        //   $('#success_alert').addClass('show');
+                                                        //     $('#success_alert').removeAttr('hidden');
+                                                        //     $('#add_school').trigger("reset");
+                                                        //     Swal(':-)', 'Your School Have Been added', 'success');
+                                                        },
+                                                     error: function(data){
+                                                    //    $('#error_alert').removeAttr('hidden');
+                                                    //    $('#error_alert').addClass('show');
+                                                    //    Swal(':-(', 'Sorry, something went wrong, your school couldn\'t be sent, please try again later!', 'warning');
+                                                    //   }
+                                                     }
+                                                     });
+                                                    }
 
-                                                                            }
-                                                                        });
-                                                                    });
-                                                                }
+
+        
+                                                                // add_school = function () {
+                                                                //     $('#add_school_btn').lick(function () {
+                                                                //         var data = $('#add_school').serialize();
+                                                                //         $.ajax({
+                                                                //             method: POST,
+                                                                //             url: "<?= url('add_new_school') ?>",
+                                                                //             headers: {
+                                                                //                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                //               },
+                                                                //             data: data,
+                                                                //             success: function (data) {
+                                                                //                  if (data == '1') {
+                                                                //                     Swal(':-)', 'Your school has been added successfull!', 'success');
+                                                                //                   } else {
+                                                                //                       Swal(':-)', data, 'warning');
+                                                                //                   }
+                                                                //             },
+                                                                //             error: function (data) {
+
+                                                                //                // Swal(':-)', 'Sorry, there appears to be a problem submitting your request, please try again later', 'warning');
+
+                                                                //             }
+                                                                //         });
+                                                                //     }); 
+                                                                // }
+
                                                                 $(document).ready(add_school);
                                                                 $(".select2").select2({placeholder: "Select ", maximumSelectionSize: 20});
                                                                 $("#location").select2({
@@ -509,7 +582,11 @@
                                                                     }
                                                                 });
                                                                 function submitMessage() {
-
+                                                                    $.ajaxSetup({
+                                                                    headers: {
+                                                               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                                                   }
+                                                                      });
                                                                     if ($('#name').val() == '' || $('#message').val() == '' || $('#email').val() == '' || $('#phone').val() == ''
                                                                             || $('#address').val() == '' || $('#school_name').val() == '' || $('#students_number').val() == '' || $('#registration_number').val() == '') {
                                                                         $('#warning_alert').addClass('show');
@@ -521,7 +598,7 @@
 
                                                                             type: 'POST',
                                                                             url: '<?= url('join_now_request') ?>',
-                                                                            data: {name: $('#name').val(), email: $('#email').val(), school_id: $('#school_name').val(), school_level: $('.school_level').val(), title: $('#title').val(), phone: $('#phone').val(), country_id: $('#country_select').val()},
+                                                                            data: {name: $('#name').val(), email: $('#email').val(), school_id: $('#school_name').val(), school_level: $('.school_level').val(), title: $('#title').val(), phone: $('#phone').val(), country_id: $('#country_select').val(), title: $('#title').val(),title: $('#title').val()},
                                                                             dataType: 'JSON',
                                                                             success: function (data) {
                                                                                 $('#success_alert').addClass('show');
@@ -542,59 +619,18 @@
 
                                                                     }
                                                                 }
-                                                                //digital signature
-                                                                var wrapper = document.getElementById("signature-pad"),
-                                                                        clearButton = wrapper.querySelector("[data-action=clear]"),
-                                                                        saveButton = wrapper.querySelector("[data-action=save]"),
-                                                                        canvas = wrapper.querySelector("canvas"),
-                                                                        signaturePad;
-
-// Adjust canvas coordinate space taking into account pixel ratio,
-// to make it look crisp on mobile devices.
-// This also causes canvas to be cleared.
-                                                                function resizeCanvas() {
-                                                                    // When zoomed out to less than 100%, for some very strange reason,
-                                                                    // some browsers report devicePixelRatio as less than 1
-                                                                    // and only part of the canvas is cleared then.
-                                                                    var ratio = Math.max(window.devicePixelRatio || 1, 1);
-                                                                    canvas.width = canvas.offsetWidth * ratio;
-                                                                    canvas.height = canvas.offsetHeight * ratio;
-                                                                    canvas.getContext("2d").scale(ratio, ratio);
-                                                                }
-
-                                                                window.onresize = resizeCanvas;
-                                                                resizeCanvas();
-
-                                                                signaturePad = new SignaturePad(canvas);
-                                                                signaturePad.penColor = "rgb(66, 133, 244)";
-//signaturePad.minWidth = 5;
-//signaturePad.maxWidth = 10;
-
-                                                                clearButton.addEventListener("click", function (event) {
-                                                                    signaturePad.clear();
-                                                                });
+                                                
+        
+                                                               
 
                                                                 $('#save_btn').click(function (event) {
-
-
-                                                                    if (signaturePad.isEmpty()) {
-                                                                        swal('No signature', "Please provide signature first.");
-                                                                    } else {
-                                                                        signaturePad.removeBlanks();
-
-                                                                        //Save the signature string on the server
-                                                                        $.ajaxSetup({
-                                                                            headers: {
-                                                                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                                                            }
-                                                                        });
-                                                                        var img = signaturePad.toDataURL("image/png");
-                                                                        //console.log(img);
+                          
                                                                         var username=$('#school_username').val();
+                                                                        alert(username);
                                                                         $.ajax({
                                                                             type: 'POST',
                                                                             url: '<?= url('join_now_request') ?>',
-                                                                            data: {name: $('#name').val(), email: $('#email').val(), school_id: $('#school_name').val(), school_level: $('input[name="classlevel"]:checked').serialize(), title: $('#title').val(), phone: $('#phone').val(), username: username, country_id: $('#country_select').val(), signature: img},
+                                                                            data: {name: $('#name').val(), email: $('#email').val(), school_id: $('#school_name').val(), school_level: $('input[name="classlevel"]:checked').serialize(), title: $('#title').val(), phone: $('#phone').val(), username: username, country_id: $('#country_select').val()},
                                                                             dataType: 'JSON',
                                                                             success: function (data) {
 
@@ -630,59 +666,10 @@
                                                                             }
                                                                         });
                                                                         // window.open(signaturePad.toDataURL());
-                                                                    }
+                                                                    
                                                                 });
 
-                                                                SignaturePad.prototype.removeBlanks = function () {
-                                                                    var imgWidth = this._ctx.canvas.width;
-                                                                    var imgHeight = this._ctx.canvas.height;
-                                                                    var imageData = this._ctx.getImageData(0, 0, imgWidth, imgHeight),
-                                                                            data = imageData.data,
-                                                                            getAlpha = function (x, y) {
-                                                                                return data[(imgWidth * y + x) * 4 + 3]
-                                                                            },
-                                                                            scanY = function (fromTop) {
-                                                                                var offset = fromTop ? 1 : -1;
-
-                                                                                // loop through each row
-                                                                                for (var y = fromTop ? 0 : imgHeight - 1; fromTop ? (y < imgHeight) : (y > -1); y += offset) {
-
-                                                                                    // loop through each column
-                                                                                    for (var x = 0; x < imgWidth; x++) {
-                                                                                        if (getAlpha(x, y)) {
-                                                                                            return y;
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                                return null; // all image is white
-                                                                            },
-                                                                            scanX = function (fromLeft) {
-                                                                                var offset = fromLeft ? 1 : -1;
-
-                                                                                // loop through each column
-                                                                                for (var x = fromLeft ? 0 : imgWidth - 1; fromLeft ? (x < imgWidth) : (x > -1); x += offset) {
-
-                                                                                    // loop through each row
-                                                                                    for (var y = 0; y < imgHeight; y++) {
-                                                                                        if (getAlpha(x, y)) {
-                                                                                            return x;
-                                                                                        }
-                                                                                    }
-                                                                                }
-                                                                                return null; // all image is white
-                                                                            };
-
-                                                                    var cropTop = scanY(true),
-                                                                            cropBottom = scanY(false),
-                                                                            cropLeft = scanX(true),
-                                                                            cropRight = scanX(false);
-
-                                                                    var relevantData = this._ctx.getImageData(cropLeft, cropTop, cropRight - cropLeft, cropBottom - cropTop);
-                                                                    this._canvas.width = cropRight - cropLeft;
-                                                                    this._canvas.height = cropBottom - cropTop;
-                                                                    this._ctx.clearRect(0, 0, cropRight - cropLeft, cropBottom - cropTop);
-                                                                    this._ctx.putImageData(relevantData, 0, 0);
-                                                                };
+                                        
                                                                 function validateForm() {
                                                                     var regex = new RegExp("^[a-z]+$");
                                                                     var x = document.forms["join-now-request-form"]["username"].value;

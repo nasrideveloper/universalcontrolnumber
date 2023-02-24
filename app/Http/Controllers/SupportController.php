@@ -6,7 +6,7 @@ use DB;
 use Illuminate\Support\Facades\Log;
 use App\Jobs\SendEmailJob;
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Support\Facades\App;
 class SupportController extends Controller {
 
     /**
@@ -114,7 +114,7 @@ class SupportController extends Controller {
         $allData['phone'] = strip_tags(request('phone'));
         $allData['form-type'] = strip_tags(request('form-type'));
         if ((int) request('school_id') == 0) {
-            $school_id = DB::table('schools')->insertGetId(['name' => request('school'), 'country_id' => request('school_id')]);
+            $school_id = DB::table('schools')->insertGetId(['name' => request('username'), 'country_id' => request('school_id')]);
         } else {
             $school_id = request('school_id');
         }
@@ -187,15 +187,34 @@ class SupportController extends Controller {
             'phone_number' => request('phone'),
             'type' => 0,
             'user_id' => 1,
+            'sent_from' => 'whatsapp,phonesms',
+            'status' => 0
+        ]);
+        $level = '';
+        if(request('classlevel') != ''){
+            $level = 'School Level - ';
+            foreach(request('classlevel') as $schoollevel){
+                $level .= $schoollevel.' - ';
+            }
+        }
+        $message =  'Contact Person Details'. chr(10) . 'Full Name:' . request('name'). chr(10) . 'Phone:' . request('phone'). chr(10) . 'Email:' . request('email') . chr(10) . 'Title:' . request('title') . chr(10) . $level;
+        DB::table('public.sms')->insert([
+            'body' => 'Hello, New Customer on Board Request from ShuleSoft Website: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client'.$message,
+            'phone_number' => request('school_zone'),
+            'type' => 0,
+            'user_id' => 1,
+            'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
         DB::table('public.sms')->insert([
-            'body' => 'Hello, New Customer on Board : Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' . Call  or Confirm with Sales Team',
-            'phone_number' => '+255714825469,+255756465778',
+            'body' => 'Hello, New Customer on Board Request: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name .', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client'.$message,
+            'phone_number' => request('school_zone'),
             'type' => 0,
             'user_id' => 1,
+            'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
+
         DB::table('public.email')->insert([
             'body' => 'Hello, New Customer on Board : Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' . Call  or Confirm with Sales Team',
             'subject' => 'ShuleSoft  Join Request',
@@ -208,30 +227,26 @@ class SupportController extends Controller {
 
     public function join_now_request() {
 
-        /* $validator = Validator::make(request()->all(), [
-          // we do not want to allow any shady characters, they lead to spam
-          'name' => 'required|max:255|regex:[A-Za-z1-9 ]',
-          'email' => 'required|max:100',
-          ]); */
-
-        if (strlen(request('name')) < 1 || (int) request('school_id') < 1 || strlen(request('phone')) < 5) {
-
+  
+        if (strlen(request('name')) < 1  || strlen(request('phone')) < 5) {
+           
             echo json_encode(array(
                 'status' => 'warning',
                 'message' => 'Warning: Please submit all details'
             ));
         } else {
 
-            if ((int) request('school_id') == 0) {
-                $school_id = DB::table('schools')->insertGetId(['name' => request('school'), 'country_id' => request('school_id')]);
+            if ((int) request('school_id') == 0 ) {
+                $school_id = DB::table('schools')->insertGetId(['name' => request('username'), 'country_id' => request('school_id')]);
             } else {
                 $school_id = request('school_id');
             }
-            $school = DB::table('schools')->where('id', $school_id)->first();
+            $school = \App\Model\School::where('id', $school_id)->first();
+          //  dd($school->ward_id);
             DB::table('admin.website_join_shulesoft')->insert([
                 'school_id' => $school_id,
                 'school_name' => $school->name,
-                'school_address' => $school->ward . ' ' . $school->district . ' ' . $school->region,
+                'school_address' => !empty($school) && !empty($school->ward) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
                 'country_id' => request('country_id'),
                 'contact_name' => request('name'),
                 'contact_phone' => request('phone'),
@@ -239,14 +254,15 @@ class SupportController extends Controller {
                 'signature' => str_replace(' ', '+', request('signature')),
                 'school_level' => json_encode(request('classlevel'))
             ]);
-
+            
             $username = strlen(request('username')) > 3 ?
                     preg_replace('/[^a-z]/', null, strtolower(request('username'))) :
                     preg_replace('/[^a-z]/', null, strtolower($school->name));
-            $code = rand(343, 32323);
-            DB::table('admin.clients')->insert([
+                    $code = rand(343, 32323);
+            if(empty(DB::table('clients')->where('username', $username)->first())){
+                    DB::table('admin.clients')->insert([
                 'name' => $school->name,
-                'address' => $school->ward . ' ' . $school->district . ' ' . $school->region,
+                'address' => !empty($school) && !empty($school->ward)  ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
                 'phone' => request('phone'),
                 'email' => request('email'),
                 'status' => 3,
@@ -255,12 +271,13 @@ class SupportController extends Controller {
                 'phone_verified' => 0,
                 'username' => $username
             ]);
+        }
 
             $this->send_verification_code($code, $username);
 
             $body = '<h2>Join ShuleSoft Request:</h2>'
                     . ' <br/> School Name: ' . $school->name . '<br/>'
-                    . 'School Address: ' . $school->ward . ' ' . $school->district . ' ' . $school->region . '<br/>'
+                    . 'School Address: '. !empty($school)  && !empty($school->ward) ?  $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : request('phone'). '<br/>'
                     . 'School Level: ' . json_encode(request('classlevel')) . '<br/>'
                     . '<br/><h3>Contact Person Details</h3>'
                     . '<br/>Name:' . request('name')
@@ -276,6 +293,8 @@ class SupportController extends Controller {
 
               dispatch($emailJob);
               Log::info("Request Cycle with Queues Ends"); */
+             
+              return redirect('success');
 
             return json_encode(array(
                 'status' => 'success',
@@ -322,23 +341,26 @@ class SupportController extends Controller {
     }
 
     public function add_new_school() {
-
-        $location = explode('-', request('location'));
+    
+        $ward = request('location');
+        $location = \App\Model\Ward::where('id', $ward)->first();
         if (strlen(request('school_name')) < 3 && strlen(request('registration_number')) < 3) {
             return 'Woops: School name or Registration Number must be valid';
         }
-        $data = [
-            'region' => $location[2],
-            'district' => $location[1],
-            'ward' => $location[0],
+     //   dd($location);
+        DB::table('admin.schools')->insert([
+            'region' => $location->district->region->name,
+            'district' => $location->district->name,
+            'ward' => $location->name,
+            'ward_id' => $location->id,
             'name' => request('school_name'),
             'ownership' => request('ownership'),
             'type' => request('level'),
             'registration_number' => request('registration_number'),
             'status' => 0
-        ];
-        DB::table('admin.schools')->insert($data);
-        return 1;
+        ]);
+    //    DB::statement('REFRESH MATERIALIZED VIEW admin.all_setting');
+     
     }
 
     public function register() {

@@ -81,9 +81,9 @@ If you would like speak to us  please complete the form below to let us know how
  
   <div class="card-body">
     <p class="card-text text-white">
-    2nd Floor, 576 Mbezi beach,
-Kinondoni,<br>3
-                  2282, Dar es Salaam
+    Shamo Park House,3rd Floor,
+    Along Bagamoyo Road,<br>
+    Dar es Salaam Tanzania
                 <p class="my-4 text-white">E: <span class="text-success">support@shulesoft.com</span>
                     <br>M: +255 655 406 004</p>
                 <p class="my-4 text-white">With ShuleSoft, you can accomplish a lot, to know more please give us a call, drop us an email or <a class="text-warning" href="#" data-fancybox data-type="iframe" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d990.581015758698!2d39.215595703132955!3d-6.7302590333376155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4dd73fab7487%3A0x4b718f1295448aec!2sINETS%20Company%20Limited!5e0!3m2!1sen!2stz!4v1598964041645!5m2!1sen!2stz"> visit our offices.</a></p>
@@ -107,16 +107,11 @@ Kinondoni,<br>3
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 }
             });
-
-
-
             if($('#name').val() == '' || $('#message').val() == '' || $('#email').val() == '' ){
                 $('#warning_alert').addClass('show');
                 $('#warning_alert').removeAttr('hidden');
             }else {
-
                 Swal(':-)', 'Loading...', 'info');
-
                 $.ajax({
                     type: 'POST',
                     url: 'contact-us',
@@ -128,16 +123,12 @@ Kinondoni,<br>3
                         Swal(':-)', 'Your message has been sent, will get back to you as soon as we receive it!', 'success');
                     },
                     error: function(data){
-
                         $('#error_alert').removeAttr('hidden');
                         $('#error_alert').addClass('show');
                         Swal(':-(', 'Sorry, something went wrong, your message couldn\'t be sent, please try again later!', 'warning');
                     }
                 })
-
             }
-
-
         }
     </script>
     @endsection
