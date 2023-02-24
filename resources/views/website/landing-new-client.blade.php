@@ -37,7 +37,7 @@
                     <div class="card" data-toggle="sticky" data-sticky-offset="100" data-negative-margin=".card-profile-cover">
                         <div class="pr-md-4 card-body">
                             <span class="badge badge-lg badge-primary opacity-8 text-uppercase ls-1 font-weight-600 mb-3">Learn More</span>
-                            <p class="lead my-4">If you agree to use ShuleSoft as a school, please download the agreement form below, sign it and then send directly to <a href="mailto:sales@shulesoft.com">sales@shulesoft.com</a></p>
+                            <p class="lead my-4">If you agree to use ShuleSoft as a school, please download the agreement form below, sign it and then send directly to <a href="mailto:sales@shulesoft.africa">sales@shulesoft.africa</a></p>
 
                             <div>
                                 <a class="btn btn-sm btn-primary btn-block" href="<?=url('agreement-form') ?>">Agreement form <i class="fas fa-cloud-download"></i></a>
@@ -94,7 +94,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-control-label">Email</label>
-                                    <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.com">
+                                    <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.africa">
                                     <small class="form-text text-muted mt-2">This is the main email address that we'll send demo request details to.</small>
                                 </div>
                             </div>

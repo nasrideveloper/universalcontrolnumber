@@ -21,7 +21,7 @@
             <div class="col-lg-6">
                 <h1 class="text-success">Contact us</h1>
                 <p class="lead">
-                For support please email  <span class="text-success">support@shulesoft.com </span> or visit the Support Centre – we guarantee a fast and helpful response!
+                For support please email  <span class="text-success">support@shulesoft.africa </span> or visit the Support Centre – we guarantee a fast and helpful response!
 
 If you would like speak to us  please complete the form below to let us know how we can help you</p>
                 <form class="mt-5" id="contact-form">
@@ -81,12 +81,12 @@ If you would like speak to us  please complete the form below to let us know how
  
   <div class="card-body">
     <p class="card-text text-white">
-    Shamo Park House,3rd Floor,
+    ShamoTower,4th Floor,
     Along Bagamoyo Road,<br>
     Dar es Salaam Tanzania
-                <p class="my-4 text-white">E: <span class="text-success">support@shulesoft.com</span>
+                <p class="my-4 text-white">E: <span class="text-success">support@shulesoft.africa</span>
                     <br>M: +255 655 406 004</p>
-                <p class="my-4 text-white">With ShuleSoft, you can accomplish a lot, to know more please give us a call, drop us an email or <a class="text-warning" href="#" data-fancybox data-type="iframe" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d990.581015758698!2d39.215595703132955!3d-6.7302590333376155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4dd73fab7487%3A0x4b718f1295448aec!2sINETS%20Company%20Limited!5e0!3m2!1sen!2stz!4v1598964041645!5m2!1sen!2stz"> visit our offices.</a></p>
+                <p class="my-4 text-white">With ShuleSoft, you can accomplish a lot, to know more please give us a call, drop us an email or <a class="text-warning" href="#" data-fancybox data-type="iframe" data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d990.581015758698!2d39.215595703132955!3d-6.7302590333376155!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x185c4dd73fab7487%3A0x4b718f1295448aec!2sshulesoft!5e0!3m2!1sen!2stz!4v1598964041645!5m2!1sen!2stz"> visit our offices.</a></p>
     </p>
   </div>
 </div>

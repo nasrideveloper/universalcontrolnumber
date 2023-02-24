@@ -1,8 +1,8 @@
 @extends('website.layout')
 @section('content')
 
-<link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
-<link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
+<link href="https://demo.shulesoft.africa/public/assets/custom_gante.css" rel="stylesheet">
+<link rel="stylesheet" href="https://demo.shulesoft.africa/public/assets/css/signature-pad.css">
 
 
 <main>
@@ -158,7 +158,7 @@ Work with businesses of any size. Shulesoft System in helping you manage clients
                
                 <span class="fas fa-envelope icon"></span>
                             <h5 class="h4 lh-130 mb-3">We're always here to assist</h5>
-                            <p class="text-muted mb-5">Questions? Feel free to drop an email to <strong class="text-dark">support@shulesoft.com </strong></p>
+                            <p class="text-muted mb-5">Questions? Feel free to drop an email to <strong class="text-dark">support@shulesoft.africa </strong></p>
                         </div>
                         
                         

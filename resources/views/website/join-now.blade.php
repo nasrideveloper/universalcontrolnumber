@@ -1,8 +1,8 @@
 @extends('website.layout')
 @section('content')
 
-<link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
-<link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
+<link href="https://demo.shulesoft.africa/public/assets/custom_gante.css" rel="stylesheet">
+<link rel="stylesheet" href="https://demo.shulesoft.africa/public/assets/css/signature-pad.css">
 <main>
     <!-- <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
@@ -70,7 +70,7 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label class="form-control-label">Email</label>
-                                        <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.com">
+                                        <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.africa">
                                         <small class="form-text text-muted mt-2">Only active email address.</small>
                                     </div>
                                 </div>
@@ -245,7 +245,7 @@
 
                                             </div>
                                             <div id="col-lg-4">
-                                                <b style="font-size: 2.4em;">.shulesoft.com</b>
+                                                <b style="font-size: 2.4em;">.shulesoft.africa</b>
                                             </div>
                                         </div>
                                         <small  style="max-width: 13em;" id="username_message_reply"></small>
@@ -360,9 +360,9 @@
 <link rel="stylesheet" href="https://select2.github.io/select2/select2-3.5.2/select2.css">
 <script type="text/javascript" src="<?php echo url('public/select2/select2.js'); ?>"></script>
 
-<!--<script src="https://demo.shulesoft.com/public/assets/js/app.js"></script>-->
+<!--<script src="https://demo.shulesoft.africa/public/assets/js/app.js"></script>-->
 <script>
-                                         //window.location.href='htpps://stjosephcathedral.shulesoft.com/install/index';
+                                         //window.location.href='htpps://stjosephcathedral.shulesoft.africa/install/index';
                                        
 
             function submitSchool(){
@@ -636,7 +636,7 @@
 
                                                                                 console.log('SUCCESS: ' + data);
                                                                                 if (data.status == 'success') {
-                                                                                    window.location.href = 'https://' + username + '.shulesoft.com/install/index';
+                                                                                    window.location.href = 'https://' + username + '.shulesoft.africa/install/index';
                                                                                  
                                                                                     swal({
                                                                                         type: 'success',

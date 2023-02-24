@@ -36,13 +36,13 @@
                     <!-- <li><a href="#" target="_blank">About Us</a>
                     </li> -->
                     <li>
-                    <a href="https://blog.shulesoft.com" >Blog</a>
+                    <a href="https://blog.shulesoft.africa" >Blog</a>
                     </li>
                     <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
                     </li>
                     <li><a href="{{url('contact-us')}}" target="_blank">Contact</a>
                     </li>
-                    <li><a href="https://supports.shulesoft.com" target="_blank">Support</a>
+                    <li><a href="https://supports.shulesoft.africa" target="_blank">Support</a>
                     </li>
                 </ul>
             </div>
@@ -61,7 +61,7 @@
         <div class="row align-items-center justify-content-md-between py-4 mt-4 delimiter-top">
             <div class="col-md-6">
                 <div class="copyright text-sm font-weight-bold text-center text-md-left">
-                    &copy; {{date('Y')}} <a href="http://inetstz.com/" class="font-weight-bold" target="_blank">INETS Co Ltd</a>. All rights reserved.
+                    &copy; {{date('Y')}} <a href="https://shulesoft.africa/" class="font-weight-bold" target="_blank">ShuleSoft Ltd</a>. All rights reserved.
                 </div>
             </div>
             <div class="col-md-6">

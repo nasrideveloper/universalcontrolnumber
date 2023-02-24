@@ -27,7 +27,7 @@
                         <div class="card-body px-5 py-5">
                             <div style="min-height: 250px;">
                                 <h2 class="h2 text-white font-weight-bold mb-4">Northern Zone</h2>
-                                <h5 class="text-white mt-4 mb-2">E: sales@shulesoft.com</h5>
+                                <h5 class="text-white mt-4 mb-2">E: sales@shulesoft.africa</h5>
                                 <h5 class="text-white">T: +255 655 406 004</h5>
                             </div>
                             <span class="text-white text-uppercase font-weight-bold">
@@ -47,7 +47,7 @@
                         <div class="card-body px-5 py-5">
                             <div style="min-height: 250px;">
                                 <h2 class="h2 text-white font-weight-bold mb-4">Dar es Salaam</h2>
-                                <h5 class="text-white mt-4 mb-2">E: sales@shulesoft.com</h5>
+                                <h5 class="text-white mt-4 mb-2">E: sales@shulesoft.africa</h5>
                                 <h5 class="text-white">T: +255 655 406 004</h5>
                             </div>
                             <span class="text-white text-uppercase font-weight-bold">
@@ -241,7 +241,7 @@ A teacher can easily track who submitted and who does not and mostly, teachers c
                                 <p class=" mb-0"> Having any further question, call us or write an email to us
                                 <ul>
                                     <li>Office : +255655406004 or +255754406004</li>
-                                    <li>Email : sales@shulesoft.com</li>
+                                    <li>Email : sales@shulesoft.africa</li>
                                 </ul></p>
                             </div>
 

@@ -1,8 +1,8 @@
 @extends('website.layout')
 @section('content')
 
-<link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
-<link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
+<link href="https://demo.shulesoft.africa/public/assets/custom_gante.css" rel="stylesheet">
+<link rel="stylesheet" href="https://demo.shulesoft.africa/public/assets/css/signature-pad.css">
 <style>
     ul.timeline {
     list-style-type: none;
@@ -68,7 +68,7 @@ ul.timeline > li:before {
             <div class="mt-5">
                           
                       
-                          <a href="https://admin.shulesoft.com/register" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6">
+                          <a href="https://admin.shulesoft.africa/register" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6">
                           <span class="btn-inner--text">Register Now</span>
                           <span class="btn-inner--icon"> <i class="far fa-edit"></i></span>
                           </a>

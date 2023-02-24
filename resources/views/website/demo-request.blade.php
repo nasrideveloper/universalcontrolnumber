@@ -79,7 +79,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="form-control-label ">Email</label>
-                                    <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.com">
+                                    <input class="form-control" required type="email" name="email" id="email" placeholder="e.g name@shulesoft.africa">
                                     <small class="form-text text-muted mt-2">This is the main email address that we'll send demo request details to.</small>
                                 </div>
                             </div>

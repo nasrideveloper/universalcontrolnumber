@@ -1,8 +1,8 @@
 @extends('website.layout')
 @section('content')
 
-<link href="https://demo.shulesoft.com/public/assets/custom_gante.css" rel="stylesheet">
-<link rel="stylesheet" href="https://demo.shulesoft.com/public/assets/css/signature-pad.css">
+<link href="https://demo.shulesoft.africa/public/assets/custom_gante.css" rel="stylesheet">
+<link rel="stylesheet" href="https://demo.shulesoft.africa/public/assets/css/signature-pad.css">
 
 
 <main>
@@ -51,7 +51,7 @@
       <!-- Column -->
       <div class="col-md-4 on-hover">
         <div class="card border-0 mb-4">
-          <a href="#"><img class="card-img-top" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.com/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image"></a>
+          <a href="#"><img class="card-img-top" src="<?= isset($event->attachment_path) && strlen($event->attachment_path)>3 ? 'https://admin.shulesoft.africa/'.$event->attachment_path : 'https://lh3.googleusercontent.com/IieoUaOkofqWzdteRsiaqBwElaAXLkqdEOfIrFacDVYwHc9fiMfjAAR69be9VR1xTA' ?>" alt="ShuleSoft image"></a>
           <div class="date-pos bg-gradient-primary p-2 d-inline-block text-center rounded text-white position-absolute"><?= date('M', strtotime($event->event_date)) ?><span class="d-block"><?= date('d', strtotime($event->event_date)) ?></span></div>
           <h5 class="font-weight-medium mt-3"><a href="<?=url('readmore/'.$event->id )?>" class="text-decoration-none link">{{ $event->title }}</a></h5>
           <p class="mt-3">{{ substr(strip_tags($event->note), 0, 150) }}</p>

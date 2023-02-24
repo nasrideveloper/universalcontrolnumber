@@ -54,7 +54,7 @@
                                     <div id="attachment_1362" style="width: 100%" class="spotlight bg-cover bg-size--cover">
                                         <p class="wp-caption-text">ShuleSoft School Management System, Dar es Salaam, Tanzania. Effective 30<sup>th</sup> November 2021 </p></div>
                                     <h2 class="item1">Introduction<small></small></h2>
-                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.com">www.shulesoft.com</a> website (“Site”) and all its affiliates (“sub-domains”).</p>
+                                    <p>ShuleSoft School Management System Privacy Policy governs the manner in which ShuleSoft collects, uses, maintains and discloses information collected from users (each, a “User”) of the <a href="https://www.shulesoft.africa">www.shulesoft.africa</a> website (“Site”) and all its affiliates (“sub-domains”).</p>
                                     <p>We believe your business is no one else’s. Your privacy is important to you and to us. So we will protect the information you share with us. To protect your privacy, is our primary target, we will.</p>
                                     <ul>
                                         <li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
@@ -81,11 +81,11 @@ Collect the content you create, upload, or receive from others when using our se
                                     <h2 class="item3"></h2>
                                     <h2 class="item3"><i class="icon-play"></i>ShuleSoft Access</h2>
                                     <p>The following are shulesoft access level.</p>
-                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.com and/or its sub-domains. There, you can:<p></p>
+                                    <section id="features">We will provide you with the means to ensure that your personal information is correct and current. You may review and update this information at any time at www.shulesoft.africa and/or its sub-domains. There, you can:<p></p>
                                         <ol>
                                             <li>View and edit personal information you have already provided to the system.</li>
                                             <li>You have an option to opt to receive information related to your activities.</li>
-                                            <li>Once you register, you won’t need to do it again. Wherever you go on www.shulesoft.com and it’s subdomains your information stays with you.</li>
+                                            <li>Once you register, you won’t need to do it again. Wherever you go on www.shulesoft.africa and it’s subdomains your information stays with you.</li>
                                         </ol>
                                     </section>
                                     <section id="general-information" class="block-templates">

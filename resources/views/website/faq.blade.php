@@ -199,7 +199,7 @@
                         </div>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">Q: Is there a system that tracks my requests?</h5>
-                            <p class=" mb-0">Yes, ShuleSoft uses a ticket support system that tracks all your requests, click <a href="https://support.shulesoft.com/open.php">here</a> to open a new ticket</p>
+                            <p class=" mb-0">Yes, ShuleSoft uses a ticket support system that tracks all your requests, click <a href="https://support.shulesoft.africa/open.php">here</a> to open a new ticket</p>
                         </div>
 
                         <div class="text-right py-4">

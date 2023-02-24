@@ -10,7 +10,7 @@
                 <div class="col-lg-8">
                     <h2 class="display-4 text-white">Live Study Session</h2>
                     <h5 class="mb-4 text-white">Helping the nation to combat CORVD-19 via Online Studies</h5>
-                    <p  class="text-white"> If your school does not use ShuleSoft<a href="https://jifunze.shulesoft.com" class="btn btn-sm btn-warning btn-circle">Click here to Join Live Study</a></p>
+                    <p  class="text-white"> If your school does not use ShuleSoft<a href="https://jifunze.shulesoft.africa" class="btn btn-sm btn-warning btn-circle">Click here to Join Live Study</a></p>
 
                 </div>
             </div>
@@ -90,8 +90,8 @@
 
                                 <br/>
                             <p>
-                            <p> <b>For All Schools that don't use ShuleSoft:</b> <a href="https://jifunze.shulesoft.com">https://jifunze.shulesoft.com</a></p>
-                            <p> <b>For All Private Schools:</b> Kindly contact your school to register their account with ShuleSoft to enable all students to login and access materials: Private schools can be registered <a href="https://shulesoft.com/join-now">here,  https://shulesoft.com/join-now</a></p>
+                            <p> <b>For All Schools that don't use ShuleSoft:</b> <a href="https://jifunze.shulesoft.africa">https://jifunze.shulesoft.africa</a></p>
+                            <p> <b>For All Private Schools:</b> Kindly contact your school to register their account with ShuleSoft to enable all students to login and access materials: Private schools can be registered <a href="https://shulesoft.africa/join-now">here,  https://shulesoft.africa/join-now</a></p>
                             </p>
 
                             <p>
@@ -118,44 +118,13 @@
                         </div>
                         <div class="py-4 border-bottom">
                             <h5 class="mb-3">Q: Why each user needs to have a password and username?</h5>
-                            <p class=" mb-0">To protect privacy and offer content relevant to specific group, each user must be registered first and validated in order to access ShuleSoft. For private school, school head teacher or owners must first approve to allow students to use ShuleSoft. For schools that does not use ShuleSoft, students can easily register themselves via https://jifunze.shulesoft.com</p>
+                            <p class=" mb-0">To protect privacy and offer content relevant to specific group, each user must be registered first and validated in order to access ShuleSoft. For private school, school head teacher or owners must first approve to allow students to use ShuleSoft. For schools that does not use ShuleSoft, students can easily register themselves via https://jifunze.shulesoft.africa</p>
                         </div>
                         <div class="text-right py-4">
                             <a href="#section_1" data-scroll-to data-scroll-to-offset="100" class="text-dark text-sm font-weight-bold">Back to top<i class="far fa-long-arrow-alt-up ml-2"></i></a>
                         </div>
                     </div>
-                    <div class="mb-md" id="section_3">
-                        <h4 class="mb-4" >HOW to support this program</h4>
-                        <div class="py-4 border-bottom">
-                            <h5 class="mb-3">Q: is any charges or price for this service ?</h5>
-                            <p class=" mb-0">No, this service is offered for FREE during this season. Students or parents do not have to pay anything to access this service</p>
-                        </div>
-                        <div class="py-4 border-bottom">
-                            <h5 class="mb-3">Q: If I want to support this, what to do?</h5>
-                            <p class=" mb-0">Yes, to run this operations successfully and support all students in Tanzania and maybe in other countries, as a company we incur high cost. You can support this program to be successfully in number of ways as follows
-                            <ul>
-                                <li>
-                                    You can donate any amount to support this program <br/>
-                                    <b>M-pesa: 0754406004</b><br/>
-                                    <b>NMB ACCOUNT NUMBER: 22510028669, NAME: INETS CO LTD</b><br/>
-                                    <b>CRDB ACCOUNT NUMBER: 0150265526500, NAME: INETS CO LTD</b>
-                                </li>
-                                <li>You can support teachers who volunteer to train these students</li>
-                                <li>You can help us with ideas on how to improve service delivery</li>
-                                <li>You can donate books, notes or past papers to be shared in electronic way</li>
-                                <li>You can sponsor any online session</li>
-                            </ul>
-                            </p>
-                        </div>
-                        <!--                        <div class="py-4 border-bottom">
-                                                    <h5 class="mb-3">Q: Is privacy completely assured?</h5>
-                                                    <p class=" mb-0"><ul><li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
-                                                        <li>We will use state-of-the-art security measures to protect your information from unauthorized users.</li></ul></p>
-                                                </div>-->
-                        <div class="text-right py-4">
-                            <a href="#section_1" data-scroll-to data-scroll-to-offset="100" class="text-dark text-sm font-weight-bold">Back to top<i class="far fa-long-arrow-alt-up ml-2"></i></a>
-                        </div>
-                    </div>
+  
                     <!--<div class="mb-md" id="section_4">
                         <h4 class="mb-4" >Pricing</h4>
                         <p class=" mb-0"><ul><li>When you decide to use ShuleSoft, we will give you a month of free trial where you will get to see how the system works practically</li>
@@ -224,12 +193,12 @@
                             <ul>
                                 <li>Office : +255655406004 or +255754406004</li>
                                 <li>Director : +255714825469</li>
-                                <li>Email : support@shulesoft.com</li>
+                                <li>Email : support@shulesoft.africa</li>
                             </ul></p>
                         </div>
                         <!--                        <div class="py-4 border-bottom">
                                                     <h5 class="mb-3">Q: Is there a system that tracks my requests?</h5>
-                                                    <p class=" mb-0">Yes, ShuleSoft uses a ticket support system that tracks all your requests, click <a href="https://support.shulesoft.com/open.php">here</a> to open a new ticket</p>
+                                                    <p class=" mb-0">Yes, ShuleSoft uses a ticket support system that tracks all your requests, click <a href="https://support.shulesoft.africa/open.php">here</a> to open a new ticket</p>
                                                 </div>-->
 
                         <div class="text-right py-4">

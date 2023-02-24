@@ -9,43 +9,43 @@
         <meta name="keywords" content="osTicket, Customer support system, support ticket system">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/css/osticket.css?901e5ea" media="screen"/>
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/assets/default/css/print.css?901e5ea" media="print"/>
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/scp/css/typeahead.css?901e5ea" media="screen" />
-        <link type="text/css" href="https://www.shulesoft.com/support/css/ui-lightness/jquery-ui-1.10.3.custom.min.css?901e5ea"rel="stylesheet" media="screen" />
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/css/thread.css?901e5ea" media="screen"/>
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/css/redactor.css?901e5ea" media="screen"/>
-        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.com/support/css/font-awesome.min.css?901e5ea"/>
-        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.com/support/css/flags.css?901e5ea"/>
-        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.com/support/css/rtl.css?901e5ea"/>
-        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.com/support/css/select2.min.css?901e5ea"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/css/osticket.css?901e5ea" media="screen"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/assets/default/css/print.css?901e5ea" media="print"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/scp/css/typeahead.css?901e5ea" media="screen" />
+        <link type="text/css" href="https://www.shulesoft.africa/support/css/ui-lightness/jquery-ui-1.10.3.custom.min.css?901e5ea"rel="stylesheet" media="screen" />
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/css/thread.css?901e5ea" media="screen"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/css/redactor.css?901e5ea" media="screen"/>
+        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/font-awesome.min.css?901e5ea"/>
+        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/flags.css?901e5ea"/>
+        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/rtl.css?901e5ea"/>
+        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/select2.min.css?901e5ea"/>
 
         <!-- osTT Client Theme Stylesheets -->
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/assets/osttclient/css/bootstrap.min.css" media="screen"/>
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/assets/osttclient/css/osttclient.theme.min.css?v1" media="screen"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/assets/osttclient/css/bootstrap.min.css" media="screen"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/assets/osttclient/css/osttclient.theme.min.css?v1" media="screen"/>
 
         <!-- Change your colour scheme here. Replace the below stylesheet with your preferred colour from the /assets/osttclient/css/colours directory -->
-        <link rel="stylesheet" href="https://www.shulesoft.com/support/assets/osttclient/css/colours/green-scheme.css" media="screen"/>
+        <link rel="stylesheet" href="https://www.shulesoft.africa/support/assets/osttclient/css/colours/green-scheme.css" media="screen"/>
         <!-- End colour scheme -->
 
         <!-- End osTT Client Theme Stylesheets -->
 
 
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/jquery-1.11.2.min.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/jquery-ui-1.10.3.custom.min.js?901e5ea"></script>
-        <script src="https://www.shulesoft.com/support/js/osticket.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/filedrop.field.js?901e5ea"></script>
-        <script src="https://www.shulesoft.com/support/scp/js/bootstrap-typeahead.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/redactor.min.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/redactor-plugins.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/redactor-osticket.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/select2.min.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/js/fabric.min.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/jquery-1.11.2.min.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/jquery-ui-1.10.3.custom.min.js?901e5ea"></script>
+        <script src="https://www.shulesoft.africa/support/js/osticket.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/filedrop.field.js?901e5ea"></script>
+        <script src="https://www.shulesoft.africa/support/scp/js/bootstrap-typeahead.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor.min.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor-plugins.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor-osticket.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/select2.min.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/fabric.min.js?901e5ea"></script>
 
 
         <!-- osTT Client Theme Scripts -->
-        <script type="text/javascript" src="https://www.shulesoft.com/support/assets/osttclient/js/bootstrap.min.js"></script>
-        <script type="text/javascript" src="https://www.shulesoft.com/support/assets/osttclient/js/osticket.osttclient.js"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/assets/osttclient/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="https://www.shulesoft.africa/support/assets/osttclient/js/osticket.osttclient.js"></script>
         <!-- osTT Client Theme Scripts -->
 
 
@@ -62,9 +62,9 @@
                                 <div class="navbar-header row">
                                     <div class="col-xs-9 col-sm-12">
 
-                                        <a class="navbar-brand" id="logo" href="https://www.shulesoft.com/support/index.php"
+                                        <a class="navbar-brand" id="logo" href="https://www.shulesoft.africa/support/index.php"
                                            title="Support Center">
-                                            <img src="https://www.shulesoft.com/support/logo.php" border=0 alt="ShuleSoft Support" class="hidden-xs hidden-sm">
+                                            <img src="https://www.shulesoft.africa/support/logo.php" border=0 alt="ShuleSoft Support" class="hidden-xs hidden-sm">
                                             <span class="hidden-md hidden-lg">ShuleSoft Support</span>
                                         </a>
                                     </div>
@@ -83,7 +83,7 @@
                             <div class="col-md-6">
                                 <ul class="list-inline pull-right hidden-xs">
                                     <li>Guest User</li>
-                                    <li><a href="https://www.shulesoft.com/support/login.php" class="btn btn-success"><i class="fa fa-sign-in"></i> Sign In</a></li>
+                                    <li><a href="https://www.shulesoft.africa/support/login.php" class="btn btn-success"><i class="fa fa-sign-in"></i> Sign In</a></li>
                                 </ul>
                             </div>
                             <!-- /.col -->
@@ -97,7 +97,7 @@
                     <div class="navbar-container">
                         <ul class="nav navbar-nav">
                                    <li class=""><a class="home" href="<?=url('help/homepage/landing')?>">User Manual</a></li>
-                            <li class=""><a class="home" href="https://www.shulesoft.com/support/index.php">Support Center Home</a></li><li class="active"><a class="kb" href="https://www.shulesoft.com/support/kb/index.php">Knowledgebase</a></li><li class=""><a class="new" href="https://www.shulesoft.com/support/open.php">Open a New Ticket</a></li><li class=""><a class="status" href="https://www.shulesoft.com/support/view.php">Check Ticket Status</a></li>			            		                    <li class="hidden-sm hidden-md hidden-lg"><a href="https://www.shulesoft.com/support/login.php" class="text-success"><i class="fa fa-sign-in"></i> Sign In</a></li>
+                            <li class=""><a class="home" href="https://www.shulesoft.africa/support/index.php">Support Center Home</a></li><li class="active"><a class="kb" href="https://www.shulesoft.africa/support/kb/index.php">Knowledgebase</a></li><li class=""><a class="new" href="https://www.shulesoft.africa/support/open.php">Open a New Ticket</a></li><li class=""><a class="status" href="https://www.shulesoft.africa/support/view.php">Check Ticket Status</a></li>			            		                    <li class="hidden-sm hidden-md hidden-lg"><a href="https://www.shulesoft.africa/support/login.php" class="text-success"><i class="fa fa-sign-in"></i> Sign In</a></li>
 
                         </ul>
                     </div>
@@ -111,7 +111,7 @@
         <footer>
             <div class="container text-center">
                 <p>Copyright &copy; 2018 ShuleSoft Support - All rights reserved.</p>
-                <a href="https://www.shulesoft.comhttp://osticket.com" target="_blank">Helpdesk software - powered by osTicket</a> &nbsp;&nbsp;&nbsp; <a href="https://www.shulesoft.comhttp://osticketthemes.com" target="_blank">Theme by osTicket Themes</a>
+                <a href="https://www.shulesoft.africahttp://osticket.com" target="_blank">Helpdesk software - powered by osTicket</a> &nbsp;&nbsp;&nbsp; <a href="https://www.shulesoft.africahttp://osticketthemes.com" target="_blank">Theme by osTicket Themes</a>
             </div>
             <!-- /.container -->
         </footer>

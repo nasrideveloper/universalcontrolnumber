@@ -28,7 +28,7 @@
     <p>ShuleSoft Support Team<br>
         Block 11, Bima Road Mikocheni B<br>
         https://www.shulesoft.co.tz/
-    <h3><a href="https://www.shulesoft.com"><img class="logo_retina" src="{{base_path('public/images/ShuleSoft-TM.png')}}" alt="ShuleSoft School Manamgement System" width="130" height="44"></a></h3>
+    <h3><a href="https://www.shulesoft.africa"><img class="logo_retina" src="{{base_path('public/images/ShuleSoft-TM.png')}}" alt="ShuleSoft School Manamgement System" width="130" height="44"></a></h3>
     </p>
 
     @include('beautymail::templates.ark.contentEnd')

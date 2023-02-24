@@ -48,7 +48,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-9">
                     <div class="list-group list-group-space">
-                        <a href="http://support.shulesoft.com"  class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-center px-5 py-4 text-center text-md-left">
+                        <a href="http://support.shulesoft.africa"  class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-center px-5 py-4 text-center text-md-left">
                             <div class="mr-md-5 mb-4 mb-md-0">
                                 <i class="far fa-ticket-alt fa-4x text-muted"></i>
                             </div>
@@ -86,7 +86,7 @@
                                 </div>
                             </div
                         </a>-->
-                        <a href="http://support.shulesoft.com/kb/" class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-center px-5 py-4 text-center text-md-left">
+                        <a href="http://support.shulesoft.africa/kb/" class="list-group-item list-group-item-action d-flex flex-column flex-md-row align-items-center px-5 py-4 text-center text-md-left">
                             <div class="mr-md-5 mb-4 mb-md-0">
                                 <i class="far fa-hands-helping fa-4x text-muted"></i>
                             </div>
