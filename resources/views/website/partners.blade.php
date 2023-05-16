@@ -102,7 +102,10 @@
                     <div class="carousel-inner">
                         <div class="carousel-item">
                             
-                                <div class="text-center py-3 px-4"> <img src="template/assets/img/partner/nmb.png" class="img-fluid partner"> </div>
+                                <div class="text-center py-3 px-4">
+                                    
+                                    <!--<img src="template/assets/img/partner/nmb.png" class="img-fluid partner">--> 
+                                </div>
                                
                                 
                             </div>

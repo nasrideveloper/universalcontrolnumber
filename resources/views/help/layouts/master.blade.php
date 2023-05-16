@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="ShuleSoft user manual, ">
     <meta name="author" content="">
-     <meta name="keywords" content="exam, accounts, mpesa, nmb, ">
+     <meta name="keywords" content="exam, accounts ">
     <link rel="icon" type="image/png" sizes="16x16" href="../plugins/images/favicon.png">
     <title>@yield('title','ShuleSoft Support')</title>
     <!-- Bootstrap Core CSS -->

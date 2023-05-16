@@ -319,7 +319,7 @@ And the beauty of it is that each individual module functions as a complete syst
                             <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
 
                                 <div class="px-4 py-4">
-                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/nmb.png')}}" class="img-fluid lozad">
+                                    <!--<img alt="Image placeholder" src="{{url('template/assets/img/partner/nmb.png')}}" class="img-fluid lozad">-->
                                 </div>
 
                             </div>
@@ -332,9 +332,9 @@ And the beauty of it is that each individual module functions as a complete syst
                             </div>
                             <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
 
-                                <div class="px-4 py-4">
+<!--                                <div class="px-4 py-4">
                                     <img alt="Image placeholder" src="{{url('template/assets/img/partner/selcom.png')}}" class="img-fluid lozad">
-                                </div>
+                                </div>-->
 
                             </div>
                            
