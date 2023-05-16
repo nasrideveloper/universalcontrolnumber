@@ -6,24 +6,27 @@
                 <a href="{{url('')}}">
                     <img src="{{url('template/assets/img/brand/white.png')}}" alt="Footer logo" style="height: 70px;">
                 </a>
+                <aside>
+                    <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
+                </aside>
             </div>
-            
+
             <div class="col-lg-2 col-6 hidden-sm hidden-md ml-lg-auto mb-5 mb-lg-0">
-            <h6 class="heading mb-3">Product</h6>
+                <h6 class="heading mb-3">Product</h6>
                 <ul class="list-unstyled text-small">
-                    <li><a href="{{url('parent_app')}}">Parent Experience</a>
-                    </li>
-                    <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a>
-                    </li>
+                    <li><a href="{{url('parent_app')}}">Parent Experience</a></li>
+                    <li><a href="{{url('shulesoft_connect')}}">ShuleSoft Connect</a></li>
+                    <li><a href="https://insurance.shulesoft.africa/" target="_blank">ShuleSoft Insurance</a></li>
+                    <li><a href="https://market.shulesoft.africa/" target="_blank">ShuleSoft Market</a></li>
                 </ul>
-                
+
             </div>
             <div class="col-lg-2 col-6 col-sm-4 mb-5 mb-lg-0">
                 <h6 class="heading mb-3">About</h6>
                 <ul class="list-unstyled text-small">
                     <li><a href="{{url('modules')}}">Features</a>
                     </li>
-                    
+
                     <li><a href="{{url('privacy')}}">Privacy</a>
                     </li>
                     <li><a href="https://www.instagram.com/explore/tags/safariyashulesoft/" target="_blank"  data-src="">#SafariYaShuleSoft</a>
@@ -36,7 +39,7 @@
                     <!-- <li><a href="#" target="_blank">About Us</a>
                     </li> -->
                     <li>
-                    <a href="https://blog.shulesoft.africa" >Blog</a>
+                        <a href="https://blog.shulesoft.africa" >Blog</a>
                     </li>
                     <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
                     </li>
@@ -48,20 +51,21 @@
             </div>
             <div class="col-lg-3 col-sm-4 mb-5 mb-lg-0">
                 <!-- <h6 class="heading mb-3">Location</h6> -->
-                <span>Head Office <br> 3rd Floor,Shamo Park House</span><br>
+
+                <span>Head Office <br> 4th Floor, Shamo Tower </span><br>
                 <span>Mbezi Beach,Bagamoyo Road</span><br>
                 <span>P.O BOX 32282, Dar es salaam</span><br>
                 <span class="text-white mb-4">Contact Us:<br>+255655 406 004</span><br>
-                <aside>
-                            <h6 class="title">Download app</h6> <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
-                        </aside>
-               
+                
+
+
             </div>
         </div>
         <div class="row align-items-center justify-content-md-between py-4 mt-4 delimiter-top">
             <div class="col-md-6">
                 <div class="copyright text-sm font-weight-bold text-center text-md-left">
                     &copy; {{date('Y')}} <a href="https://shulesoft.africa/" class="font-weight-bold" target="_blank">ShuleSoft Ltd</a>. All rights reserved.
+
                 </div>
             </div>
             <div class="col-md-6">
@@ -116,16 +120,18 @@
 <!-- Global site tag (gtag.js) - Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-104437451-1"></script>
 <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+    dataLayer.push(arguments);
+}
+gtag('js', new Date());
 
-    gtag('config', 'UA-104437451-1');
+gtag('config', 'UA-104437451-1');
 
-    $(".fancybox").fancybox({});
+$(".fancybox").fancybox({});
 
-    const observer = lozad(); // lazy loads elements with default selector as '.lozad'
-    observer.observe();
+const observer = lozad(); // lazy loads elements with default selector as '.lozad'
+observer.observe();
 </script>
 
 <!-- Start of HubSpot Embed Code -->

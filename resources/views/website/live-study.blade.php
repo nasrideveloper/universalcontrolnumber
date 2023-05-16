@@ -124,7 +124,38 @@
                             <a href="#section_1" data-scroll-to data-scroll-to-offset="100" class="text-dark text-sm font-weight-bold">Back to top<i class="far fa-long-arrow-alt-up ml-2"></i></a>
                         </div>
                     </div>
-  
+
+                    <div class="mb-md" id="section_3">
+                        <h4 class="mb-4" >HOW to support this program</h4>
+                        <div class="py-4 border-bottom">
+                            <h5 class="mb-3">Q: is any charges or price for this service ?</h5>
+                            <p class=" mb-0">No, this service is offered for FREE during this season. Students or parents do not have to pay anything to access this service</p>
+                        </div>
+                        <div class="py-4 border-bottom">
+                            <h5 class="mb-3">Q: If I want to support this, what to do?</h5>
+                            <p class=" mb-0">Yes, to run this operations successfully and support all students in Tanzania and maybe in other countries, as a company we incur high cost. You can support this program to be successfully in number of ways as follows
+                            <ul>
+                                <li>
+                                    You can donate any amount to support this program <br/>
+                                    <b>TigoPesa:  +255 655 406 004</b><br/>
+                                    <b>NMB ACCOUNT NUMBER: 22510077805, NAME: SHULESOFT LIMITED</b><br/>
+                                </li>
+                                <li>You can support teachers who volunteer to train these students</li>
+                                <li>You can help us with ideas on how to improve service delivery</li>
+                                <li>You can donate books, notes or past papers to be shared in electronic way</li>
+                                <li>You can sponsor any online session</li>
+                            </ul>
+                            </p>
+                        </div>
+                        <!--                        <div class="py-4 border-bottom">
+                                                    <h5 class="mb-3">Q: Is privacy completely assured?</h5>
+                                                    <p class=" mb-0"><ul><li>We will not sell or give away your name, mail address, phone number, email address, credit card number or any other information to anyone.</li>
+                                                        <li>We will use state-of-the-art security measures to protect your information from unauthorized users.</li></ul></p>
+                                                </div>-->
+                        <div class="text-right py-4">
+                            <a href="#section_1" data-scroll-to data-scroll-to-offset="100" class="text-dark text-sm font-weight-bold">Back to top<i class="far fa-long-arrow-alt-up ml-2"></i></a>
+                        </div>
+                    </div>
                     <!--<div class="mb-md" id="section_4">
                         <h4 class="mb-4" >Pricing</h4>
                         <p class=" mb-0"><ul><li>When you decide to use ShuleSoft, we will give you a month of free trial where you will get to see how the system works practically</li>

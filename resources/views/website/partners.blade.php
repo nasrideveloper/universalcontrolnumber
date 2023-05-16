@@ -114,7 +114,7 @@
                             
                             <div class="text-center py-3 px-4"> <img src="template/assets/img/partner/crdb.png" class="img-fluid partner"> </div>
                               
-                            </div>
+                        </div>
                         
                         
                     </div>

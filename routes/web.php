@@ -35,7 +35,7 @@ Route::get('/get_username', function () {
 });
 Route::get('/check_school',function(){
       $school_id = request('school_id');
-        $admins = DB::table('admin.schools')->where('school_id', $school_id)->first();
+        $admins = DB::table('admin.schools')->where('id', $school_id)->first();
         if (!empty($admins)) {
             echo '<div class="alert alert-warning">'
             . 'This School is already using ShuleSoft'
@@ -62,8 +62,13 @@ Route::get('download-brochure', 'SupportController@download_brochure');
 
 Route::get('agreement-form', 'SupportController@download_agreement_form');
 
+Route::get('/', function () {
+    return view('website.website');
+});
+
 Route::get('/{page}', function ($data) {
-    return view('website.' . $data);
+    $view  = $data != '' ? $data : 'website';
+    return view('website.' . $view);
 });
 //
 

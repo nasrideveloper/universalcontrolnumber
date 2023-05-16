@@ -13,8 +13,7 @@
                 <div class="row row-grid ">
                     <div class="col-lg-5 align-self-center ">
                         <div class="text-center text-lg-left pb-lg ">
-                            <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family:
-        'Shadows Into Light', cursive; "></span>.</h2>
+                            <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family: 'Shadows Into Light', cursive; "></span>.</h2>
                             <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
                             <div class="mt-5 ">
                               
