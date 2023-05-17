@@ -358,7 +358,7 @@
 </div>
 
 <link rel="stylesheet" href="https://select2.github.io/select2/select2-3.5.2/select2.css">
-<script type="text/javascript" src="<?php echo url('public/select2/select2.js'); ?>"></script>
+<script type="text/javascript" src="https://www.shulesoft.co/public/select2/select2.js"></script>
 
 <!--<script src="https://demo.shulesoft.africa/public/assets/js/app.js"></script>-->
 <script>

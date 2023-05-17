@@ -80,6 +80,9 @@ Route::get('/readmore/{any}', function ($data) {
     return view('website.readmore');
 });
 
+Route::get('/howto/{any}', function ($data) {
+    return view('website.howto');
+});
 Route::get('/', function () {
     return view('website.website');
 });

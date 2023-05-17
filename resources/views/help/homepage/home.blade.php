@@ -18,7 +18,7 @@
         <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/font-awesome.min.css?901e5ea"/>
         <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/flags.css?901e5ea"/>
         <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/rtl.css?901e5ea"/>
-        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.africa/support/css/select2.min.css?901e5ea"/>
+        <link type="text/css" rel="stylesheet" href="https://www.shulesoft.co/support/css/select2.min.css?901e5ea"/>
 
         <!-- osTT Client Theme Stylesheets -->
         <link rel="stylesheet" href="https://www.shulesoft.africa/support/assets/osttclient/css/bootstrap.min.css" media="screen"/>
@@ -39,7 +39,7 @@
         <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor.min.js?901e5ea"></script>
         <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor-plugins.js?901e5ea"></script>
         <script type="text/javascript" src="https://www.shulesoft.africa/support/js/redactor-osticket.js?901e5ea"></script>
-        <script type="text/javascript" src="https://www.shulesoft.africa/support/js/select2.min.js?901e5ea"></script>
+        <script type="text/javascript" src="https://www.shulesoft.co/support/js/select2.min.js?901e5ea"></script>
         <script type="text/javascript" src="https://www.shulesoft.africa/support/js/fabric.min.js?901e5ea"></script>
 
 
