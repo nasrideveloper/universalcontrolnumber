@@ -7,7 +7,8 @@
                     <img src="{{url('template/assets/img/brand/white.png')}}" alt="Footer logo" style="height: 70px;">
                 </a>
                 <aside>
-                    <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> <a href="https://apps.apple.com/tz/app/shulesoft-parent-experience/id1596593627" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
+                    <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/nkZP7fe.png" height="40"></a> 
+                    <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="d-block mb-2" data-abc="true"><img class="img-responsive" src="https://i.imgur.com/47q2YGt.png" height="40" width="123"></a>
                 </aside>
             </div>
 

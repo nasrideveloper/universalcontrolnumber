@@ -22,10 +22,10 @@
                                     <span class="btn-inner--text ">Download on the</span> 
                                     <span class="btn-inner--brand ">Play Store</span>
                                 </a>
-                                <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="btn btn-app-store btn-translate--hover ">
+                                <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="btn btn-app-store btn-translate--hover ">
                                     <i class="fab fa-apple "></i> 
                                     <span class="btn-inner--text ">Get it on</span> 
-                                    <span class="btn-inner--brand ">App Store</span>
+                                    <span class="btn-inner--brand ">Apple Store</span>
                                 </a>
                             </div>
                         </div>
@@ -187,10 +187,10 @@
                                     <span class="btn-inner--text ">Download on the</span> 
                                     <span class="btn-inner--brand ">Play Store</span>
                                 </a>
-                                <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="btn btn-app-store btn-translate--hover ">
+                                <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="btn btn-app-store btn-translate--hover ">
                                     <i class="fab fa-apple "></i> 
                                     <span class="btn-inner--text ">Get it on</span> 
-                                    <span class="btn-inner--brand ">App Store</span>
+                                    <span class="btn-inner--brand ">Apple Store</span>
                                 </a>
                    </div>
                     
