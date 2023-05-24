@@ -15,18 +15,21 @@
                         <div class="text-center text-lg-left pb-lg ">
                             <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family: 'Shadows Into Light', cursive; "></span>.</h2>
                             <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
-                            <div class="mt-5 ">
-                              
+                            <div class="mt-5 row">
+                              <div class="mt-5 ">
                                 <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="btn btn-app-store btn-translate--hover mr-4">
                                     <i class="fab fa-google-play "></i> 
                                     <span class="btn-inner--text ">Download on the</span> 
                                     <span class="btn-inner--brand ">Play Store</span>
                                 </a>
+                                  </div>
+                                <div class="mt-5 ">
                                 <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="btn btn-app-store btn-translate--hover ">
                                     <i class="fab fa-apple "></i> 
                                     <span class="btn-inner--text ">Get it on</span> 
                                     <span class="btn-inner--brand ">Apple Store</span>
                                 </a>
+                                    </div>
                             </div>
                         </div>
                     </div>

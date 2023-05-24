@@ -1,9 +1,6 @@
 @extends('website.layout')
 @section('content')
 
-<link href="https://demo.shulesoft.africa/public/assets/custom_gante.css" rel="stylesheet">
-<link rel="stylesheet" href="https://demo.shulesoft.africa/public/assets/css/signature-pad.css">
-
 <main>
    <?php
       $id = request()->segment(2);

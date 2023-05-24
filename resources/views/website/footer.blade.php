@@ -46,7 +46,7 @@
                     </li>
                     <li><a href="{{url('contact-us')}}" target="_blank">Contact</a>
                     </li>
-                    <li><a href="https://supports.shulesoft.africa" target="_blank">Support</a>
+                    <li><a href="https://support.shulesoft.africa" target="_blank">Support</a>
                     </li>
                 </ul>
             </div>
@@ -136,7 +136,7 @@ observer.observe();
 </script>
 
 <!-- Start of HubSpot Embed Code -->
-<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2801781.js" async></script>
+<!--<script type="text/javascript" id="hs-script-loader" async defer src="//js.hs-scripts.com/2801781.js" async></script>-->
 <!-- End of HubSpot Embed Code -->
 </body>
 

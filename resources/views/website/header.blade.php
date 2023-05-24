@@ -7,8 +7,7 @@
         <meta name="author" content="ShuleSoft Limited | ShuleSoft School Management System">
         <meta name="theme-color" content="#ed3bga">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <meta name="google-site-verification" content="jGPlTAvM4q5v8mVtcQzIv2XDXfsGJ4cSN1ogC_YYt30" />
-        <title> ShuleSoft School Management System</title>
+       <title> ShuleSoft School Management System</title>
 
         <!-- Favicon -->
         <link rel="apple-touch-icon" sizes="180x180" href="{{url('template/assets/img/backgrounds/apple-touch-icon.png')}}">
@@ -17,18 +16,14 @@
         <link rel="manifest" href="{{url('template/assets/img/backgrounds/site.webmanifest')}}">
 
         <link href="{{url('images/shulesoft_logo.png')}}" rel="icon">
-        <script src="https://code.jquery.com/jquery-3.4.1.min.js"
-            integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo="
-        crossorigin="anonymous"></script>
-        <script src="https://code.jquery.com/jquery-2.x-git.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.js" integrity="sha512-gY25nC63ddE0LcLPhxUJGFxa2GoIyA5FLym4UJqHDEMHjp8RET6Zn/SHo1sltt3WuVtqfyxECP38/daUc/WVEA==" crossorigin="anonymous"></script>
-         <!-- Core -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+        <!-- Core -->
    
     <script src="{{url('template/assets/vendor/popper/popper.min.js')}}"></script>
     <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}"></script>
     <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}"></script>
    <!-- Page plugins -->
-   <script src="{{url('template/assets/vendor/typed/typed.min.js')}}"></script>
+   <!--<script src="{{url('template/assets/vendor/typed/typed.min.js')}}"></script>-->
 
     <!-- Page plugins -->
     <script src="{{url('template/assets/vendor/swiper/js/swiper.min.js')}}"></script>
@@ -47,8 +42,7 @@
 
         <!-- Icons -->
         <link rel="stylesheet" href="{{url('template/assets/vendor/fontawesome-pro/css/all.min.css')}}">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/simple-line-icons/2.5.5/css/simple-line-icons.css" integrity="sha512-9Tu/Gu0+bXW+oGrTGJOeNz2RG4MaF52FznXCciXFrXehFTLF6phJnJFNVOU2mmj9FWIXk9ap0H1ocygu1ZTRqg==" crossorigin="anonymous" />
-        <!-- Page plugins -->
+       <!-- Page plugins -->
 
         <link type="text/css" href="{{url('template/assets/vendor/fancybox/css/jquery.fancybox.min.css')}}" defer rel="stylesheet">
         <link rel="stylesheet" href="{{url('template/assets/vendor/animate/animate.min.css')}}" async>
@@ -60,9 +54,7 @@
 
         <!-- Theme CSS -->
         <link type="text/css" href="{{url('template/assets/css/theme.min.css')}}" rel="stylesheet" async>
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.css" integrity="sha512-OTcub78R3msOCtY3Tc6FzeDJ8N9qvQn1Ph49ou13xgA9VsH9+LRxoFU6EqLhW4+PKRfU+/HReXmSZXHEkpYoOA==" crossorigin="anonymous" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" integrity="sha512-tS3S5qG0BlhnQROyJXvNjeEM4UpMXHrQfTGmbQ1gKmelCxlSEBUaxhRBj/EFTzpbP4RVSrpEikbmdJobCvhE3g==" crossorigin="anonymous" />
-       
+      
         <link type="text/css" href="{{url('template/assets/css/style.css')}}" rel="stylesheet" async>
      
                   
