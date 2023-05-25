@@ -73,7 +73,9 @@
                         from someone not trusted by the company</p></a>
                     </p>
                 </div>
-                <p> <hr> <a href="<?=url('/public/Shulesoft-Customer Letter.pdf')?>" class="btn btn-sm btn-warning btn-circle">Click here to view official document</a></p>
+                <p> <hr>
+                <!--<a href="<?=url('/public/Shulesoft-Customer Letter.pdf')?>" class="btn btn-sm btn-warning btn-circle">Click here to view official document</a>-->
+            </p>
 
             </div>
             </li>
