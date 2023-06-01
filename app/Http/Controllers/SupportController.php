@@ -258,7 +258,7 @@ class SupportController extends Controller {
             if (empty(DB::table('clients')->where('username', $username)->first())) {
                 DB::table('admin.clients')->insert([
                     'name' => $school->name,
-                    'address' => !empty($school) && !empty($school->ward) ? $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
+                    'address' =>'Dar es Salaam',
                     'phone' => request('phone'),
                     'email' => request('email'),
                     'region_id' => !empty($school) && !empty($school->ward) ? $school->ward->district->region_id : 2,
@@ -274,7 +274,7 @@ class SupportController extends Controller {
 
             $body = '<h2>Join ShuleSoft Request:</h2>'
                     . ' <br/> School Name: ' . $school->name . '<br/>'
-                    . 'School Address: ' . !empty($school) && !empty($school->ward) ? $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : request('phone') . '<br/>'
+                    . 'School Address: ' . request('phone') . '<br/>'
                     . 'School Level: ' . json_encode(request('classlevel')) . '<br/>'
                     . '<br/><h3>Contact Person Details</h3>'
                     . '<br/>Name:' . request('name')
