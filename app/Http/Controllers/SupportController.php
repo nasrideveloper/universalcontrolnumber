@@ -261,7 +261,7 @@ class SupportController extends Controller {
                     'address' =>'Dar es Salaam',
                     'phone' => request('phone'),
                     'email' => request('email'),
-                    'region_id' => !empty($school) && !empty($school->ward) ? $school->ward->district->region_id : 2,
+                    'region_id' =>  2,
                     'status' => 3,
                     'code' => $code,
                     'email_verified' => 0,
