@@ -242,7 +242,9 @@ class SupportController extends Controller {
             DB::table('admin.website_join_shulesoft')->insert([
                 'school_id' => $school_id,
                 'school_name' => $school->name,
-                'school_address' => !empty($school) && !empty($school->ward) ? $school->ward->name . ' ' . $school->ward->district->name . ' ' . $school->ward->district->region->name : 'Dar es Salaam',
+                'school_address' => !empty($school) && 
+                !empty($school->ward) ? 
+                $school->ward->name: 'Dar es Salaam',
                 'country_id' => request('country_id'),
                 'contact_name' => request('name'),
                 'contact_phone' => request('phone'),
