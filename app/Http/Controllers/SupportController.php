@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use DB;
@@ -155,6 +156,16 @@ class SupportController extends Controller {
         return 'data';
     }
 
+    private function whatsappMessage($phone, $message) {
+        $phone_ = \collect(DB::select("select * from admin.whatsapp_phone('" . $phone . "')"))->first();
+        return DB::table('admin.whatsapp_messages')->insert(
+                        [
+                            'message' => $message,
+                            'phone' => $phone_->whatsapp_phone
+                        ]
+        );
+    }
+
     public function send_message($school, $body) {
         DB::table('public.email')->insert([
             'body' => $body,
@@ -179,15 +190,17 @@ class SupportController extends Controller {
             'status' => 0
         ]);
 
+        $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+                . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
         DB::table('public.sms')->insert([
-            'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. '
-            . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu',
+            'body' => $customer_message,
             'phone_number' => request('phone'),
             'type' => 0,
             'user_id' => 1,
             'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
+        $this->whatsappMessage(request('phone'), $customer_message);
         $level = '';
         if (request('classlevel') != '') {
             $level = 'School Level - ';
@@ -196,27 +209,28 @@ class SupportController extends Controller {
             }
         }
         $message = 'Contact Person Details' . chr(10) . 'Full Name:' . request('name') . chr(10) . 'Phone:' . request('phone') . chr(10) . 'Email:' . request('email') . chr(10) . 'Title:' . request('title') . chr(10) . $level;
+        $full_message = 'Hello, New Customer on Board Request from ShuleSoft Website: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client' . $message;
         DB::table('public.sms')->insert([
-            'body' => 'Hello, New Customer on Board Request from ShuleSoft Website: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client' . $message,
-            'phone_number' => request('school_zone'),
+            'body' => $full_message,
+            'phone_number' => '+255714825469',
             'type' => 0,
             'user_id' => 1,
             'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
         DB::table('public.sms')->insert([
-            'body' => 'Hello, New Customer on Board Request: Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' Call  or Confirm with this Client' . $message,
-            'phone_number' => request('school_zone'),
+            'body' => $full_message,
+            'phone_number' => '+255714825469',
             'type' => 0,
             'user_id' => 1,
             'sent_from' => 'whatsapp,phonesms',
             'status' => 0
         ]);
-
+        $this->whatsappMessage('+255714825469', $full_message);
         DB::table('public.email')->insert([
-            'body' => 'Hello, New Customer on Board : Customer Name: ' . request('name') . ', Title: ' . request('title') . ' School Name:' . $school->name . ' (' . $school->region . ')' . ', Phone: ' . request('phone') . ', Address: ' . request('address') . ' . Call  or Confirm with Sales Team',
+            'body' => $full_message,
             'subject' => 'ShuleSoft  Join Request',
-            'email' => 'sales@shulesoft.com',
+            'email' => 'sales@shulesoft.africa',
             'table' => 'setting',
             'user_id' => 1,
             'status' => 0
@@ -258,10 +272,10 @@ class SupportController extends Controller {
             if (empty(DB::table('clients')->where('username', $username)->first())) {
                 DB::table('admin.clients')->insert([
                     'name' => $school->name,
-                    'address' =>'Dar es Salaam',
+                    'address' => 'Dar es Salaam',
                     'phone' => request('phone'),
                     'email' => request('email'),
-                    'region_id' =>  2,
+                    'region_id' => 2,
                     'status' => 3,
                     'code' => $code,
                     'email_verified' => 0,
@@ -306,7 +320,7 @@ class SupportController extends Controller {
             . 'We have received your request. <br/>'
             . '<b>Your Verification Code is :  <strong style="font-size:19px">' . $code . '</strong></b>'
             . '<br/><b></b><br/>'
-            . '<a href="https://' . $username . '.shulesoft.com/install/index?c=_r223j&code=' . sha1($code) . '">Click to Proceed with Installation</a> <br/> Regards.'
+            . '<a href="https://' . $username . '.shulesoft.africa/install/index?c=_r223j&code=' . sha1($code) . '">Click to Proceed with Installation</a> <br/> Regards.'
             . '<br/>'
             . 'ShuleSoft Team',
             'subject' => 'ShuleSoft : Verification Message',
@@ -370,7 +384,7 @@ class SupportController extends Controller {
         $patterns = array(
             '/#name/i', '/#link/i',
         );
-        $url = 'https://admin.shulesoft.com/background/registerApplicant/' . encrypt($applicant_id);
+        $url = 'https://admin.shulesoft.africa/background/registerApplicant/' . encrypt($applicant_id);
         $replacements = array(
             $applicant->name, $url
         );

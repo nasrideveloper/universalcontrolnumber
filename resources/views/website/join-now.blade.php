@@ -164,32 +164,32 @@
                                             <div class="col-sm-12">
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"  value="+255765991469"> Eastern Zone (Dar, Pwani , Morogoro) 
+                                                        <input type="radio" name="school_zone"  value="+255714825469"> Eastern Zone (Dar, Pwani , Morogoro) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"  value="+255765991469"> Central Zone (Dodoma, Singida)
+                                                        <input type="radio" name="school_zone"  value="+255714825469"> Central Zone (Dodoma, Singida)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"  value="+255763800004"> Northern Zone (Arusha, Tanga, Kilimanjaro)
+                                                        <input type="radio" name="school_zone"  value="+255714825469"> Northern Zone (Arusha, Tanga, Kilimanjaro)
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"   value="+255763800004"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
+                                                        <input type="radio" name="school_zone"   value="+255714825469"> Western Zone (Kigoma,Tabora,Shinyanga,Simiyu,Geita) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"   value="+255763800004"> Southern Highlands (Mbeya,Iringa, Njombe) 
+                                                        <input type="radio" name="school_zone"   value="+255714825469"> Southern Highlands (Mbeya,Iringa, Njombe) 
                                                     </label>
                                                 </div>
                                                 <div class="checkbox">
                                                     <label>
-                                                        <input type="radio" name="school_zone"   value="+255744886903"> Lake Zone (Mwanza,Kagera, Mara) 
+                                                        <input type="radio" name="school_zone"   value="+255714825469"> Lake Zone (Mwanza,Kagera, Mara) 
                                                     </label>
                                                 </div>
                                             </div>
