@@ -284,7 +284,7 @@ class SupportController extends Controller {
                 ]);
             }
 
-            $this->send_verification_code($code, $username);
+            //$this->send_verification_code($code, $username);
 
             $body = '<h2>Join ShuleSoft Request:</h2>'
                     . ' <br/> School Name: ' . $school->name . '<br/>'
@@ -314,31 +314,31 @@ class SupportController extends Controller {
         }
     }
 
-    public function send_verification_code($code = null, $username = null) {
-        DB::table('public.email')->insert([
-            'body' => 'Hello <b>' . ucwords(strtolower(request('name'))) . '</b>. <br/>'
-            . 'We have received your request. <br/>'
-            . '<b>Your Verification Code is :  <strong style="font-size:19px">' . $code . '</strong></b>'
-            . '<br/><b></b><br/>'
-            . '<a href="https://' . $username . '.shulesoft.africa/install/index?c=_r223j&code=' . sha1($code) . '">Click to Proceed with Installation</a> <br/> Regards.'
-            . '<br/>'
-            . 'ShuleSoft Team',
-            'subject' => 'ShuleSoft : Verification Message',
-            'email' => request('email'),
-            'table' => 'setting',
-            'user_id' => 1,
-            'status' => 0
-        ]);
-
-        DB::table('public.sms')->insert([
-            'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. '
-            . 'ShuleSoft Verification code is ' . $code,
-            'phone_number' => request('phone'),
-            'type' => 1,
-            'user_id' => 1,
-            'status' => 0
-        ]);
-    }
+//    public function send_verification_code($code = null, $username = null) {
+//        DB::table('public.email')->insert([
+//            'body' => 'Hello <b>' . ucwords(strtolower(request('name'))) . '</b>. <br/>'
+//            . 'We have received your request. <br/>'
+//            . '<b>Your Verification Code is :  <strong style="font-size:19px">' . $code . '</strong></b>'
+//            . '<br/><b></b><br/>'
+//            . '<a href="https://' . $username . '.shulesoft.africa/install/index?c=_r223j&code=' . sha1($code) . '">Click to Proceed with Installation</a> <br/> Regards.'
+//            . '<br/>'
+//            . 'ShuleSoft Team',
+//            'subject' => 'ShuleSoft : Verification Message',
+//            'email' => request('email'),
+//            'table' => 'setting',
+//            'user_id' => 1,
+//            'status' => 0
+//        ]);
+//
+//        DB::table('public.sms')->insert([
+//            'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+//            . 'ShuleSoft Verification code is ' . $code,
+//            'phone_number' => request('phone'),
+//            'type' => 1,
+//            'user_id' => 1,
+//            'status' => 0
+//        ]);
+//    }
 
     public function download_brochure() {
 
