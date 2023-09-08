@@ -66,8 +66,8 @@ Route::get('/', function () {
     return view('website.website');
 });
 
-Route::get('/{page}', function ($data) {
-    $view  = $data != '' ? $data : 'website';
+Route::get('/{page?}', function ($data = '') {
+    $view = $data != '' ? $data : 'website';
     return view('website.' . $view);
 });
 //

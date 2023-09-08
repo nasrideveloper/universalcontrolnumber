@@ -48,8 +48,8 @@ class SendEmailJob implements ShouldQueue
         {
             $message
                 ->from('website@shulesoft.com')
-                ->to('support@shulesoft.com', 'ShuleSoft Website')
-                ->bcc('owdeng@gmail.com')
+                ->to('kichenefrancis@gmail.com', 'ShuleSoft Website')
+                // ->bcc('owdeng@gmail.com')
                 ->subject('Message from ShuleSoft Website');
         });
 

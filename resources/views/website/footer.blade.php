@@ -42,7 +42,7 @@
                     <li>
                         <a href="https://blog.shulesoft.africa" >Blog</a>
                     </li>
-                    <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a>
+                    {{-- <li><a href="http://bit.do/shulesoft_career" target="_blank">Career</a> --}}
                     </li>
                     <li><a href="{{url('contact-us')}}" target="_blank">Contact</a>
                     </li>
@@ -105,6 +105,19 @@
 <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}" async></script>
 
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js" ></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/js/toastr.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            toastr.options.timeOut = 10000;
+            @if (Session::has('error'))
+                toastr.error('{{ Session::get('error') }}');
+            @elseif(Session::has('success'))
+                toastr.success('{{ Session::get('success') }}');
+            @endif
+        });
+
+    </script>
 
 
 
