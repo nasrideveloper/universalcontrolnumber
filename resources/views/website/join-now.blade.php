@@ -278,7 +278,7 @@
 
                                 <div class="row">
                                     <div class="col-md-12" id="school_levels">
-                                        <div class="form-group p-4 border rounded border-success">
+                                        <div class="form-group p-4 border rounded">
                                             <label class="form-control-label">Account Name</label>
                                             <div class="row">
                                                 <div class="col-lg-2"> <b style="font-size: 2.4em;"> https://</b> </div>
