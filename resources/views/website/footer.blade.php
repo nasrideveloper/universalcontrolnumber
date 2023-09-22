@@ -56,7 +56,7 @@
                 <span>Head Office <br> 4th Floor, Shamo Tower </span><br>
                 <span>Mbezi Beach,Bagamoyo Road</span><br>
                 <span>P.O BOX 32282, Dar es salaam</span><br>
-                <span class="text-white mb-4">Contact Us:<br>+255655 406 004</span><br>
+                <span class="text-white mb-4">Contact Us:<br>+255 748 771 580</span><br>
                 
 
 
@@ -102,6 +102,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/parsley.js/2.9.2/parsley.min.js" integrity="sha512-eyHL1atYNycXNXZMDndxrDhNAegH2BDWt1TmkXJPoGf1WLlNYt08CSjkqF5lnCRmdm3IrkHid8s2jOUY4NIZVQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="{{url('template/assets/vendor/popper/popper.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}" async></script>
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.14.3/dist/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
 <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}" async></script>
 
 <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lozad/dist/lozad.min.js" ></script>
@@ -124,6 +126,8 @@
 <!-- Page plugins -->
 <script src="{{url('template/assets/vendor/highlight/js/highlight.min.js')}}" async></script>
 <script src="{{url('template/assets/vendor/fancybox/js/jquery.fancybox.min.js')}}" ></script>
+<script src="{{ url('template/assets/js/jquery_form_validation.js') }}"></script>
+<script src="{{ url('template/assets/js/custom_validation.js') }}"></script>
 <script src="{{url('public/sweetalert2.all.js')}}"></script>
 
 

@@ -32,12 +32,19 @@
 </head>
 <body>
     <div class="container">
-        <h2>Contact Us Request</h2>
-        <p><strong>Name:</strong> {{ $name }}</p>
+        <p>Dear <b>Admin,</b><br></p>
+        <p>You have a new message from ShuleSoft Contact us page:</p>
+        <p><strong>Message from:</strong> {{ $name }}</p>
         <p><strong>Email:</strong> {{ $email }}</p>
         <p><strong>Phone:</strong> {{ $phone }}</p>
         <p><strong>Message:</strong></p>
         <p>{{ $note }}</p>
+        <p>Regards,</p><br>
+        <p>ShuleSoft Support Team<br>
+            Block 11, Bima Road Mikocheni B<br>
+            https://www.shulesoft.co.tz/
+        <h3><a href="https://www.shulesoft.africa"><img class="logo_retina" src="{{base_path('public/images/ShuleSoft-TM.png')}}" alt="ShuleSoft School Manamgement System" width="130" height="44"></a></h3>
+        </p>
     </div>
 </body>
 </html>

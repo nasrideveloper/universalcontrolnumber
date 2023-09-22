@@ -1,5 +1,11 @@
 @extends('website.layout')
 @section('content')
+<style>
+    label.error {
+        color: #dc3545;
+        font-size: 14px;
+    }
+</style>
     <section class="slice bg-gradient-primary">
         <div class="container pt-lg">
             <div class="row">
@@ -24,11 +30,11 @@
                         Support Centre – we guarantee a fast and helpful response!
 
                         If you would like speak to us please complete the form below to let us know how we can help you</p>
-                    <form class="mt-5" id="contact-form" action="{{ url('contact-us') }}" method="POST">
+                    <form class="mt-5" id="contact-form" action="{{ url('contact-us') }}" method="POST" autocomplete="off">
                         @csrf
                         <div class="form-group">
-                            <label class="sr-only">Your name</label>
-                            <input class="form-control form-control-md" name="name" required placeholder="Full name"
+                            <label class="sr-only">Full name</label>
+                            <input class="form-control form-control-md" value="{{ old('name') }}" name="name" required placeholder="Full name"
                                 type="text" id="name">
                                 @error('name')
                                 <p class="text-danger mt-2">{{$message}}</p>
@@ -39,7 +45,7 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label class="sr-only">Phone number</label>
-                                    <input class="form-control form-control-md" required placeholder="Phone number"
+                                    <input class="form-control form-control-md" value="{{ old('phone') }}" required placeholder="Phone number"
                                         name="phone" id="phone" type="text">
                                         @error('phone')
                                         <p class="text-danger mt-2">{{$message}}</p>
@@ -49,7 +55,7 @@
                             <div class="col">
                                 <div class="form-group">
                                     <label class="sr-only">Email address</label>
-                                    <input class="form-control form-control-md" required placeholder="Email address"
+                                    <input class="form-control form-control-md" value="{{ old('email') }}" required placeholder="Email address"
                                         name="email" id="email" type="text">
                                         @error('email')
                                         <p class="text-danger mt-2">{{$message}}</p>
@@ -63,8 +69,16 @@
                         <div class="form-group">
                             <label class="sr-only">Type your message</label>
                             <textarea class="form-control form-control-md textarea-autosize" required rows="5" name="message"
-                                placeholder="Type your message" id="message"></textarea>
+                                placeholder="Type your message" id="message">{{ old('message') }}</textarea>
                         </div>
+
+                        <div class="form-group">
+                            <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                            @if ($errors->has('g-recaptcha-response'))
+                                <span class="text-danger mt-2">{{ $errors->first('g-recaptcha-response') }}</span>
+                            @endif
+                        </div>
+
                         <button type="submit" class="btn btn-success  mt-4">Send message</button>
 
                     </form>

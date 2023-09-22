@@ -1,5 +1,12 @@
 @extends('website.layout')
 @section('content')
+
+<style>
+    label.error {
+        color: #dc3545;
+        font-size: 14px;
+    }
+</style>
     <section class="slice bg-gradient-primary pb-50">
         <div class="container pt-lg">
             <div class="row">
@@ -30,32 +37,32 @@
                 <div class="row row-grid justify-content-between align-items-center">
                     <div class="col-lg-7 order-lg-2">
 
-                        <form method="post" action="{{url('register')}}">
+                        <form method="post" action="{{url('register')}}" id="register" autocomplete="off">
                           @csrf
                             <div class="form-row">
                                 <div class="form-group col-md-6">
                                     <label>Full Name</label>
-                                    <input type="text" name="name" class="form-control" placeholder="Full Name">
+                                    <input type="text" name="name" id="name" value="{{ old('name') }}" class="form-control" placeholder="Full Name">
                                     @error('name')
                                       <p class="text-danger mt-2">{{$message}}</p>
                                     @enderror
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label>Website</label>
-                                    <input type="text" name="webstite" class="form-control" placeholder="eg. www.shulesoft.com">
+                                    <input type="text" name="webstite" id="webstite" value="{{ old('webstite') }}" class="form-control" placeholder="eg. shulesoft.com">
                                 </div>
                             </div>
                             <div class="form-row">
                                 <div class="form-group col-md-6">
                                     <label>Phone Number</label>
-                                    <input type="text" name="phone" class="form-control" placeholder="Phone Number" required>
+                                    <input type="text" name="phone" id="phone" value="{{ old('phone') }}" class="form-control" placeholder="Phone Number" required>
                                     @error('phone')
                                       <p class="text-danger mt-2">{{$message}}</p>
                                     @enderror
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label>Email</label>
-                                    <input type="email"  class="form-control" placeholder="email" name="email" required>
+                                    <input type="email"  class="form-control" id="email" value="{{ old('email') }}" placeholder="email" name="email" required>
                                     @error('email')
                                       <p class="text-danger mt-2">{{$message}}</p>
                                     @enderror
@@ -66,28 +73,34 @@
                             <div class="form-row">
                                 <div class="form-group col-md-6">
                                     <label for="inputState">Country</label>
-                                    <select class="form-control" id="country_select" required="" name="country_id">
+                                    <select class="form-control" id="country_id" required="" name="country_id">
                                       <option value="">Choose...</option>
 
                                         <?php
                                         $countries = DB::table('constant.refer_countries')->get();
                                         foreach ($countries as $country) {
-                                            echo '<option value="' . $country->id . '" class="form-control" id="cv' . $country->id . '">' . $country->country . '</option>';
+                                            echo '<option value="' . $country->id . '" class="form-control" id="country_id' . $country->id . '">' . $country->country . '</option>';
                                         }
                                         ?>
                                     </select>
                                 </div>
                                     <div class="form-group col-md-6">
                                       <label for="partner_areas">Areas for Partnership Explanation</label>
-                                      <input type="text" id="partner_areas" name="partner_areas" placeholder="Enter your explanation here" required class="form-control">
+                                      <input type="text" id="partner_areas" name="partner_areas" value="{{ old('partner_areas') }}" id="partner_areas" placeholder="Enter your explanation here" required class="form-control">
                                       @error('partner_areas')
                                       <p class="text-danger mt-2">{{$message}}</p>
                                     @enderror
                                     </div>
                             </div>
 
-                       
-                            <button type="submit" class="btn btn-primary">Submit</button>
+                            <div class="form-group">
+                                <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
+                                @if ($errors->has('g-recaptcha-response'))
+                                    <span class="text-danger mt-2">{{ $errors->first('g-recaptcha-response') }}</span>
+                                @endif
+                            </div>
+
+                            <button type="submit" class="btn btn-primary mt-4">Submit</button>
                         </form>
 
                     </div>

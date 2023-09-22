@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use DB;
+use App\Rules\ReCaptcha;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -53,8 +54,9 @@ class SupportController extends Controller
         $validated = request()->validate([
             'name' => 'required',
             'phone' => 'required',
-            'email' => 'required|email:rfc,dns,filter',
+            'email' => 'required|email:rfc,strict,dns,spoof,filter,filter_unicode',
             'message' => 'required',
+            'g-recaptcha-response' => ['required', new ReCaptcha]
 
         ]);
 
@@ -85,9 +87,9 @@ class SupportController extends Controller
 
             DB::table('public.email')->insert([
                 'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. <br/>'
-                . 'We have received your message and would like to thank you for writing to us. If your inquiry is urgent, please use the telephone number listed below to talk to one of our staff members. Otherwise, we will reply by email as soon as possible. <br/> Talk to you soon.'
-                . '<br/>'
-                . 'ShuleSoft Team',
+                    . 'We have received your message and would like to thank you for writing to us. If your inquiry is urgent, please use the telephone number listed below to talk to one of our staff members. Otherwise, we will reply by email as soon as possible. <br/> Talk to you soon.'
+                    . '<br/>'
+                    . 'ShuleSoft Team',
                 'subject' => 'ShuleSoft Contact Us Request',
                 'email' => request('email'),
                 'table' => 'setting',
@@ -160,15 +162,7 @@ class SupportController extends Controller
         $user = DB::table('admin.users')->where('status', 1)->where('role_id', 3)->inRandomOrder()->first();
         DB::table('admin.tasks')->insert(['activity' => $body, 'date' => 'now()', 'time' => 'now()', 'user_id' => $user->id, 'priority' => 1, 'action' => '', 'to_user_id' => $user->id, 'task_type_id' => 11]);
         DB::table('admin.prospects')->insert(['school_id' => $school->id, 'user_id' => 7, 'title' => request('title'), 'email' => request('email'), 'phone_number' => request('phone'), 'user_id' => $user->id]);
-
         $this->send_message($school, $body);
-
-        /* Log::info("Request Cycle with Queues Begins");
-          $emailJob = (new SendEmailJob($allData))->delay(Carbon::now()->addSeconds(3));
-
-          dispatch($emailJob);
-          Log::info("Request Cycle with Queues Ends"); */
-
         return 'data';
     }
 
@@ -196,11 +190,11 @@ class SupportController extends Controller
 
         DB::table('public.email')->insert([
             'body' => 'Hello <b>' . ucwords(strtolower(request('name'))) . '</b>. <br/>'
-            . 'We have received your request. We will call you to confirm about your request and arrange a day and time to show in fully how ShuleSoft works and how it will help your school. Kindly prepare your computer with a reliable internet connection during online presentation. We will either use <br/>'
-            . '<b>Google Hangout</b><br/><b>Skype</b><br/>'
-            . 'If your inquiry is urgent, please use the telephone number listed below to talk to one of our sales team. Otherwise, we will call you as soon as possible. <br/> Regards.'
-            . '<br/>'
-            . 'ShuleSoft Sales Team',
+                . 'We have received your request. We will call you to confirm about your request and arrange a day and time to show in fully how ShuleSoft works and how it will help your school. Kindly prepare your computer with a reliable internet connection during online presentation. We will either use <br/>'
+                . '<b>Google Hangout</b><br/><b>Skype</b><br/>'
+                . 'If your inquiry is urgent, please use the telephone number listed below to talk to one of our sales team. Otherwise, we will call you as soon as possible. <br/> Regards.'
+                . '<br/>'
+                . 'ShuleSoft Sales Team',
             'subject' => 'ShuleSoft  Demo Request',
             'email' => request('email'),
             'table' => 'setting',
@@ -257,96 +251,148 @@ class SupportController extends Controller
 
     public function join_now_request()
     {
+        // dd(request());
 
-        if (strlen(request('name')) < 1 || strlen(request('phone')) < 5) {
+        $school_ids = request('school_id');
+        $foreign_school = request('foreign_school');
+        $school_reg = implode(" ", request('registration_number'));
+        $students = request('estimated_students');
+        $email = request('email');
+        $code = rand(343, 32323);
+        $school = \App\Model\School::where('id', $school_ids[0])->first();
+        $username = strlen(request('username')) > 3 ?
+            preg_replace('/[^a-z]/', null, strtolower(request('username'))) :
+            preg_replace('/[^a-z]/', null, strtolower($school->name));
 
-            echo json_encode(
-                array(
-                    'status' => 'warning',
-                    'message' => 'Warning: Please submit all details'
-                )
-            );
-        } else {
-            if (!empty(request('school_id'))) {
 
-                $school_ids = request('school_id');
-                $school = \App\Model\School::where('id', $school_ids[0])->first();
+            if (request('country_id') == 1) {
+                if (empty(DB::table('clients')->where('name', $school->name)->first())) {
+                $website_request = [
+                    'school_id' => $school_ids[0],
+                    'school_name' => $school->name,
+                    'school_registration_number' => $school_reg,
+                    'country_id' => request('country_id'),
+                    'contact_name' => request('name'),
+                    'contact_phone' => request('phone'),
+                    'contact_email' => json_encode(request('email')),
+                    'signature' => str_replace(' ', '+', request('signature')),
 
-                if (DB::table('clients')->where('name', $school->name)->first()) {
+                ];
 
-                    return redirect('error');
+                DB::table('admin.website_join_shulesoft')->insert($website_request);
 
+                if (empty(DB::table('clients')->where('username', $username)->first())) {
+                    DB::table('admin.clients')->insert([
+                        'name' => $school->name,
+                        'phone' => request('phone'),
+                        'email' => $email[0],
+                        'status' => 3,
+                        'region_id' => 2,
+                        'code' => $code,
+                        'email_verified' => 0,
+                        'phone_verified' => 0,
+                        'username' => $username,
+                        'note' => request('note'),
+                        'estimated_students' => $students[0],
+                        'account_name' => json_encode(request('bank_accounts')),
+                        'registration_number' => $school_reg,
+                        'internet_banking' => request('internet_banking'),
+
+                    ]);
                 } else {
-
-                    $website_request = [
-                        'school_id' => $school_ids[0],
-                        'school_name' => $school->name,
-                        'school_address' => 'Dar es Salaam',
-                        'school_registration_number' => request('registration_number'),
-                        'country_id' => request('country_id'),
-                        'contact_name' => request('name'),
-                        'contact_phone' => request('phone'),
-                        'contact_email' => request('email'),
-                        'signature' => str_replace(' ', '+', request('signature')),
-
-                    ];
-
-                    DB::table('admin.website_join_shulesoft')->insert($website_request);
-
-                    $username = strlen(request('username')) > 3 ?
-                        preg_replace('/[^a-z]/', null, strtolower(request('username'))) :
-                        preg_replace('/[^a-z]/', null, strtolower($school->name));
-                    $code = rand(343, 32323);
-                    if (empty(DB::table('clients')->where('username', $username)->first())) {
-                        DB::table('admin.clients')->insert([
-                            'name' => $school->name,
-                            'phone' => request('phone'),
-                            'email' => request('email'),
-                            'region_id' => 2,
-                            'status' => 3,
-                            'code' => $code,
-                            'email_verified' => 0,
-                            'phone_verified' => 0,
-                            'username' => $username,
-                            'note' => request('note'),
-                            'estimated_students' => request('estimated_students'),
-                            'account_name' => json_encode(request('bank_accounts')),
-                            'registration_number' => request('registration_number'),
-                            'internet_banking' => request('internet_banking'),
-
-                        ]);
-                    }
-
-                    $client = DB::table('clients')->where('name', $school->name)->first();
-                    $modules = DB::table('admin.client_modules')->get();
-                    foreach ($modules as $module) {
-                        $val = request($module->name);
-                        $array = explode(',', $val);
-                        if (isset($array[0], $array[1])) {
-                            $module_id = $array[1];
-                            $package_id = $array[0];
-
-                            $client_plan = [
-                                'client_id' => $client->id,
-                                'package_id' => $package_id,
-                                'module_id' => $module_id,
-                            ];
-                        }
-                        DB::table('admin.client_plans')->insert($client_plan);
-                    }
-
-                    foreach (request('school_id') as $school_id) {
-                        DB::table('admin.client_schools')->insert([
-                            'client_id' => $client->id,
-                            'school_id' => $school_id
-                        ]);
-                    }
-
-                    return redirect('success');
-
+                    return redirect('error');
                 }
+                $client = DB::table('clients')->where('name', $school->name)->first();
+            $modules = DB::table('admin.client_modules')->get();
+            foreach ($modules as $module) {
+                $val = request($module->name);
+                $array = explode(',', $val);
+                if (isset($array[0], $array[1])) {
+                    $module_id = $array[1];
+                    $package_id = $array[0];
+
+                    $client_plan = [
+                        'client_id' => $client->id,
+                        'package_id' => $package_id,
+                        'module_id' => $module_id,
+                    ];
+                }
+                DB::table('admin.client_plans')->insert($client_plan);
             }
-        }
+
+            foreach (request('school_id') as $school_id) {
+                DB::table('admin.client_schools')->insert([
+                    'client_id' => $client->id,
+                    'school_id' => $school_id
+                ]);
+            }
+
+                return redirect('success');
+            }else {
+                return redirect('error');
+            }
+
+            } else {
+
+                if (empty(DB::table('clients')->where('name', $foreign_school[0])->first())) {
+
+                $foreign_country = [
+                    'school_name' => $foreign_school[0],
+                    'school_registration_number' => $school_reg,
+                    'country_id' => request('country_id'),
+                    'contact_name' => request('name'),
+                    'contact_phone' => request('phone'),
+                    'contact_email' => $email[0],
+                    'signature' => str_replace(' ', '+', request('signature')),
+
+                ];
+
+                DB::table('admin.website_join_shulesoft')->insert($foreign_country);
+
+                if (empty(DB::table('clients')->where('username', $username)->first())) {
+                    DB::table('admin.clients')->insert([
+                        'name' => $foreign_school[0],
+                        'phone' => request('phone'),
+                        'email' => $email[0],
+                        'status' => 3,
+                        'code' => $code,
+                        'region_id' => 0,
+                        'email_verified' => 0,
+                        'phone_verified' => 0,
+                        'username' => $username,
+                        'note' => request('note'),
+                        'estimated_students' => $students[0],
+                        'account_name' => json_encode(request('foreign_bank_accounts')),
+                        'registration_number' => json_encode(request('registration_number')),
+                        'internet_banking' => request('internet_banking'),
+
+                    ]);
+                } else {
+                    return redirect('error');
+                }
+                $client = DB::table('clients')->where('name', $school->name)->first();
+                $modules = DB::table('admin.client_modules')->get();
+                foreach ($modules as $module) {
+                    $val = request($module->name);
+                    $array = explode(',', $val);
+                    if (isset($array[0], $array[1])) {
+                        $module_id = $array[1];
+                        $package_id = $array[0];
+    
+                        $client_plan = [
+                            'client_id' => $client->id,
+                            'package_id' => $package_id,
+                            'module_id' => $module_id,
+                        ];
+                    }
+                    DB::table('admin.client_plans')->insert($client_plan);
+                }
+
+                return redirect('success');
+            }else {
+                return redirect('error');
+            }
+            }
     }
 
     public function download_brochure()
@@ -364,13 +410,13 @@ class SupportController extends Controller
 
     public function add_new_school()
     {
+        // dd(request());
 
         $ward = request('location');
+        $code = rand(343, 32323);
         $location = \App\Model\Ward::where('id', $ward)->first();
-        if (strlen(request('school_name')) < 3 && strlen(request('registration_number')) < 3) {
-            return 'Woops: School name or Registration Number must be valid';
-        }
         //   dd($location);
+        if (empty(DB::table('clients')->where('name', request('school_name'))->first())) {
         DB::table('admin.schools')->insert([
             'region' => $location->district->region->name,
             'district' => $location->district->name,
@@ -379,20 +425,60 @@ class SupportController extends Controller
             'name' => request('school_name'),
             'ownership' => request('ownership'),
             'type' => request('level'),
-            'registration_number' => request('registration_number'),
+            'registered' => request('registration_number'),
             'status' => 0
         ]);
-        //    DB::statement('REFRESH MATERIALIZED VIEW admin.all_setting');
+
+        DB::table('admin.clients')->insert([
+            'name' => request('school_name'),
+            'phone' => request('phone'),
+            'status' => 3,
+            'region_id' => 2,
+            'code' => $code,
+            'email_verified' => 0,
+            'phone_verified' => 0,
+            'username' => request('username'),
+            'note' => request('note'),
+            'estimated_students' => request('estimated_students'),
+            'account_name' => json_encode(request('bank_accounts')),
+            'registration_number' => request('registration_number'),
+            'internet_banking' => request('internet_banking'),
+
+        ]);
+
+        $client = DB::table('clients')->where('name', request('school_name'))->first();
+        $modules = DB::table('admin.client_modules')->get();
+        foreach ($modules as $module) {
+            $val = request($module->name);
+            $array = explode(',', $val);
+            if (isset($array[0], $array[1])) {
+                $module_id = $array[1];
+                $package_id = $array[0];
+
+                $client_plan = [
+                    'client_id' => $client->id,
+                    'package_id' => $package_id,
+                    'module_id' => $module_id,
+                ];
+            }
+            DB::table('admin.client_plans')->insert($client_plan);
+        }
+        return redirect('success');
+    } else {
+        return redirect('error');
+    }
     }
 
     public function register()
     {
         $validated = $this->validate(request(), [
             'name' => 'required|max:120',
-            'email' => 'required|email',
+            'email' => 'required|email:rfc,strict,dns,spoof,filter,filter_unicode',
             'phone' => 'required',
             'country_id' => 'required',
             'partner_areas' => 'required|max:120',
+            'g-recaptcha-response' => ['required', new ReCaptcha]
+
         ]);
         if ($validated) {
             DB::table('admin.partners')->insert([
@@ -404,6 +490,25 @@ class SupportController extends Controller
                 'note' => request('partner_areas'),
                 'status' => 0
             ]);
+
+            $name = ucwords(strtolower(request('name')));
+
+            Mail::send('emails.associate', ['userName' => $name], function ($message) {
+                $message->to(request('email'))
+                    ->subject('Thank you for applying a partnership at ShuleSoft');
+            });
+
+
+            Mail::send('emails.associate_notification', [
+                'phone_number' => request('phone'),
+                'name' => request('name'),
+                'email' => request('email'),
+                'webstite' => request('webstite'),
+                'note' => request('partner_areas'),
+            ], function ($message) {
+                $message->to('admin@shulesoft.africa')->subject('ShuleSoft Partnership Request Notification');
+            });
+
             return redirect('success');
         }
     }
