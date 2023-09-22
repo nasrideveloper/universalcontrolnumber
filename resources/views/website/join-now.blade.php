@@ -54,22 +54,19 @@
                                     <div class="row">
                                         <div class="col-md-7">
                                             <div class="form-group-lg">
-                                                <div id="tz_schools">
+                                                
                                                     <label class="form-control-label">School Name</label>
                                                     <input type="text" class="form-control" name="school_name"
-                                                        id="new_school_name" aria-describedby="School" id="school_name"
                                                         placeholder="Enter School Name">
                                                     <small id="School" class="form-text text-muted">As Registered by
                                                         Government
                                                         Agencies</small>
-                                                </div>
                                             </div>
                                         </div>
                                         <div class="col-md-5">
                                             <div class="form-group">
                                                 <label class="form-control-label">School Registration Number</label>
                                                 <input type="text" name="registration_number" class="form-control"
-                                                    id="Registration" aria-describedby="Registration"
                                                     placeholder="Enter Registration">
                                                 <small id="emailHelp" class="form-text text-muted">As Registered by
                                                     Government
@@ -138,17 +135,17 @@
                                             <div class="form-group">
                                                 <label class="form-control-label">School's Key Contact Person
                                                     Designation</label>
-                                                <select class="form-control" id="title" name="title"
+                                                <select class="form-control" name="title"
                                                     title="Select your title">
-                                                    <option value="Director" class="form-control">Director</option>
-                                                    <option value="School Manager" class="form-control">School Manager
+                                                    <option value="Director">Director</option>
+                                                    <option value="School Manager">School Manager
                                                     </option>
-                                                    <option value="Head Teacher" class="form-control">Head Teacher
+                                                    <option value="Head Teacher">Head Teacher
                                                     </option>
-                                                    <option value="Academic Teacher" class="form-control">Academic Teacher
+                                                    <option value="Academic Teacher">Academic Teacher
                                                     </option>
-                                                    <option value="Accountant" class="form-control">Accountant</option>
-                                                    <option value="IT Person" class="form-control">IT Person</option>
+                                                    <option value="Accountant">Accountant</option>
+                                                    <option value="IT Person">IT Person</option>
                                                 </select>
                                                 <div class="mt-2"><small>You should be an authorized decision-maker within
                                                         a
@@ -175,7 +172,7 @@
                                             </div>
                                         </div>
                                         <div class="col-md-5">
-                                            <div class="form-group" id="tz_banks">
+                                            <div class="form-group">
                                                 <label class="form-control-label">List all Banks the school is working
                                                     with</label>
                                                 <select class="form-control selectpicker" id="bank_accounts"
@@ -455,15 +452,15 @@
                                                 Designation</label>
                                             <select class="form-control" id="title" name="title"
                                                 title="Select your title">
-                                                <option value="Director" class="form-control">Director</option>
-                                                <option value="School Manager" class="form-control">School Manager
+                                                <option value="Director">Director</option>
+                                                <option value="School Manager">School Manager
                                                 </option>
-                                                <option value="Head Teacher" class="form-control">Head Teacher
+                                                <option value="Head Teacher">Head Teacher
                                                 </option>
-                                                <option value="Academic Teacher" class="form-control">Academic Teacher
+                                                <option value="Academic Teacher">Academic Teacher
                                                 </option>
-                                                <option value="Accountant" class="form-control">Accountant</option>
-                                                <option value="IT Person" class="form-control">IT Person</option>
+                                                <option value="Accountant">Accountant</option>
+                                                <option value="IT Person">IT Person</option>
                                             </select>
                                             <div class="mt-2"><small>You should be an authorized decision-maker within a
                                                     school to approve
@@ -682,19 +679,8 @@
 
     </main>
 
-
-
-
-    {{-- <link rel="stylesheet" href="https://select2.github.io/select2/select2-3.5.2/select2.css">
-    <script type="text/javascript" src="https://www.shulesoft.co/public/select2/select2.js"></script> --}}
-    {{-- <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script> --}}
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
-
-    <!--<script src="https://demo.shulesoft.africa/public/assets/js/app.js"></script>-->
-
 
     <script>
         $(document).ready(function() {

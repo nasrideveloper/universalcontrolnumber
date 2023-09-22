@@ -219,6 +219,7 @@ $("#contact-form").validate({
               },
               'foreign_school[]': {
                 alphanumericWithcomma: true,
+                validPartnerInterest: true,
               },
               'estimated_students[]': {
                   required: true,
@@ -236,6 +237,7 @@ $("#contact-form").validate({
                   required: true,
                   maxlength: 50,
                   lettersOnly: true,
+                  validPartnerInterest: true,
               },
               phone: {
                 required: true,
@@ -327,6 +329,8 @@ $("#contact-form").validate({
         rules: {
           school_name : {
                 required: true,
+                alphanumericWithcomma: true,
+                validPartnerInterest: true,
             },
             registration_number: {
                 required: true,
@@ -353,6 +357,7 @@ $("#contact-form").validate({
               required: true,
               maxlength: 50,
               lettersOnly: true,
+              validPartnerInterest: true,
           },
           phone: {
             required: true,
