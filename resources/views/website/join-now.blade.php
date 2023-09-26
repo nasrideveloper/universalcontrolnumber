@@ -47,20 +47,21 @@
                                         <h3 class="text-center mb-5"><strong>Register Your School</strong></h3>
                                     </div>
                                     <div class="col-sm-2">
-                                        <a class="btn btn-sm btn-primary float-right btn-icon text-white" id="go-back">Go back</a>
+                                        <a class="btn btn-sm btn-primary float-right btn-icon text-white" id="go-back">Go
+                                            back</a>
                                     </div>
                                 </div>
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="col-md-7">
                                             <div class="form-group-lg">
-                                                
-                                                    <label class="form-control-label">School Name</label>
-                                                    <input type="text" class="form-control" name="school_name"
-                                                        placeholder="Enter School Name">
-                                                    <small id="School" class="form-text text-muted">As Registered by
-                                                        Government
-                                                        Agencies</small>
+
+                                                <label class="form-control-label">School Name</label>
+                                                <input type="text" class="form-control" name="school_name"
+                                                    placeholder="Enter School Name">
+                                                <small id="School" class="form-text text-muted">As Registered by
+                                                    Government
+                                                    Agencies</small>
                                             </div>
                                         </div>
                                         <div class="col-md-5">
@@ -90,17 +91,9 @@
                                         <div class="col-md-5">
                                             <div class="form-group">
                                                 <label class="form-control-label" for="Location">Location</label>
-                                                <select class="form-control" name="location" data-live-search="true"
-                                                    data-size="3" title="Enter your location">
-                                                    <?php
-                                                        $schools = DB::select("
-                                                        select distinct a.name||' - '||b.name||' - '||c.name as location, a.id from admin.wards a, admin.districts b, admin.regions c
-                                                        where a.district_id=b.id and b.region_id=c.id
-                                                        ");
-                                                        foreach ($schools as $school) {
-                                                            ?>
-                                                    <option value="<?= $school->id ?>"><?= $school->location ?></option>
-                                                    <?php } ?>
+                                                <select class="form-control selectpicker" name="location"
+                                                    data-live-search="true" id="location" data-size="3"
+                                                    title="Select a Location...">
                                                 </select>
                                                 <small>Ward -District -Region</small>
                                             </div>
@@ -135,8 +128,7 @@
                                             <div class="form-group">
                                                 <label class="form-control-label">School's Key Contact Person
                                                     Designation</label>
-                                                <select class="form-control" name="title"
-                                                    title="Select your title">
+                                                <select class="form-control" name="title" title="Select your title">
                                                     <option value="Director">Director</option>
                                                     <option value="School Manager">School Manager
                                                     </option>
@@ -333,14 +325,8 @@
                                     <label class="col-md-4 col-form-label form-control-label">Please Select Your Country of
                                         Residence</label>
                                     <div class="form-group col-md-8">
-                                        <select class="form-control" id="country_select" name="country_id">
-
-                                            <?php
-                                            $countries = DB::table('constant.refer_countries')->get();
-                                            foreach ($countries as $country) {
-                                                echo '<option value="' . $country->id . '" class="form-control" id="cv' . $country->id . '">' . $country->country . '</option>';
-                                            }
-                                            ?>
+                                        <select class="form-control" id="country_select" name="country_id"
+                                            title="Select your country">
                                         </select>
                                     </div>
                                 </div>
@@ -376,19 +362,11 @@
                                             <div class="form-group-lg">
                                                 <div id="tz_schools">
                                                     <label class="form-control-label">School Name</label>
-                                                    <select class="form-control" name="school_id[]" id="school_name"
-                                                        data-live-search="true" title="Enter your School Name..."
-                                                        data-size="3">
-                                                        <?php
-                                                        $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
-                                                                                                                                                                                                                                                                                                                                                left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
-                                                                                                                                                                                                                                                                                                                                                on d.id=c.region_id";
-                                                        $schools = DB::select($sql);
-                                                        foreach ($schools as $school) {
-                                                            echo '<option value="' . $school->id . '">' . $school->name . '</option>';
-                                                        }
-                                                        ?>
+                                                    <select class="form-control selectpicker" name="school_id[]"
+                                                        id="school_name" data-live-search="true"
+                                                        title="Select a School..." data-size="3">
                                                     </select>
+
                                                     <div class="mt-2"><a href="#" id="new_school_reg">If your
                                                             school is not available,
                                                             click here to add</a></div>
@@ -729,8 +707,8 @@
                                                         data-size="3">
                                                         <?php
                                                         $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
-                                                                                                                                                                                                                                                                                                                                                left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
-                                                                                                                                                                                                                                                                                                                                                on d.id=c.region_id";
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        on d.id=c.region_id";
                                                         $schools = DB::select($sql);
                                                         foreach ($schools as $school) {
                                                             echo '<option value="' . $school->id . '">' . $school->name . '</option>';
@@ -791,6 +769,44 @@
                 if ($('#schoolInfoContainer').find('select, input').valid()) {
                     addSchool();
 
+                }
+            });
+        });
+
+        $(document).ready(function() {
+            $.get('{{ route('get-schools') }}', function(data) {
+                if (data.schools) {
+                    var select = $('#school_name');
+                    select.empty();
+                    $.each(data.schools, function(index, school) {
+                        select.append('<option value="' + school.id + '">' + school.name +
+                            '</option>');
+                    });
+                    select.selectpicker('refresh');
+                }
+            });
+
+            $.get('{{ route('get-locations') }}', function(data) {
+                if (data.locations) {
+                    var select = $('#location');
+                    select.empty();
+                    $.each(data.locations, function(index, location) {
+                        select.append('<option value="' + location.id + '">' + location.location +
+                            '</option>');
+                    });
+                    select.selectpicker('refresh');
+                }
+            });
+
+            $.get('{{ route('get-countries') }}', function(data) {
+                if (data.countries) {
+                    var select = $('#country_select');
+                    select.empty();
+                    $.each(data.countries, function(index, country) {
+                        select.append('<option value="' + country.id + '">' + country.country +
+                            '</option>');
+                    });
+                    select.selectpicker('refresh');
                 }
             });
         });

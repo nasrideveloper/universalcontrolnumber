@@ -16,44 +16,58 @@ Route::prefix('help')->group(function () {
     Route::get('/{pg?}/{tag?}/{id?}', 'SupportController@show');
 });
 
-Route::get('/get_school_lists', function () {
-    if (strlen(request('term')) > 1) {
-        $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
-        left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
-        on d.id=c.region_id WHERE lower(a.name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%' LIMIT 10";
-        die(json_encode(DB::select($sql)));
-    }
-});
+// Route::get('/get_school_lists', function () {
+//     if (strlen(request('term')) > 1) {
+//         $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
+//         left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
+//         on d.id=c.region_id WHERE lower(a.name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%' LIMIT 10";
+//         die(json_encode(DB::select($sql)));
+//     }
+// });
+
+Route::get('/get-schools', function () {
+    $schools = DB::table('admin.schools as a')
+        ->leftJoin('admin.wards as b', 'a.ward_id', '=', 'b.id')
+        ->join('admin.districts as c', 'c.id', '=', 'b.district_id')
+        ->join('admin.regions as d', 'd.id', '=', 'c.region_id')
+        ->select(DB::raw("a.id, CONCAT(UPPER(a.name), ' ', UPPER(a.type), ' - ', UPPER(d.name)) as name"))
+        ->get();
+    return response()->json(['schools' => $schools]);
+})->name('get-schools');
+
+
+
 Route::get('/get_username', function () {
     if ((int) request('school') > 0) {
-        $school = DB::table('admin.schools')->where('id',request('school'))->first();
-        if(!empty($school)){
+        $school = DB::table('admin.schools')->where('id', request('school'))->first();
+        if (!empty($school)) {
             echo preg_replace('/[^a-z]/', null, strtolower($school->name));
             exit;
         }
     }
 });
-Route::get('/check_school',function(){
-      $school_id = request('school_id');
-        $admins = DB::table('admin.schools')->where('id', $school_id)->first();
-        if (!empty($admins)) {
-            echo '<div class="alert alert-warning">'
+Route::get('/check_school', function () {
+    $school_id = request('school_id');
+    $admins = DB::table('admin.schools')->where('id', $school_id)->first();
+    if (!empty($admins)) {
+        echo '<div class="alert alert-warning">'
             . 'This School is already using ShuleSoft'
             . '<br/>'
             . 'Kindly login to your account in <b><a href="https://' . $admins->schema_name . '.shulesoft.com"></b>' . $admins->schema_name . '.shulesoft.com </a>. For further assistance on how to use your ShuleSoft account  in your school, kindly contact your school number ' . $admins->phone . '  to register to teach you how to use ShuleSoft.'
             . ' Thanks</div>'
             . '<p><b><a href="https://' . $admins->schema_name . '.shulesoft.com">Click here to Login in ' . $admins->sname . ' ShuleSoft account </a></b></p>';
-        }
-});
-
-Route::get('/get_location_lists', function () {
-    if (strlen(request('term')) > 1) {
-        $sql = "SELECT distinct upper(ward)|| ' '||upper(district)||' - '||upper(region) as location FROM admin.schools 
-			WHERE lower(ward) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%'
-			LIMIT 10";
-        die(json_encode(DB::select($sql)));
     }
 });
+
+Route::get('/get-locations', function () {
+    $locations = DB::select("SELECT DISTINCT a.name||' - '||b.name||' - '||c.name AS location, a.id FROM admin.wards a, admin.districts b, admin.regions c WHERE a.district_id = b.id AND b.region_id = c.id");
+    return response()->json(['locations' => $locations]);
+})->name('get-locations');
+
+Route::get('/get-countries', function () {
+    $countries = DB::table('constant.refer_countries')->get();
+    return response()->json(['countries' => $countries]);
+})->name('get-countries');
 
 Route::post('join-now', 'SupportController@add_new_school');
 Route::post('join_now_request', 'SupportController@join_now_request');
