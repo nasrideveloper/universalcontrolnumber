@@ -222,7 +222,7 @@
                             <h5 class="mb-3">Q: Do you wish to partner with us?</h5>
                             <p class=" mb-0"> If yes, call us or write an email to us so we can work together to bring success
                             <ul>
-                                <li>Office : +255655406004 or +255754406004</li>
+                                <li>Office : +255655406004</li>
                                 <li>Director : +255714825469</li>
                                 <li>Email : support@shulesoft.africa</li>
                             </ul></p>

@@ -12,7 +12,7 @@ return [
       |
      */
 
-    'default' => 'pgsql',
+    'default' => 'shulesoft',
     /*
       |--------------------------------------------------------------------------
       | Database Connections
@@ -48,25 +48,13 @@ return [
             'strict' => true,
             'engine' => null,
         ],
-        'pgsql' => [
-           'driver' => 'pgsql',
-            'host' => '127.0.0.1',
-            'port' =>5432,
-            'database' => 'vps',
+        'shulesoft' => [
+            'driver' =>env('DB_DRIVER'),
+            'host' => env('DB_HOST'),
+            'port' => 5433,
+            'database' => env('DB_DATABASE'),
             'username' => 'postgres',
-            'password' =>'tabita',
-            'charset' => 'utf8',
-            'prefix' => '',
-            'schema' =>'admin',
-            'sslmode' => 'prefer',
-        ],
-        'shulesot' => [
-            'driver' => 'pgsql',
-            'host' => 'localhost',
-            'port' => '5432',
-            'database' => 'install',
-            'username' => 'postgres',
-            'password' => 'inets',
+            'password' => 'tabita1',
             'charset' => 'utf8',
             'prefix' => '',
             'schema' => 'admin',

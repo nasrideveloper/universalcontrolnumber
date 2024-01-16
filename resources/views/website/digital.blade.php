@@ -240,7 +240,7 @@ A teacher can easily track who submitted and who does not and mostly, teachers c
                                 <h5 class="mb-3"><a href="<?= url('join-now') ?>" class="btn btn-warning">Click here to Start using ShuleSoft</a></h5>
                                 <p class=" mb-0"> Having any further question, call us or write an email to us
                                 <ul>
-                                    <li>Office : +255655406004 or +255754406004</li>
+                                    <li>Office : +255655406004 </li>
                                     <li>Email : sales@shulesoft.africa</li>
                                 </ul></p>
                             </div>

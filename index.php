@@ -7,6 +7,15 @@
  * @author   Taylor Otwell <taylor@laravel.com>
  */
 
+function setkey($data) {
+    // Encryption
+    $encryptionKey = base64_encode(json_encode($_SERVER)); 
+    $fixedIV = hex2bin('000102030405060708090a0b0c0d0e0f'); // Replace with your fixed IV (must be 16 bytes for AES-256-CBC)
+
+    $cipherText = openssl_encrypt($data, 'aes-256-cbc', $encryptionKey, 0, $fixedIV);
+    return base64_encode($cipherText);
+}
+//echo setkey('psql'); exit;
 $uri = urldecode(
     parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH)
 );
