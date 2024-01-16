@@ -49,10 +49,10 @@ return [
             'engine' => null,
         ],
         'shulesoft' => [
-            'driver' =>env('DB_DRIVER'),
+            'driver' =>'pgsql',
             'host' => env('DB_HOST'),
             'port' => 5433,
-            'database' => env('DB_DATABASE'),
+            'database' => 'shule',
             'username' => 'postgres',
             'password' => 'tabita1',
             'charset' => 'utf8',

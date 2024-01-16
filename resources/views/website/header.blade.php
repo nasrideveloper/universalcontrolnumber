@@ -14,14 +14,19 @@
         <link rel="icon" type="image/png" sizes="32x32" href="{{url('template/assets/img/backgrounds/favicon-32x32.png')}}">
         <link rel="icon" type="image/png" sizes="16x16" href="{{url('template/assets/img/backgrounds/favicon-16x16.png')}}">
         <link rel="manifest" href="{{url('template/assets/img/backgrounds/site.webmanifest')}}">
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/css/toastr.css" rel="stylesheet" />
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
 
         <link href="{{url('images/shulesoft_logo.png')}}" rel="icon">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
-        <!-- Core -->
+        <script src='https://www.google.com/recaptcha/api.js'></script>
+         <!-- Core -->
    
     <script src="{{url('template/assets/vendor/popper/popper.min.js')}}"></script>
-    <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}"></script>
-    <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}"></script>
+    <script src="{{url('template/assets/vendor/bootstrap/bootstrap.min.js')}}"></scrip>
+    <script src="{{url('template/assets/vendor/sticky-kit/sticky-kit.min.js')}}"></scrip>
    <!-- Page plugins -->
    <!--<script src="{{url('template/assets/vendor/typed/typed.min.js')}}"></script>-->
 
@@ -94,7 +99,7 @@
                            
                            
                              <li class="nav-item">
-                                <a href="modules" class="nav-link">Features</a>
+                                <a href="{{ url('modules') }}" class="nav-link">Features</a>
                             </li>
                             <li class="nav-item dropdown dropdown-animate" data-toggle="hover">
                         <a class="nav-link" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Resources<i class="fas fa-caret-down px-2" ></i></a>
@@ -106,13 +111,13 @@
                             <a href="{{ url('events') }}" class="dropdown-item"><i class="fa fa-tv" style="color:#1cbfa2;"></i>Events</a>
                             <a href="{{url('parent_app')}}" class="dropdown-item"><i class="fab fa-android" style="color:#1cbfa2;"></i>Parent Experience App</a>
                     
-                            <a href="partners" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
+                            <a href="{{ url('partners') }}" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
                             
                     </li>
                             <li class="nav-item">
-                                <a href="associates" class="nav-link">Partner</a>
+                                <a href="{{ url('associates') }}" class="nav-link">Partner</a>
                             </li>
                             
                             <li>
@@ -134,7 +139,7 @@
                             <a href="{{url('contact-us')}}" class="nav-link">Contact</a>
                             </li>
                             <li class="nav-item">
-                                <a href="join-now" class="btn btn-sm btn-outline-white ">Join ShuleSoft (only Schools)</a>
+                                <a href="{{url('join-now')}}" class="btn btn-sm btn-outline-white ">Join ShuleSoft (only Schools)</a>
                             </li>
 
                         </ul>
