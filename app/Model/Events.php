@@ -26,7 +26,7 @@ class Events extends Model {
         return $this->belongsTo(\App\Model\CompanyFile::class, 'file_id', 'id')->withDefault(['name' => 'Not Defined']);
     }
     
-    public function attach() {
+    public function attachment() {
         return $this->belongsTo(\App\Model\CompanyFile::class, 'attach_id', 'id')->withDefault(['name' => 'Not Defined']);
     }
 }
