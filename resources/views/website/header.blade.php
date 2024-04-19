@@ -4,9 +4,14 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
         <meta name="description" content=" An online school management system that address every school challenge gives you power to improve academic performance,connect with parents, boost revenue collection | Dar es Salaam, Tanzania">
+        <meta name="keywords" content="ShuleSoft, IT Solutions, Software Development, Digital Transformation, IT Consulting, Africa">
         <meta name="author" content="ShuleSoft Limited | ShuleSoft School Management System">
         <meta name="theme-color" content="#ed3bga">
         <meta name="csrf-token" content="{{ csrf_token() }}">
+        <meta name="Shulesoft" content="ShuleSoft">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="robots" content="index, follow">
+        <link rel="canonical" href="https://shulesoft.africa/">
        <title> ShuleSoft School Management System</title>
 
         <!-- Favicon -->
@@ -17,6 +22,7 @@
         <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/css/toastr.css" rel="stylesheet" />
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <meta name="google-site-verification" content="YkIpsmk0HVeUCkTF_xiOukn1JPTikP9qFiJogJOolFw" />
 
 
         <link href="{{url('images/shulesoft_logo.png')}}" rel="icon">
