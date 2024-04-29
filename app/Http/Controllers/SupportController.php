@@ -267,7 +267,7 @@ class SupportController extends Controller
 
 
             if (request('country_id') == 1) {
-                if (empty(DB::table('clients')->where('name', $school->name)->first())) {
+                if (empty(DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first())) {
                 $website_request = [
                     'school_id' => $school_ids[0],
                     'school_name' => $school->name,
@@ -277,12 +277,11 @@ class SupportController extends Controller
                     'contact_phone' => request('phone'),
                     'contact_email' => json_encode(request('email')),
                     'signature' => str_replace(' ', '+', request('signature')),
-
                 ];
 
                 DB::table('admin.website_join_shulesoft')->insert($website_request);
 
-                if (empty(DB::table('clients')->where('username', $username)->first())) {
+                if (empty(DB::table('clients')->where(DB::raw('lower(username)'), trim(strtolower($username)))->first())) {
                     DB::table('admin.clients')->insert([
                         'name' => $school->name,
                         'phone' => request('phone'),
@@ -303,7 +302,7 @@ class SupportController extends Controller
                 } else {
                     return redirect('error');
                 }
-                $client = DB::table('clients')->where('name', $school->name)->first();
+                $client = DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first();
             $modules = DB::table('admin.client_modules')->get();
             foreach ($modules as $module) {
                 $val = request($module->name);
@@ -377,7 +376,7 @@ class SupportController extends Controller
                 DB::table('admin.website_join_shulesoft')->insert($foreign_country);
 
                 if (empty(DB::table('clients')->where('username', $username)->first())) {
-                    DB::table('admin.clients')->insert([
+                    $client_id = DB::table('admin.clients')->insert([
                         'name' => $foreign_school[0],
                         'phone' => request('phone'),
                         'email' => $email[0],
@@ -397,7 +396,7 @@ class SupportController extends Controller
                 } else {
                     return redirect('error');
                 }
-                $client = DB::table('clients')->where('name', $school->name)->first();
+                $client = DB::table('clients')->where('id', $client_id)->first();
                 $modules = DB::table('admin.client_modules')->get();
                 foreach ($modules as $module) {
                     $val = request($module->name);
@@ -440,24 +439,41 @@ class SupportController extends Controller
         // dd(request());
 
         $ward = request('location');
+        $type = request('level');
         $code = rand(343, 32323);
         $location = \App\Model\Ward::where('id', $ward)->first();
         //   dd($location);
-        if (empty(DB::table('clients')->where('name', request('school_name'))->first())) {
-        DB::table('admin.schools')->insert([
+        if (empty(DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower(request('school_name'))))->first())) {
+
+        $school = DB::table('admin.schools')->insertGetId([
             'region' => $location->district->region->name,
             'district' => $location->district->name,
             'ward' => $location->name,
             'ward_id' => $location->id,
-            'name' => request('school_name'),
+            'name' => strtoupper(request('school_name')),
             'ownership' => request('ownership'),
-            'type' => request('level'),
+            'type' => $type[0],
             'registered' => request('registration_number'),
             'status' => 0
         ]);
 
-        DB::table('admin.clients')->insert([
-            'name' => request('school_name'),
+        $school_details = \App\Model\School::where('id', $school)->first();
+
+            $website_request = [
+                'school_id' => $school_details->id,
+                'school_name' => strtoupper($school_details->name),
+                'school_registration_number' => request('registration_number'),
+                'country_id' => request('country_id'),
+                'contact_name' => request('name'),
+                'contact_phone' => request('phone'),
+                'contact_email' => request('email'),
+                'signature' => str_replace(' ', '+', request('signature')),
+            ];
+
+            DB::table('admin.website_join_shulesoft')->insert($website_request);
+
+        $client_id = DB::table('admin.clients')->insertGetId([
+            'name' => strtoupper($school_details->name),
             'phone' => request('phone'),
             'status' => 3,
             'region_id' => 2,
@@ -473,7 +489,7 @@ class SupportController extends Controller
 
         ]);
 
-        $client = DB::table('clients')->where('name', request('school_name'))->first();
+        $client = DB::table('clients')->where('id', $client_id)->first();
         $modules = DB::table('admin.client_modules')->get();
         foreach ($modules as $module) {
             $val = request($module->name);
@@ -490,6 +506,33 @@ class SupportController extends Controller
             }
             DB::table('admin.client_plans')->insert($client_plan);
         }
+
+        $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . request('email') . chr(10) . 'Title: ' . request('title') . chr(10);
+        $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school_details->name) . ' ' . strtoupper($school_details->type)  . ', Address: ' . strtoupper($school_details->ward) . ', ' . strtoupper($school_details->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
+        DB::table('shulesoft.sms')->insert([
+            'body' => $full_message,
+            'phone_number' => '+255714825469',
+            'type' => 0,
+            'user_id' => 1,
+            'sent_from' => 'phone-sms',
+            'status' => 0,
+            'schema_name' => 'public',
+            'priority' => 1
+        ]);
+
+        $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+        . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
+        DB::table('shulesoft.sms')->insert([
+            'body' => $customer_message,
+            'phone_number' => request('phone'),
+            'type' => 0,
+            'user_id' => 1,
+            'sent_from' => 'phone-sms',
+            'status' => 0,
+            'schema_name' => 'public',
+            'priority' => 1
+        ]);
+
         return redirect('success');
     } else {
         return redirect('error');

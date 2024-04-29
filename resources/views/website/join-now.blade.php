@@ -80,7 +80,7 @@
                                         <div class="col-md-7">
                                             <div class="form-group-lg">
                                                 <label class="form-control-label" for="Level">Level</label>
-                                                <select class="form-control" name="level"
+                                                <select class="form-control selectpicker" name="level[]" multiple data-live-search="true" data-size="3"
                                                     title="Select your School level">
                                                     <option>Nursery</option>
                                                     <option>Primary</option>
