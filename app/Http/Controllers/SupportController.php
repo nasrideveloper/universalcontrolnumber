@@ -328,6 +328,32 @@ class SupportController extends Controller
                 ]);
             }
 
+            $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . $email[0] . chr(10) . 'Title: ' . request('title') . chr(10);
+            $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school->name) . ' ' . strtoupper($school->type)  . ', Address: ' . strtoupper($school->ward) . ', ' . strtoupper($school->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
+            DB::table('shulesoft.sms')->insert([
+                'body' => $full_message,
+                'phone_number' => '+255714825469',
+                'type' => 0,
+                'user_id' => 1,
+                'sent_from' => 'phone-sms',
+                'status' => 0,
+                'schema_name' => 'public',
+                'priority' => 1
+            ]);
+
+            $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+            . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
+            DB::table('shulesoft.sms')->insert([
+                'body' => $customer_message,
+                'phone_number' => request('phone'),
+                'type' => 0,
+                'user_id' => 1,
+                'sent_from' => 'phone-sms',
+                'status' => 0,
+                'schema_name' => 'public',
+                'priority' => 1
+            ]);
+
                 return redirect('success');
             }else {
                 return redirect('error');
