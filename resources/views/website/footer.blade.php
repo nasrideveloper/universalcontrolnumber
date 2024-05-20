@@ -153,6 +153,7 @@ observer.observe();
 </script>
 
 <script src="//code.tidio.co/eqh89ffatzuuczs9euwx3wxoxkzgd7py.js" async></script>
+<script type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id=VyVYMW"></script>
 </body>
 
 
