@@ -8,8 +8,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Validator;
 use App\Notifications\ContactUsConfirmation;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Contracts\Encryption\DecryptException;
 
 class SupportController extends Controller
 {
@@ -581,6 +584,79 @@ class SupportController extends Controller
 
             return redirect('success');
         }
+    }
+    public function rate(Request $request)
+    {
+        if ($_POST) {
+
+            $rules = [
+                'comment' => 'string',
+                'rating_input' => 'required|integer|between:1,5'
+            ];
+        
+            $validator = Validator::make($request->all(), $rules);
+        
+            if ($validator->fails()) {
+                return redirect()->back()->with('error', 'It looks like your review is missing some details. Please try again.');           
+            }
+                $encrypted = base64_decode(request()->segment(2));
+                $decrypted = $this->decrypting($encrypted);
+                if ($decrypted) {
+                    $object = json_decode($decrypted); 
+                    $data = [
+                        'comment' => $request->comment,
+                        'user_table' => $object->user_table,
+                        'user_id' => $object->user_id,
+                        'usertype' => $object->user_type,
+                        'rate' => $request->rating_input,
+                        'status' => 1,
+                        'schema_name' => $object->schema_name,
+                        'task_id' => $object->task_id,
+                        'customer_phone' => $object->phone,
+                        'customer_id' => $object->customer_id
+                    ];
+                    $rate = DB::table('admin.rating')->where('customer_id',$data['customer_id'])->first();
+                    if ($rate) {
+                        if ($object->customer_id == $rate->customer_id) {
+                            return redirect()->back()->with('info', 'Thank you for taking the time to provide your feedback. We have already received your rating for this task.');           
+                        }
+                    }
+                    $rating = DB::table('admin.rating')->insert($data);
+                    if ($rating) {
+                        return view('website.confirm');           
+                    } else {
+                        return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');           
+                    }
+                 } else {
+                    return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');           
+                }
+                
+        } else {
+            return view('website.rate-review');
+        }
+    }
+
+    public function decrypting($data)
+    {
+        $decodedData = base64_decode($data);
+        $iv_len = 12;
+        $iv = substr($decodedData, 0, $iv_len);
+        $salt_len = 16;
+        $salt = substr($decodedData, $iv_len, $salt_len);
+        $tag_len = 16;
+        $ciphertext = substr($decodedData, $iv_len + $salt_len, -16); 
+        $tag = substr($decodedData, -$tag_len); 
+        $key = hash_pbkdf2('sha256', 'WXCdzJWEJNse', $salt, 65536, 32, true);
+
+        $decrypted = openssl_decrypt(
+            $ciphertext,
+            "aes-256-gcm",
+            $key,
+            OPENSSL_RAW_DATA | OPENSSL_ZERO_PADDING,
+            $iv,
+            $tag
+        );
+        return $decrypted;
     }
 
 }

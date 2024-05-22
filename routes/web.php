@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\SupportController;
+
+
 /*
   |--------------------------------------------------------------------------
   | Web Routes
@@ -89,6 +92,8 @@ Route::get('/{page?}', function ($data = '') {
 Route::get('/morepress/{any}', function ($data) {
     return view('website.morepress');
 });
+
+Route::any('/rate/{any}', [SupportController::class, 'rate'])->middleware('base64.check')->name('rate');
 
 Route::get('/readmore/{any}', function ($data) {
     return view('website.readmore');
