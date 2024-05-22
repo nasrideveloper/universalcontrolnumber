@@ -4,6 +4,7 @@
 /public/template
 /storage/*.key
 /storage
+/config
 /vendor
 /.idea
 server.php
@@ -15,4 +16,3 @@ npm-debug.log
 yarn-error.log
 .env
 .phpunit.result.cache
-/config
