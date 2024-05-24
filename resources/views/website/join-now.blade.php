@@ -32,7 +32,11 @@
                                 </div>
                             </div>
                         </div>
-
+                        @if (session('status'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('status') }}
+                        </div>   
+                        @endif
                         <div id="new_onboard_school" style="display: none">
                             <form id="add_school" name="add_school" method="POST" action="{{ url('add_new_school') }}">
                                 @csrf
@@ -288,7 +292,10 @@
                                         <br />
                                         <p><input type="checkbox" value="1" name="accept" /> I Accept <a
                                                 href="<?= url('/privacy') ?>" target="_blank">Terms and Conditions</a></p>
-
+                                                <div class="form-group">
+                                                    <div class="g-recaptcha" data-sitekey={{ config('services.recaptcha.key') }}>
+                                                    </div>
+                                                </div>
 
                                         <div class="col-sm-4">
                                             <button type="submit" class="btn btn-sm btn-primary btn-block btn-icon">Send
@@ -639,6 +646,10 @@
                                     <br />
                                     <p><input type="checkbox" value="1" name="accept" /> I Accept <a
                                             href="<?= url('/privacy') ?>" target="_blank">Terms and Conditions</a></p>
+                                            <div class="form-group">
+                                                <div class="g-recaptcha" data-sitekey={{ config('services.recaptcha.key') }}>
+                                                </div>
+                                            </div>
 
                                     <?= csrf_field() ?>
                                     <div class="col-sm-4">

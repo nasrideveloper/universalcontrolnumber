@@ -153,6 +153,7 @@ observer.observe();
 </script>
 
 <script src="//code.tidio.co/eqh89ffatzuuczs9euwx3wxoxkzgd7py.js" async></script>
+<script async src="https://www.google.com/recaptcha/api.js"></script>
 </body>
 
 

@@ -7,6 +7,7 @@ use App\Rules\ReCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Validator;
@@ -55,16 +56,42 @@ class SupportController extends Controller
 
     public function contact_us()
     {
-        $validated = request()->validate([
+        $rules = [
             'name' => 'required',
             'phone' => 'required',
             'email' => 'required|email:rfc,strict,dns,spoof,filter,filter_unicode',
             'message' => 'required',
-            'g-recaptcha-response' => ['required', new ReCaptcha]
+        ];
 
-        ]);
+        $validator = Validator::make(request()->all(), $rules);
 
-        if ($validated) {
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $recaptcha_response = request()->input('g-recaptcha-response');
+
+        if (is_null($recaptcha_response)) {
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha to proceed');
+        }
+
+        $url = "https://www.google.com/recaptcha/api/siteverify";
+
+        $body = [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha_response,
+        ];
+        $response = Http::asForm()->post($url, $body);
+
+        $result = json_decode($response);
+
+        if (!$response->successful() && $result->success != true) {
+
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
+            
+        }
+
+        if ($validator->passes()) {
 
             $contact = DB::table('admin.website_contact_us')->insert([
                 'name' => request('name'),
@@ -72,24 +99,27 @@ class SupportController extends Controller
                 'email' => request('email'),
                 'message' => request('message')
             ]);
-            DB::table('public.email')->insert([
+            DB::table('shulesoft.email')->insert([
                 'body' => request('message') . ' <br/> Message From: ' . request('name'),
                 'subject' => 'ShuleSoft Contact Us Request',
                 'email' => 'shulesoftafrica@gmail.com',
                 'table' => 'setting',
                 'user_id' => 1,
-                'status' => 0
+                'status' => 0,
+                'schema_name' => ' '
             ]);
-            DB::table('public.email')->insert([
+            DB::table('shulesoft.email')->insert([
                 'body' => request('message') . ' <br/> Message From: ' . request('name'),
                 'subject' => 'ShuleSoft Contact Us Request',
                 'email' => 'sales@shulesoft.com',
                 'table' => 'setting',
                 'user_id' => 1,
-                'status' => 0
+                'status' => 0,
+                'schema_name' => ' '
+
             ]);
 
-            DB::table('public.email')->insert([
+            DB::table('shulesoft.email')->insert([
                 'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. <br/>'
                     . 'We have received your message and would like to thank you for writing to us. If your inquiry is urgent, please use the telephone number listed below to talk to one of our staff members. Otherwise, we will reply by email as soon as possible. <br/> Talk to you soon.'
                     . '<br/>'
@@ -98,7 +128,9 @@ class SupportController extends Controller
                 'email' => request('email'),
                 'table' => 'setting',
                 'user_id' => 1,
-                'status' => 0
+                'status' => 0,
+                'schema_name' => ' '
+
             ]);
 
             $name = ucwords(strtolower(request('name')));
@@ -255,7 +287,27 @@ class SupportController extends Controller
 
     public function join_now_request()
     {
-        // dd(request());
+        $recaptcha_response = request()->input('g-recaptcha-response');
+
+        if (is_null($recaptcha_response)) {
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha to proceed');
+        }
+
+        $url = "https://www.google.com/recaptcha/api/siteverify";
+
+        $body = [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha_response,
+        ];
+        $response = Http::asForm()->post($url, $body);
+
+        $result = json_decode($response);
+
+        if (!$response->successful() && $result->success != true) {
+
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
+            
+        }
 
         $school_ids = request('school_id');
         $foreign_school = request('foreign_school');
@@ -439,7 +491,27 @@ class SupportController extends Controller
 
     public function add_new_school()
     {
-        // dd(request());
+        $recaptcha_response = request()->input('g-recaptcha-response');
+
+        if (is_null($recaptcha_response)) {
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha to proceed');
+        }
+
+        $url = "https://www.google.com/recaptcha/api/siteverify";
+
+        $body = [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha_response,
+        ];
+        $response = Http::asForm()->post($url, $body);
+
+        $result = json_decode($response);
+
+        if (!$response->successful() && $result->success != true) {
+
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
+            
+        }
 
         $ward = request('location');
         $type = request('level');
@@ -544,16 +616,43 @@ class SupportController extends Controller
 
     public function register()
     {
-        $validated = $this->validate(request(), [
+        $rules = [
             'name' => 'required|max:120',
             'email' => 'required|email:rfc,strict,dns,spoof,filter,filter_unicode',
             'phone' => 'required',
             'country_id' => 'required',
             'partner_areas' => 'required|max:120',
-            'g-recaptcha-response' => ['required', new ReCaptcha]
+        ];
 
-        ]);
-        if ($validated) {
+        $validator = Validator::make(request()->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()->withErrors($validator)->withInput();
+        }
+
+        $recaptcha_response = request()->input('g-recaptcha-response');
+
+        if (is_null($recaptcha_response)) {
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha to proceed');
+        }
+
+        $url = "https://www.google.com/recaptcha/api/siteverify";
+
+        $body = [
+            'secret' => config('services.recaptcha.secret'),
+            'response' => $recaptcha_response,
+        ];
+        $response = Http::asForm()->post($url, $body);
+
+        $result = json_decode($response);
+
+        if (!$response->successful() && $result->success != true) {
+
+            return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
+            
+        }
+
+        if ($validator->passes()) {
             DB::table('admin.partners')->insert([
                 'name' => request('name'),
                 'phone_number' => request('phone'),

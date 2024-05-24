@@ -36,7 +36,11 @@
             <div class="py-6">
                 <div class="row row-grid justify-content-between align-items-center">
                     <div class="col-lg-7 order-lg-2">
-
+                        @if (session('status'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('status') }}
+                        </div>   
+                        @endif
                         <form method="post" action="{{url('register')}}" id="register" autocomplete="off">
                           @csrf
                             <div class="form-row">
@@ -94,11 +98,10 @@
                             </div>
 
                             <div class="form-group">
-                                <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
-                                @if ($errors->has('g-recaptcha-response'))
-                                    <span class="text-danger mt-2">{{ $errors->first('g-recaptcha-response') }}</span>
-                                @endif
+                                <div class="g-recaptcha" data-sitekey={{ config('services.recaptcha.key') }}>
+                                </div>
                             </div>
+                            
 
                             <button type="submit" class="btn btn-primary mt-4">Submit</button>
                         </form>

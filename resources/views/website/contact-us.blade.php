@@ -30,6 +30,11 @@
                         Support Centre – we guarantee a fast and helpful response!
 
                         If you would like speak to us please complete the form below to let us know how we can help you</p>
+                        @if (session('status'))
+                        <div class="alert alert-danger" role="alert">
+                            {{ session('status') }}
+                        </div>   
+                        @endif
                     <form class="mt-5" id="contact-form" action="{{ url('contact-us') }}" method="POST" autocomplete="off">
                         @csrf
                         <div class="form-group">
@@ -73,10 +78,8 @@
                         </div>
 
                         <div class="form-group">
-                            <div class="g-recaptcha" data-sitekey="{{ env('GOOGLE_RECAPTCHA_KEY') }}"></div>
-                            @if ($errors->has('g-recaptcha-response'))
-                                <span class="text-danger mt-2">{{ $errors->first('g-recaptcha-response') }}</span>
-                            @endif
+                            <div class="g-recaptcha" data-sitekey={{ config('services.recaptcha.key') }}>
+                            </div>
                         </div>
 
                         <button type="submit" class="btn btn-success  mt-4">Send message</button>
