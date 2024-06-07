@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="VANNO - Premium directory consumer reviews and listings template by Ansonika">
+    <meta name="description" content="An online school management system that address every school challenge gives you power to improve academic performance,connect with parents, boost revenue collection | Dar es Salaam, Tanzania">
     <meta name="author" content="Ansonika">
     <title>ShuleSoft Rating and Review</title>
 
