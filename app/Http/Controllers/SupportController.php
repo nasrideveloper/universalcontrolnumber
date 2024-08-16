@@ -334,30 +334,31 @@ class SupportController extends Controller
                     'signature' => str_replace(' ', '+', request('signature')),
                 ];
 
-                DB::table('admin.website_join_shulesoft')->insert($website_request);
+                $clientID = DB::table('admin.website_join_shulesoft')->insertGetId($website_request);
 
-                if (empty(DB::table('clients')->where(DB::raw('lower(username)'), trim(strtolower($username)))->first())) {
-                    DB::table('admin.clients')->insert([
-                        'name' => $school->name,
-                        'phone' => request('phone'),
-                        'email' => $email[0],
-                        'status' => 3,
-                        'region_id' => 2,
-                        'code' => $code,
-                        'email_verified' => 0,
-                        'phone_verified' => 0,
-                        'username' => $username,
-                        'note' => request('note'),
-                        'estimated_students' => $students[0],
-                        'account_name' => json_encode(request('bank_accounts')),
-                        'registration_number' => $school_reg,
-                        'internet_banking' => request('internet_banking'),
+                // if (empty(DB::table('clients')->where(DB::raw('lower(username)'), trim(strtolower($username)))->first())) {
+                //     DB::table('admin.clients')->insert([
+                //         'name' => $school->name,
+                //         'phone' => request('phone'),
+                //         'email' => $email[0],
+                //         'status' => 3,
+                //         'region_id' => 2,
+                //         'code' => $code,
+                //         'email_verified' => 0,
+                //         'phone_verified' => 0,
+                //         'username' => $username,
+                //         'note' => request('note'),
+                //         'estimated_students' => $students[0],
+                //         'account_name' => json_encode(request('bank_accounts')),
+                //         'registration_number' => $school_reg,
+                //         'internet_banking' => request('internet_banking'),
 
-                    ]);
-                } else {
-                    return redirect('error');
-                }
-                $client = DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first();
+                //     ]);
+                // } else {
+                //     return redirect('error');
+                // }
+                // $client = DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first();
+                
             $modules = DB::table('admin.client_modules')->get();
             foreach ($modules as $module) {
                 $val = request($module->name);
@@ -367,7 +368,7 @@ class SupportController extends Controller
                     $package_id = $array[0];
 
                     $client_plan = [
-                        'client_id' => $client->id,
+                        'client_id' => $clientID,
                         'package_id' => $package_id,
                         'module_id' => $module_id,
                     ];
@@ -375,12 +376,12 @@ class SupportController extends Controller
                 DB::table('admin.client_plans')->insert($client_plan);
             }
 
-            foreach (request('school_id') as $school_id) {
-                DB::table('admin.client_schools')->insert([
-                    'client_id' => $client->id,
-                    'school_id' => $school_id
-                ]);
-            }
+            // foreach (request('school_id') as $school_id) {
+            //     DB::table('admin.client_schools')->insert([
+            //         'client_id' => $client->id,
+            //         'school_id' => $school_id
+            //     ]);
+            // }
 
             $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . $email[0] . chr(10) . 'Title: ' . request('title') . chr(10);
             $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school->name) . ' ' . strtoupper($school->type)  . ', Address: ' . strtoupper($school->ward) . ', ' . strtoupper($school->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
@@ -428,30 +429,30 @@ class SupportController extends Controller
 
                 ];
 
-                DB::table('admin.website_join_shulesoft')->insert($foreign_country);
+                $clientID = DB::table('admin.website_join_shulesoft')->insert($foreign_country);
 
-                if (empty(DB::table('clients')->where('username', $username)->first())) {
-                    $client_id = DB::table('admin.clients')->insert([
-                        'name' => $foreign_school[0],
-                        'phone' => request('phone'),
-                        'email' => $email[0],
-                        'status' => 3,
-                        'code' => $code,
-                        'region_id' => 0,
-                        'email_verified' => 0,
-                        'phone_verified' => 0,
-                        'username' => $username,
-                        'note' => request('note'),
-                        'estimated_students' => $students[0],
-                        'account_name' => json_encode(request('foreign_bank_accounts')),
-                        'registration_number' => json_encode(request('registration_number')),
-                        'internet_banking' => request('internet_banking'),
+                // if (empty(DB::table('clients')->where('username', $username)->first())) {
+                //     $client_id = DB::table('admin.clients')->insert([
+                //         'name' => $foreign_school[0],
+                //         'phone' => request('phone'),
+                //         'email' => $email[0],
+                //         'status' => 3,
+                //         'code' => $code,
+                //         'region_id' => 0,
+                //         'email_verified' => 0,
+                //         'phone_verified' => 0,
+                //         'username' => $username,
+                //         'note' => request('note'),
+                //         'estimated_students' => $students[0],
+                //         'account_name' => json_encode(request('foreign_bank_accounts')),
+                //         'registration_number' => json_encode(request('registration_number')),
+                //         'internet_banking' => request('internet_banking'),
 
-                    ]);
-                } else {
-                    return redirect('error');
-                }
-                $client = DB::table('clients')->where('id', $client_id)->first();
+                //     ]);
+                // } else {
+                //     return redirect('error');
+                // }
+                // $client = DB::table('clients')->where('id', $client_id)->first();
                 $modules = DB::table('admin.client_modules')->get();
                 foreach ($modules as $module) {
                     $val = request($module->name);
@@ -461,7 +462,7 @@ class SupportController extends Controller
                         $package_id = $array[0];
     
                         $client_plan = [
-                            'client_id' => $client->id,
+                            'client_id' => $clientID,
                             'package_id' => $package_id,
                             'module_id' => $module_id,
                         ];
@@ -545,26 +546,26 @@ class SupportController extends Controller
                 'signature' => str_replace(' ', '+', request('signature')),
             ];
 
-            DB::table('admin.website_join_shulesoft')->insert($website_request);
+            $clientID = DB::table('admin.website_join_shulesoft')->insert($website_request);
 
-        $client_id = DB::table('admin.clients')->insertGetId([
-            'name' => strtoupper($school_details->name),
-            'phone' => request('phone'),
-            'status' => 3,
-            'region_id' => 2,
-            'code' => $code,
-            'email_verified' => 0,
-            'phone_verified' => 0,
-            'username' => request('username'),
-            'note' => request('note'),
-            'estimated_students' => request('estimated_students'),
-            'account_name' => json_encode(request('bank_accounts')),
-            'registration_number' => request('registration_number'),
-            'internet_banking' => request('internet_banking'),
+        // $client_id = DB::table('admin.clients')->insertGetId([
+        //     'name' => strtoupper($school_details->name),
+        //     'phone' => request('phone'),
+        //     'status' => 3,
+        //     'region_id' => 2,
+        //     'code' => $code,
+        //     'email_verified' => 0,
+        //     'phone_verified' => 0,
+        //     'username' => request('username'),
+        //     'note' => request('note'),
+        //     'estimated_students' => request('estimated_students'),
+        //     'account_name' => json_encode(request('bank_accounts')),
+        //     'registration_number' => request('registration_number'),
+        //     'internet_banking' => request('internet_banking'),
 
-        ]);
+        // ]);
 
-        $client = DB::table('clients')->where('id', $client_id)->first();
+        // $client = DB::table('clients')->where('id', $client_id)->first();
         $modules = DB::table('admin.client_modules')->get();
         foreach ($modules as $module) {
             $val = request($module->name);
@@ -574,7 +575,7 @@ class SupportController extends Controller
                 $package_id = $array[0];
 
                 $client_plan = [
-                    'client_id' => $client->id,
+                    'client_id' => $clientID,
                     'package_id' => $package_id,
                     'module_id' => $module_id,
                 ];
