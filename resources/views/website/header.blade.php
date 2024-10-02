@@ -118,6 +118,7 @@
                             <a href="{{url('parent_app')}}" class="dropdown-item"><i class="fab fa-android" style="color:#1cbfa2;"></i>Parent Experience App</a>
                     
                             <a href="{{ url('partners') }}" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
+                            <a href="{{ url('universal_control_number') }}" class="dropdown-item"><i class="fa fa-universal-access" style="color:#1cbfa2;"></i>Universal Control Number</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
                             
