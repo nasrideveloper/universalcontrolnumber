@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use DB;
+use App\Model\Link;
 use App\Rules\ReCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -757,6 +758,17 @@ class SupportController extends Controller
             $tag
         );
         return $decrypted;
+    }
+
+    public function short() {
+        $short_url = request()->segment(2);
+        $original_url = Link::getOriginalUrl($short_url);
+
+        if (is_null($original_url)) {
+            return redirect("https://shulesoft.africa/");
+        }
+
+        return redirect($original_url);
     }
 
 }

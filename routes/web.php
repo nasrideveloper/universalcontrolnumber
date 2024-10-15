@@ -94,6 +94,7 @@ Route::get('/morepress/{any}', function ($data) {
 });
 
 Route::any('/rate/{any}', [SupportController::class, 'rate'])->middleware('base64.check')->name('rate');
+Route::get('/short/{any}', [SupportController::class, 'short']);
 
 Route::get('/readmore/{any}', function ($data) {
     return view('website.readmore');
