@@ -55,8 +55,10 @@
 
                 <span>Head Office <br> 4th Floor, Shamo Tower </span><br>
                 <span>Mbezi Beach,Bagamoyo Road</span><br>
-                <span>P.O BOX 32282, Dar es salaam</span><br>
-                <span class="text-white mb-4">Contact Us:<br>+255 748 771 580</span><br>
+                <span>P.O BOX 34380, Dar es salaam</span><br>
+                <span class="text-white mb-4">Contact Us:<br>Local (TZ) +255 748 771 580 
+                <b>Outside Tanzania/WhatsApp: +255 655 406 004</b><br></span>
+                <br>
                 
 
 
