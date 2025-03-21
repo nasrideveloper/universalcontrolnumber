@@ -1,5 +1,4 @@
 
-
 @extends('website.layout')
 @section('content')
 
@@ -30,7 +29,11 @@
             <div class="col-md-3">
                 <!-- Tabs nav -->
                 <div class="nav flex-column nav-pills nav-pills-custom" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                    <a class="nav-link mb-3 p-3 shadow active" id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">
+                    <a class="nav-link mb-3 p-3 shadow active" id="v-pills-home-parent-tab" data-toggle="pill" href="#v-pills-home-parent" role="tab" aria-controls="v-pills-home-parent-tab" aria-selected="true">
+                
+                        <span class="font-weight-bold small text-uppercase"></span>ShuleSoft Parent Experience App</a>
+  
+                <a class="nav-link mb-3 p-3 shadow " id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="false">
                 
                         <span class="font-weight-bold small text-uppercase"></span>ShuleSoft School Management System</a>
 
@@ -46,7 +49,143 @@
             <div class="col-md-9">
                 <!-- Tabs content -->
                 <div class="tab-content" id="v-pills-tabContent">
-                    <div class="tab-pane fade shadow rounded bg-white show active p-5" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
+                    <div class="tab-pane fade shadow rounded bg-white show active p-5" id="v-pills-home-parent-tab" role="v-pills-home-parent-tab" aria-labelledby="v-pills-home-parent-tab">
+                       
+                      
+                          
+                        
+                           
+                                       
+                                 <article id="post-1360" class="post-1360 page type-page status-publish hentry">
+                                                            <h1 class="entry-title main_title">ShuleSoft Parent Experience App Privacy Policy</h1>
+                                                            <div class="entry-content">
+                                                                <section id="introduction" class="block-started">
+                                                                    <p><strong>Effective Date: 21st March, 2025</strong></p>
+                                                                    <p><strong>Last Updated: 21st March, 2025</strong></p>
+                                                                    <p><strong>Company: ShuleSoft Limited, Dar es Salaam, Tanzania</strong></p>
+                                                                    <p><strong>App Name: ShuleSoft Parent Experience App</strong></p>
+                                                                    <h2 class="item1">Introduction</h2>
+                                                                    <p>ShuleSoft Parent Experience App ("the App") is designed to help parents securely access their children's academic records, school communication, and payment details. This Privacy Policy explains how we collect, use, store, and protect your information in compliance with <strong>Google Play Developer Policies</strong>, <strong>General Data Protection Regulation (GDPR)</strong>, <strong>Children's Online Privacy Protection Act (COPPA)</strong>, and <strong>California Consumer Privacy Act (CCPA)</strong>.</p>
+                                                                    <p>By using the App, you agree to the terms outlined in this Privacy Policy. If you do not agree, please discontinue use of the App.</p>
+                                                                </section>
+                                                                <section id="information-we-collect" class="block-templates">
+                                                                    <h2 class="item2">Information We Collect</h2>
+                                                                    <p>We collect the following types of information:</p>
+                                                                    <h3>A. Personal Information</h3>
+                                                                    <ul>
+                                                                        <li>Parent's Name</li>
+                                                                        <li>Email Address</li>
+                                                                        <li>Phone Number</li>
+                                                                        <li>Billing and Payment Details (if applicable)</li>
+                                                                        <li>Login Credentials (hashed for security)</li>
+                                                                    </ul>
+                                                                    <h3>B. Student Information (Provided by Schools or Parents)</h3>
+                                                                    <ul>
+                                                                        <li>Student Name</li>
+                                                                        <li>Grade/Class Information</li>
+                                                                        <li>Attendance Records</li>
+                                                                        <li>Exam Results & Performance Data</li>
+                                                                        <li>Fees & Payment History</li>
+                                                                        <li>School Communication & Announcements</li>
+                                                                    </ul>
+                                                                    <h3>C. Device and Usage Data</h3>
+                                                                    <ul>
+                                                                        <li>Device Type & Operating System</li>
+                                                                        <li>App Usage Analytics (e.g., features accessed)</li>
+                                                                        <li>IP Address (for security & fraud prevention)</li>
+                                                                        <li>Push Notification Preferences</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="how-we-use-your-information" class="block-templates">
+                                                                    <h2 class="item3">How We Use Your Information</h2>
+                                                                    <p>We use your data to:</p>
+                                                                    <ul>
+                                                                        <li>Provide app services (view academic records, receive notifications, make payments, etc.)</li>
+                                                                        <li>Enhance security (detect fraud, prevent unauthorized access)</li>
+                                                                        <li>Improve user experience (app performance analysis, feature updates)</li>
+                                                                        <li>Communicate with you (school alerts, account updates, marketing with consent)</li>
+                                                                        <li>Process payments (secure fee payments via third-party processors)</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="data-sharing-and-disclosure" class="block-templates">
+                                                                    <h2 class="item4">Data Sharing and Disclosure</h2>
+                                                                    <p>We do <strong>not</strong> sell or rent your data. However, we may share data with:</p>
+                                                                    <ul>
+                                                                        <li>Schools & Education Institutions (only for authorized parents/legal guardians)</li>
+                                                                        <li>Payment Processors (for fee transactions via secure channels)</li>
+                                                                        <li>Third-Party Service Providers (e.g., analytics, customer support, hosting services)</li>
+                                                                        <li>Legal Authorities (if required by law, court order, or to prevent fraud)</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="data-security" class="block-templates">
+                                                                    <h2 class="item5">Data Security Measures</h2>
+                                                                    <p>We implement strict security measures to protect your data, including:</p>
+                                                                    <ul>
+                                                                        <li>Encryption (data stored and transmitted securely)</li>
+                                                                        <li>Access Control (restricted access to authorized personnel only)</li>
+                                                                        <li>Regular Security Audits (to prevent breaches and vulnerabilities)</li>
+                                                                        <li>Multi-Factor Authentication (MFA) (optional for enhanced security)</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="data-retention" class="block-templates">
+                                                                    <h2 class="item6">Data Retention</h2>
+                                                                    <p>We retain your data <strong>only as long as necessary</strong> for the purposes outlined in this policy or as required by law. You may request data deletion via <a href="mailto:support@shulesoft.africa">support@shulesoft.africa</a>.</p>
+                                                                </section>
+                                                                <section id="childrens-privacy" class="block-templates">
+                                                                    <h2 class="item7">Parental Control & Children's Privacy (COPPA Compliance)</h2>
+                                                                    <p>The App <strong>does not collect data directly from children</strong> under 13.</p>
+                                                                    <ul>
+                                                                        <li>Schools provide student data under parental consent.</li>
+                                                                        <li>Parents can review or request deletion of their child’s data.</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="user-rights-and-controls" class="block-templates">
+                                                                    <h2 class="item8">User Rights & Controls</h2>
+                                                                    <p>Depending on your location (GDPR, CCPA compliance), you may:</p>
+                                                                    <ul>
+                                                                        <li>Access your data (request a copy of personal data)</li>
+                                                                        <li>Request corrections (update incorrect details)</li>
+                                                                        <li>Withdraw consent (disable specific data use)</li>
+                                                                        <li>Delete your account (permanent data removal upon request)</li>
+                                                                    </ul>
+                                                                    <p>To exercise these rights, email <a href="mailto:support@shulesoft.africa">support@shulesoft.africa</a>.</p>
+                                                                </section>
+                                                                <section id="third-party-links" class="block-templates">
+                                                                    <h2 class="item9">Third-Party Links & Services</h2>
+                                                                    <p>The App may contain links to third-party services (e.g., payment providers). We are not responsible for their privacy policies. We recommend reviewing their terms before use.</p>
+                                                                </section>
+                                                                <section id="changes-to-policy" class="block-templates">
+                                                                    <h2 class="item10">Changes to this Privacy Policy</h2>
+                                                                    <p>We may update this policy periodically. Significant changes will be notified via:</p>
+                                                                    <ul>
+                                                                        <li>App notifications</li>
+                                                                        <li>Email (if applicable)</li>
+                                                                        <li>Updated posting on our website</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="contact-information" class="block-templates">
+                                                                    <h2 class="item11">Contact Information</h2>
+                                                                    <p>For privacy concerns, contact us at:</p>
+                                                                    <ul>
+                                                                        <li><strong>Email:</strong> <a href="mailto:support@shulesoft.africa">support@shulesoft.africa</a></li>
+                                                                        <li><strong>Website:</strong> <a href="https://www.shulesoft.africa/privacy">www.shulesoft.africa/privacy</a></li>
+                                                                        <li><strong>Address:</strong> Dar es Salaam, Tanzania</li>
+                                                                    </ul>
+                                                                </section>
+                                                                <section id="acceptance-of-terms" class="block-templates">
+                                                                    <h2 class="item12">Your Acceptance of these Terms</h2>
+                                                                    <p>By using the <strong>ShuleSoft Parent Experience App</strong>, you acknowledge and agree to this Privacy Policy.</p>
+                                                                </section>
+                                                            </div> <!-- .entry-content -->
+                                                        </article>
+                                                   
+                                            
+                                        
+                                    
+                        
+                          
+</div>
+                    <div class="tab-pane fade shadow rounded bg-white show  p-5" id="v-pills-home" role="tabpanel" aria-labelledby="v-pills-home-tab">
                     <article id="post-1360" class="post-1360 page type-page status-publish hentry">
                             <h1 class="entry-title main_title">ShuleSoft School Management System Privacy Policy</h1>
                             <div class="entry-content">
