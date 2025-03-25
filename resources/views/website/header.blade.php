@@ -15,11 +15,12 @@
        <title> ShuleSoft School Management System</title>
 
         <!-- Favicon -->
-        <link rel="apple-touch-icon" sizes="180x180" href="{{url('template/assets/img/backgrounds/apple-touch-icon.png')}}">
-        <link rel="icon" type="image/png" sizes="32x32" href="{{url('template/assets/img/backgrounds/favicon-32x32.png')}}">
-        <link rel="icon" type="image/png" sizes="16x16" href="{{url('template/assets/img/backgrounds/favicon-16x16.png')}}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{url('template/assets/img/backgrounds/shulesoft_logo.png')}}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{url('template/assets/img/backgrounds/shulesoft_logo.png')}}">
+        <link rel="icon" type="image/png" sizes="16x16" href="{{url('template/assets/img/backgrounds/shulesoft_logo.png')}}">
         <link rel="manifest" href="{{url('template/assets/img/backgrounds/site.webmanifest')}}">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/css/toastr.css" rel="stylesheet" />
+        <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
         <meta name="google-site-verification" content="YkIpsmk0HVeUCkTF_xiOukn1JPTikP9qFiJogJOolFw" />
@@ -40,6 +41,8 @@
     <script src="{{url('template/assets/vendor/swiper/js/swiper.min.js')}}"></script>
     <script src="{{url('template/assets/vendor/viewportchecker/viewportchecker.min.js')}}"></script>
     <script src="{{url('template/assets/vendor/count-to/count-to.min.js')}}" type="text/javascript"></script>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+
 
 
     <!-- Theme JS -->
@@ -119,6 +122,7 @@
                     
                             <a href="{{ url('partners') }}" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{ url('universal_control_number') }}" class="dropdown-item"><i class="fa fa-universal-access" style="color:#1cbfa2;"></i>Universal Control Number</a>
+                            <a href="{{ url('group_connect') }}" class="dropdown-item"><i class="fa fa-users" style="color:#1cbfa2;"></i>Group Connect</a>
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
                             

@@ -83,10 +83,8 @@ Route::get('/', function () {
     return view('website.website');
 });
 
-Route::get('/{page?}', function ($data = '') {
-    $view = $data != '' ? $data : 'website';
-    return view('website.' . $view);
-});
+// Route::get('connect_start', 'SupportController@contact_us');
+
 //
 
 Route::get('/morepress/{any}', function ($data) {
@@ -95,6 +93,18 @@ Route::get('/morepress/{any}', function ($data) {
 
 Route::any('/rate/{any}', [SupportController::class, 'rate'])->middleware('base64.check')->name('rate');
 Route::get('/short/{any}', [SupportController::class, 'short']);
+Route::get('/connect_start', [SupportController::class, 'connect_start'])->name('connect_start');
+Route::post('/getClient', [SupportController::class, 'getClient'])->name('getClient');
+Route::post('/verifySchoolCode', [SupportController::class, 'verifySchoolCode'])->name('verifySchoolCode');
+Route::post('/processRequest', [SupportController::class, 'processRequest'])->name('processRequest');
+
+
+
+
+
+
+
+
 
 Route::get('/readmore/{any}', function ($data) {
     return view('website.readmore');
@@ -111,3 +121,8 @@ Route::post('add_new_school', 'SupportController@add_new_school');
 Route::post('demo-request', 'SupportController@demo_request');
 Route::post('join_now_request', 'SupportController@join_now_request');
 Route::post('register', 'SupportController@register');
+
+Route::get('/{page?}', function ($data = '') {
+    $view = $data != '' ? $data : 'website';
+    return view('website.' . $view);
+});

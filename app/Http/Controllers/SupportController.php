@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use DB;
+use Illuminate\Support\Facades\DB;
 use App\Model\Link;
 use App\Rules\ReCaptcha;
 use Illuminate\Http\Request;
@@ -16,6 +16,8 @@ use App\Notifications\ContactUsConfirmation;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Contracts\Encryption\DecryptException;
 
+use function PHPSTORM_META\type;
+
 class SupportController extends Controller
 {
 
@@ -23,7 +25,9 @@ class SupportController extends Controller
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
+     * 
      */
+    public $data = [];
     public function index()
     {
         return view('help.homepage.home');
@@ -89,7 +93,6 @@ class SupportController extends Controller
         if (!$response->successful() && $result->success != true) {
 
             return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
-            
         }
 
         if ($validator->passes()) {
@@ -307,7 +310,6 @@ class SupportController extends Controller
         if (!$response->successful() && $result->success != true) {
 
             return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
-            
         }
 
         $school_ids = request('school_id');
@@ -322,8 +324,8 @@ class SupportController extends Controller
             preg_replace('/[^a-z]/', null, strtolower($school->name));
 
 
-            if (request('country_id') == 1) {
-                if (empty(DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first())) {
+        if (request('country_id') == 1) {
+            if (empty(DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first())) {
                 $website_request = [
                     'school_id' => $school_ids[0],
                     'school_name' => $school->name,
@@ -359,65 +361,64 @@ class SupportController extends Controller
                 //     return redirect('error');
                 // }
                 // $client = DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower($school->name)))->first();
-                
-            $modules = DB::table('admin.client_modules')->get();
-            foreach ($modules as $module) {
-                $val = request($module->name);
-                $array = explode(',', $val);
-                if (isset($array[0], $array[1])) {
-                    $module_id = $array[1];
-                    $package_id = $array[0];
 
-                    $client_plan = [
-                        'client_id' => $clientID,
-                        'package_id' => $package_id,
-                        'module_id' => $module_id,
-                    ];
+                $modules = DB::table('admin.client_modules')->get();
+                foreach ($modules as $module) {
+                    $val = request($module->name);
+                    $array = explode(',', $val);
+                    if (isset($array[0], $array[1])) {
+                        $module_id = $array[1];
+                        $package_id = $array[0];
+
+                        $client_plan = [
+                            'client_id' => $clientID,
+                            'package_id' => $package_id,
+                            'module_id' => $module_id,
+                        ];
+                    }
+                    DB::table('admin.client_plans')->insert($client_plan);
                 }
-                DB::table('admin.client_plans')->insert($client_plan);
-            }
 
-            // foreach (request('school_id') as $school_id) {
-            //     DB::table('admin.client_schools')->insert([
-            //         'client_id' => $client->id,
-            //         'school_id' => $school_id
-            //     ]);
-            // }
+                // foreach (request('school_id') as $school_id) {
+                //     DB::table('admin.client_schools')->insert([
+                //         'client_id' => $client->id,
+                //         'school_id' => $school_id
+                //     ]);
+                // }
 
-            $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . $email[0] . chr(10) . 'Title: ' . request('title') . chr(10);
-            $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school->name) . ' ' . strtoupper($school->type)  . ', Address: ' . strtoupper($school->ward) . ', ' . strtoupper($school->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
-            DB::table('shulesoft.sms')->insert([
-                'body' => $full_message,
-                'phone_number' => '+255714825469',
-                'type' => 0,
-                'user_id' => 1,
-                'sent_from' => 'phone-sms',
-                'status' => 0,
-                'schema_name' => 'public',
-                'priority' => 1
-            ]);
+                $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . $email[0] . chr(10) . 'Title: ' . request('title') . chr(10);
+                $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school->name) . ' ' . strtoupper($school->type)  . ', Address: ' . strtoupper($school->ward) . ', ' . strtoupper($school->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
+                DB::table('shulesoft.sms')->insert([
+                    'body' => $full_message,
+                    'phone_number' => '+255714825469',
+                    'type' => 0,
+                    'user_id' => 1,
+                    'sent_from' => 'phone-sms',
+                    'status' => 0,
+                    'schema_name' => 'public',
+                    'priority' => 1
+                ]);
 
-            $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
-            . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
-            DB::table('shulesoft.sms')->insert([
-                'body' => $customer_message,
-                'phone_number' => request('phone'),
-                'type' => 0,
-                'user_id' => 1,
-                'sent_from' => 'phone-sms',
-                'status' => 0,
-                'schema_name' => 'public',
-                'priority' => 1
-            ]);
+                $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+                    . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
+                DB::table('shulesoft.sms')->insert([
+                    'body' => $customer_message,
+                    'phone_number' => request('phone'),
+                    'type' => 0,
+                    'user_id' => 1,
+                    'sent_from' => 'phone-sms',
+                    'status' => 0,
+                    'schema_name' => 'public',
+                    'priority' => 1
+                ]);
 
                 return redirect('success');
-            }else {
+            } else {
                 return redirect('error');
             }
+        } else {
 
-            } else {
-
-                if (empty(DB::table('clients')->where('name', $foreign_school[0])->first())) {
+            if (empty(DB::table('clients')->where('name', $foreign_school[0])->first())) {
 
                 $foreign_country = [
                     'school_name' => $foreign_school[0],
@@ -461,7 +462,7 @@ class SupportController extends Controller
                     if (isset($array[0], $array[1])) {
                         $module_id = $array[1];
                         $package_id = $array[0];
-    
+
                         $client_plan = [
                             'client_id' => $clientID,
                             'package_id' => $package_id,
@@ -472,10 +473,10 @@ class SupportController extends Controller
                 }
 
                 return redirect('success');
-            }else {
+            } else {
                 return redirect('error');
             }
-            }
+        }
     }
 
     public function download_brochure()
@@ -512,7 +513,6 @@ class SupportController extends Controller
         if (!$response->successful() && $result->success != true) {
 
             return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
-            
         }
 
         $ward = request('location');
@@ -522,19 +522,19 @@ class SupportController extends Controller
         //   dd($location);
         if (empty(DB::table('clients')->where(DB::raw('lower(name)'), trim(strtolower(request('school_name'))))->first())) {
 
-        $school = DB::table('admin.schools')->insertGetId([
-            'region' => $location->district->region->name,
-            'district' => $location->district->name,
-            'ward' => $location->name,
-            'ward_id' => $location->id,
-            'name' => strtoupper(request('school_name')),
-            'ownership' => request('ownership'),
-            'type' => $type[0],
-            'registered' => request('registration_number'),
-            'status' => 0
-        ]);
+            $school = DB::table('admin.schools')->insertGetId([
+                'region' => $location->district->region->name,
+                'district' => $location->district->name,
+                'ward' => $location->name,
+                'ward_id' => $location->id,
+                'name' => strtoupper(request('school_name')),
+                'ownership' => request('ownership'),
+                'type' => $type[0],
+                'registered' => request('registration_number'),
+                'status' => 0
+            ]);
 
-        $school_details = \App\Model\School::where('id', $school)->first();
+            $school_details = \App\Model\School::where('id', $school)->first();
 
             $website_request = [
                 'school_id' => $school_details->id,
@@ -549,71 +549,71 @@ class SupportController extends Controller
 
             $clientID = DB::table('admin.website_join_shulesoft')->insert($website_request);
 
-        // $client_id = DB::table('admin.clients')->insertGetId([
-        //     'name' => strtoupper($school_details->name),
-        //     'phone' => request('phone'),
-        //     'status' => 3,
-        //     'region_id' => 2,
-        //     'code' => $code,
-        //     'email_verified' => 0,
-        //     'phone_verified' => 0,
-        //     'username' => request('username'),
-        //     'note' => request('note'),
-        //     'estimated_students' => request('estimated_students'),
-        //     'account_name' => json_encode(request('bank_accounts')),
-        //     'registration_number' => request('registration_number'),
-        //     'internet_banking' => request('internet_banking'),
+            // $client_id = DB::table('admin.clients')->insertGetId([
+            //     'name' => strtoupper($school_details->name),
+            //     'phone' => request('phone'),
+            //     'status' => 3,
+            //     'region_id' => 2,
+            //     'code' => $code,
+            //     'email_verified' => 0,
+            //     'phone_verified' => 0,
+            //     'username' => request('username'),
+            //     'note' => request('note'),
+            //     'estimated_students' => request('estimated_students'),
+            //     'account_name' => json_encode(request('bank_accounts')),
+            //     'registration_number' => request('registration_number'),
+            //     'internet_banking' => request('internet_banking'),
 
-        // ]);
+            // ]);
 
-        // $client = DB::table('clients')->where('id', $client_id)->first();
-        $modules = DB::table('admin.client_modules')->get();
-        foreach ($modules as $module) {
-            $val = request($module->name);
-            $array = explode(',', $val);
-            if (isset($array[0], $array[1])) {
-                $module_id = $array[1];
-                $package_id = $array[0];
+            // $client = DB::table('clients')->where('id', $client_id)->first();
+            $modules = DB::table('admin.client_modules')->get();
+            foreach ($modules as $module) {
+                $val = request($module->name);
+                $array = explode(',', $val);
+                if (isset($array[0], $array[1])) {
+                    $module_id = $array[1];
+                    $package_id = $array[0];
 
-                $client_plan = [
-                    'client_id' => $clientID,
-                    'package_id' => $package_id,
-                    'module_id' => $module_id,
-                ];
+                    $client_plan = [
+                        'client_id' => $clientID,
+                        'package_id' => $package_id,
+                        'module_id' => $module_id,
+                    ];
+                }
+                DB::table('admin.client_plans')->insert($client_plan);
             }
-            DB::table('admin.client_plans')->insert($client_plan);
+
+            $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . request('email') . chr(10) . 'Title: ' . request('title') . chr(10);
+            $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school_details->name) . ' ' . strtoupper($school_details->type)  . ', Address: ' . strtoupper($school_details->ward) . ', ' . strtoupper($school_details->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
+            DB::table('shulesoft.sms')->insert([
+                'body' => $full_message,
+                'phone_number' => '+255714825469',
+                'type' => 0,
+                'user_id' => 1,
+                'sent_from' => 'phone-sms',
+                'status' => 0,
+                'schema_name' => 'public',
+                'priority' => 1
+            ]);
+
+            $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
+                . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
+            DB::table('shulesoft.sms')->insert([
+                'body' => $customer_message,
+                'phone_number' => request('phone'),
+                'type' => 0,
+                'user_id' => 1,
+                'sent_from' => 'phone-sms',
+                'status' => 0,
+                'schema_name' => 'public',
+                'priority' => 1
+            ]);
+
+            return redirect('success');
+        } else {
+            return redirect('error');
         }
-
-        $message = 'Contact Person Details' . chr(10) . 'Full Name: ' . request('name') . chr(10) . 'Phone: ' . request('phone') . chr(10) . 'Email: ' . request('email') . chr(10) . 'Title: ' . request('title') . chr(10);
-        $full_message = 'Hello, there is a new customer on board request from the ShuleSoft website. School Name: ' . strtoupper($school_details->name) . ' ' . strtoupper($school_details->type)  . ', Address: ' . strtoupper($school_details->ward) . ', ' . strtoupper($school_details->region) .  '. Please call or confirm with this client.' . chr(10) . $message;
-        DB::table('shulesoft.sms')->insert([
-            'body' => $full_message,
-            'phone_number' => '+255714825469',
-            'type' => 0,
-            'user_id' => 1,
-            'sent_from' => 'phone-sms',
-            'status' => 0,
-            'schema_name' => 'public',
-            'priority' => 1
-        ]);
-
-        $customer_message = 'Hello ' . ucwords(strtolower(request('name'))) . '. '
-        . 'We have received your request and we will call you soon to arrange a day/time to show you in fully how ShuleSoft works and steps on how to join and use it in your school. Kindly prepare your computer with a reliable internet connection during online presentation. If your inquiry is urgent, please call this number, Otherwise, we will call you as soon as possible. Karibu';
-        DB::table('shulesoft.sms')->insert([
-            'body' => $customer_message,
-            'phone_number' => request('phone'),
-            'type' => 0,
-            'user_id' => 1,
-            'sent_from' => 'phone-sms',
-            'status' => 0,
-            'schema_name' => 'public',
-            'priority' => 1
-        ]);
-
-        return redirect('success');
-    } else {
-        return redirect('error');
-    }
     }
 
     public function register()
@@ -651,7 +651,6 @@ class SupportController extends Controller
         if (!$response->successful() && $result->success != true) {
 
             return redirect()->back()->with('status', 'Please Complete the Recaptcha Again to proceed');
-            
         }
 
         if ($validator->passes()) {
@@ -694,44 +693,43 @@ class SupportController extends Controller
                 'comment' => 'string',
                 'rating_input' => 'required|integer|between:1,5'
             ];
-        
+
             $validator = Validator::make($request->all(), $rules);
-        
+
             if ($validator->fails()) {
-                return redirect()->back()->with('error', 'It looks like your review is missing some details. Please try again.');           
+                return redirect()->back()->with('error', 'It looks like your review is missing some details. Please try again.');
             }
-                $encrypted = base64_decode(request()->segment(2));
-                $decrypted = $this->decrypting($encrypted);
-                if ($decrypted) {
-                    $object = json_decode($decrypted); 
-                    $data = [
-                        'comment' => $request->comment,
-                        'user_table' => $object->user_table,
-                        'user_id' => $object->user_id,
-                        'usertype' => $object->user_type,
-                        'rate' => $request->rating_input,
-                        'status' => 1,
-                        'schema_name' => $object->schema_name,
-                        'task_id' => $object->task_id,
-                        'customer_phone' => $object->phone,
-                        'customer_id' => $object->customer_id
-                    ];
-                    $rate = DB::table('admin.rating')->where('customer_id',$data['customer_id'])->first();
-                    if ($rate) {
-                        if ($object->customer_id == $rate->customer_id) {
-                            return redirect()->back()->with('info', 'Thank you for taking the time to provide your feedback. We have already received your rating for this task.');           
-                        }
+            $encrypted = base64_decode(request()->segment(2));
+            $decrypted = $this->decrypting($encrypted);
+            if ($decrypted) {
+                $object = json_decode($decrypted);
+                $data = [
+                    'comment' => $request->comment,
+                    'user_table' => $object->user_table,
+                    'user_id' => $object->user_id,
+                    'usertype' => $object->user_type,
+                    'rate' => $request->rating_input,
+                    'status' => 1,
+                    'schema_name' => $object->schema_name,
+                    'task_id' => $object->task_id,
+                    'customer_phone' => $object->phone,
+                    'customer_id' => $object->customer_id
+                ];
+                $rate = DB::table('admin.rating')->where('customer_id', $data['customer_id'])->first();
+                if ($rate) {
+                    if ($object->customer_id == $rate->customer_id) {
+                        return redirect()->back()->with('info', 'Thank you for taking the time to provide your feedback. We have already received your rating for this task.');
                     }
-                    $rating = DB::table('admin.rating')->insert($data);
-                    if ($rating) {
-                        return view('website.confirm');           
-                    } else {
-                        return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');           
-                    }
-                 } else {
-                    return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');           
                 }
-                
+                $rating = DB::table('admin.rating')->insert($data);
+                if ($rating) {
+                    return view('website.confirm');
+                } else {
+                    return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');
+                }
+            } else {
+                return redirect()->back()->with('error', 'Oh snap! Something went wrong. Please try again');
+            }
         } else {
             return view('website.rate-review');
         }
@@ -745,8 +743,8 @@ class SupportController extends Controller
         $salt_len = 16;
         $salt = substr($decodedData, $iv_len, $salt_len);
         $tag_len = 16;
-        $ciphertext = substr($decodedData, $iv_len + $salt_len, -16); 
-        $tag = substr($decodedData, -$tag_len); 
+        $ciphertext = substr($decodedData, $iv_len + $salt_len, -16);
+        $tag = substr($decodedData, -$tag_len);
         $key = hash_pbkdf2('sha256', 'WXCdzJWEJNse', $salt, 65536, 32, true);
 
         $decrypted = openssl_decrypt(
@@ -760,7 +758,8 @@ class SupportController extends Controller
         return $decrypted;
     }
 
-    public function short() {
+    public function short()
+    {
         $short_url = request()->segment(2);
         $original_url = Link::getOriginalUrl($short_url);
 
@@ -770,5 +769,34 @@ class SupportController extends Controller
 
         return redirect($original_url);
     }
-
+    public function connect_start()
+    {
+        $this->data['schools'] = DB::table('admin.clients')
+            ->whereIn('status', [1, 2])
+            ->where('type', 2)
+            ->select('*')
+            ->get();
+        return view('website.connect_start', $this->data);
+    }
+    public function getClient()
+    {
+        $id = request('school_id');
+        $clients = DB::table('admin.clients')->where('id', $id)->first();
+        return response()->json($clients);
+    }
+    public function verifySchoolCode()
+    {
+        $username = request('username');
+        $code = request('code');
+        $school = DB::table('shulesoft.setting')->where('schema_name', $username)->where('institution_code', $code)->first();
+        if (empty($school)) {
+            return response()->json(['status' => 'error', 'message' => 'Invalid Code']);
+        } else {
+            return response()->json(['status' => 'success', 'message' => 'Code Verified']);
+        }
+    }
+    public function processRequest()
+    {
+        dd(request()->all());
+    }
 }
