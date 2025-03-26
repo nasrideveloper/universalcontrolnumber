@@ -155,15 +155,18 @@
                     dataType: 'json',
                     success: function(response) {
                         if (response.status == 'success') {
-                            verifyButton.closest('tr').find('.code_status').removeClass('badge badge-warning').removeClass('badge badge-danger')
+                            verifyButton.closest('tr').find('.code_status').removeClass(
+                                    'badge badge-warning').removeClass('badge badge-danger')
                                 .addClass('badge badge-success').text(response.message);
                         } else {
-                            verifyButton.closest('tr').find('.code_status').removeClass('badge-success').removeClass('badge badge-warning')
+                            verifyButton.closest('tr').find('.code_status').removeClass('badge-success')
+                                .removeClass('badge badge-warning')
                                 .addClass('badge badge-danger').text(response.message);
                         }
                     },
                     error: function(error) {
-                        verifyButton.closest('tr').find('.code_status').removeClass('badge-success').removeClass('badge badge-warning')
+                        verifyButton.closest('tr').find('.code_status').removeClass('badge-success')
+                            .removeClass('badge badge-warning')
                             .addClass('badge badge-danger').text('Error');
                     },
                     complete: function() {
@@ -180,7 +183,7 @@
                 var address = $('input[name=address]').val();
                 var country = $('input[name=country]').val();
                 var region = $('input[name=region]').val();
-                
+
                 // Check if all schools are verified
                 var allVerified = true;
                 $('#schoolTable tbody tr').each(function() {
@@ -209,7 +212,7 @@
                     };
                     schools.push(school);
                 });
-                
+
                 $.ajax({
                     url: "{{ url('processRequest') }}",
                     type: 'POST',
@@ -230,9 +233,15 @@
                                 title: 'Success!',
                                 text: response.message,
                             }).then((result) => {
-                                if (result.isConfirmed) {
-                                    window.location.href = "{{ url('group_connect') }}";
-                                }
+
+                                window.location.href = "{{ url('group_connect') }}";
+
+                            });
+                        } else if (response.status == 'error') {
+                            Swal.fire({
+                                icon: 'error',
+                                title: 'Oops...',
+                                text: response.message,
                             });
                         } else {
                             Swal.fire({

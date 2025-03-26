@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Validator;
 use App\Notifications\ContactUsConfirmation;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Contracts\Encryption\DecryptException;
+use Illuminate\Support\Facades\Hash;
 
 use function PHPSTORM_META\type;
 
@@ -775,6 +776,7 @@ class SupportController extends Controller
             ->whereIn('status', [1, 2])
             ->where('type', 2)
             ->select('*')
+            ->orderBy('name', 'asc')
             ->get();
         return view('website.connect_start', $this->data);
     }
@@ -797,6 +799,115 @@ class SupportController extends Controller
     }
     public function processRequest()
     {
-        dd(request()->all());
+        try {
+            $rules = [
+                'name' => 'required',
+                'phone' => 'required',
+                'email' => 'required|email:rfc,strict,dns,spoof,filter,filter_unicode',
+                'address' => 'required',
+                'schools' => 'required|array|min:2',
+            ];
+
+
+            $validator = Validator::make(request()->all(), $rules);
+
+            if ($validator->fails()) {
+                return response()->json(['status' => 'error', 'message' => implode(",", $validator->errors()->all())]);
+            }
+            $username = strtolower(str_replace(' ', '', preg_replace('/[^a-zA-Z0-9_]/', '', request('name'))));
+            $data = [
+                "name" => request('name'),
+                "email" => request('email'),
+                "phone" => request('phone'),
+                "address" => request('address'),
+                "country_id" => request('country_id'),
+                "region_id" => request('region_id'),
+                "username" => $username,
+            ];
+
+            $schools = request('schools');
+
+            //validate school codes
+            if (!empty($schools) && count($schools) > 1) {
+                $unique_schools = array_unique(array_column($schools, 'username'));
+                if (count($unique_schools) !== count($schools)) {
+                    return response()->json(['status' => 'error', 'message' => 'Duplicate schools selected. Please select unique schools.']);
+                }
+                foreach ($schools as $school) {
+                    $isvalidSchool = DB::table('shulesoft.setting')->where('schema_name', $school['username'])->where('institution_code', $school['code'])->first();
+                    if (empty($isvalidSchool)) {
+                        return response()->json(['status' => 'error', 'message' => 'Invalid Code for ' . $school['username']]);
+                    }
+                }
+            } else {
+                return response()->json(['status' => 'error', 'message' => 'Please select at least two schools']);
+            }
+
+            DB::beginTransaction();
+            try {
+                // create organization
+                $school_data = [];
+                $organization_id = DB::table('admin.connect_organisations')->insertGetId($data);
+                foreach ($schools as $school) {
+                    $school_data[] = [
+                        'connect_organization_id' => $organization_id,
+                        'client_id' => $school['school_id'],
+                        'status' => 1,
+                        'created_at' => DB::raw('CURRENT_TIMESTAMP'),
+                    ];
+                }
+                DB::table('admin.connect_clients')->insert($school_data);
+                //create setting
+                DB::table('shulesoft.setting')->insert([
+                    "sname" => request('name'),
+                    "name" => request('name'),
+                    "phone" => request('phone'),
+                    "address" => request('address'),
+                    "email" => request('email'),
+                    "currency_code" => 'TZS',
+                    "currency_symbol" => ' TZS',
+                    "username" => $username,
+                    "password" => Hash::make($username),
+                    "usertype" => 'Admin',
+                    "schema_name" => $username,
+                ]);
+                DB::table('admin.connect_users')->insert([
+                    "name" => request('name'),
+                    "dob" => date('Y-m-d'),
+                    "sex" => ' Male',
+                    "jod" => date('Y-m-d'),
+                    "username" =>$username,
+                    "password" =>Hash::make($username),
+                    "usertype" => 'Admin',
+                    "role_id"=>1,
+                    "created_at" => now(),
+                    "schema_name" => $username,
+                    "table" => 'connect_users',
+                ]);
+                //create email
+                DB::table('public.email')->insert([
+                    'body' => 'Hello ' . request('name') . ',<br><br>' .
+                        'Your request to connect your schools has been received and is being processed. ' .
+                        'Here are your login details:<br><br>' .
+                        'Username: ' . $username . '<br>' .
+                        'Password: ' . $username. '<br><br>' .
+                        'Use these credentials to access the system  and remember to change them after login.<br><br>' .
+                        'Thank you,<br>ShuleSoft Team',
+                    'subject' => 'ShuleSoft Connect Request Received',
+                    'created_at'=>now(),
+                    'email' => request('email'),
+                    'table' => 'connect_organisations',
+                    'user_id' => 1,
+                    'status' => 0,
+                ]);
+                DB::commit();
+                return response()->json(['status' => 'success', 'message' => 'Request Submitted Successfully. Please open your email to get your login details.']);
+            } catch (\Exception $e) {
+                DB::rollBack();
+                return response()->json(['status' => 'error', 'message' => 'Error occurred while processing your request. Please try again later.'.$e->getMessage()]);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Error occured. Please contact shulesoft']);
+        }
     }
 }
