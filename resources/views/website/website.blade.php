@@ -390,7 +390,7 @@ And the beauty of it is that each individual module functions as a complete syst
    
         <section class="slice  overflow-hidden text-center" id="our-clients">
             <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"></a>
-            <div class="mb-md  text-center">
+            {{-- <div class="mb-md  text-center">
                 <!--You minus to give you a correct answer of more than-->
                 <h3 class="h3">More than
                    <b> {{$total_schools+1}}</b>
@@ -426,7 +426,7 @@ And the beauty of it is that each individual module functions as a complete syst
             <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a>
                 </div>
 
-            </div>
+            </div> --}}
 
     <?php
     /*
