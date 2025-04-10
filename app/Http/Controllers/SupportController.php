@@ -888,12 +888,14 @@ class SupportController extends Controller
                 //create email
                 DB::table('public.email')->insert([
                     'body' => 'Hello ' . request('name') . ',<br><br>' .
-                        'Your request to connect your schools has been received and is being processed. ' .
-                        'Here are your login details:<br><br>' .
+                        'Your request to connect your schools has been received and is currently being processed. Below are your login credentials:<br><br>' .
                         'Username: ' . $username . '<br>' .
                         'Password: ' . $username . '<br><br>' .
-                        'Use these credentials to access the system  and remember to change them after login.<br><br>' .
-                        'Thank you,<br>ShuleSoft Team',
+                        'You can access the system using the following link:' .
+                        '👉 https://' . $username . '.shulesoft.group<br><br>' .
+                        'Please remember to change your password after logging in for the first time.<br><br>' .
+                        'Thank you,<br>' .
+                        'ShuleSoft Team',
                     'subject' => 'ShuleSoft Connect Request Received',
                     'created_at' => now(),
                     'email' => request('email'),
