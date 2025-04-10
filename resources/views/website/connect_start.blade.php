@@ -39,19 +39,20 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label for="country">Country</label>
-                                        <select class="form-control" id="country" name="country">
-                                            <option>Tanzania</option>
-                                            <option>Uganda</option>
-                                            <option>Kenya</option>
+                                        <select class="form-control select2" id="country" name="country"
+                                            style="width:100% ">
+                                            <option>select country</option>
+                                            @forelse ($countries as $country)
+                                                <option value="{{ $country->id }}">{{ $country->country }}</option>
+                                            @empty
+                                            @endforelse
                                             <!-- Add more countries as needed -->
                                         </select>
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label for="region">Region</label>
-                                        <select class="form-control" id="region" name="region">
-                                            <option>Dar es Salaam</option>
-                                            <option>Arusha</option>
-                                            <option>Kilimanjaro</option>
+                                        <select class="form-control select2" id="region" name="region"
+                                            style="width:100% ">
                                             <!-- Add more regions as needed -->
                                         </select>
                                     </div>
@@ -59,7 +60,7 @@
                                 <div class="form-row">
                                     <div class="form-group col-md-6">
                                         <label for="address">Select School</label>
-                                        <select class="form-control select2" id="selectSchool">
+                                        <select class="form-control select2" id="selectSchool" style="width:100% ">
                                             <option>Select School</option>
                                             @forelse ($schools as $school)
                                                 <option value="{{ $school->id }}">{{ $school->name }}</option>
@@ -98,8 +99,12 @@
             </div>
         </section>
         <script>
+            document.getElementById('name').addEventListener('input', function(e) {
+                var sanitizedValue = e.target.value.replace(/[^a-zA-Z0-9\s]/g, '');
+                e.target.value = sanitizedValue;
+            });
             $(document).ready(function() {
-                $('.select2').select2();
+                $('.select2').select2({});
 
                 $('#selectSchool').on('change', function() {
                     var query = $(this).val();
@@ -257,6 +262,21 @@
                             title: 'Oops...',
                             text: 'An error occurred. Please try again later.',
                         });
+                    }
+                });
+            });
+            $('#country').change(function() {
+                var val = $(this).val();
+
+                $.ajax({
+                    method: 'post',
+                    url: "{{ url('getRegions') }}",
+                    data: {
+                        country_id: val
+                    },
+                    dataType: 'html',
+                    success: function(data) {
+                        $('#region').html(data);
                     }
                 });
             });

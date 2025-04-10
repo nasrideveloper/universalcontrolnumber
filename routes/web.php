@@ -97,6 +97,7 @@ Route::get('/connect_start', [SupportController::class, 'connect_start'])->name(
 Route::post('/getClient', [SupportController::class, 'getClient'])->name('getClient');
 Route::post('/verifySchoolCode', [SupportController::class, 'verifySchoolCode'])->name('verifySchoolCode');
 Route::post('/processRequest', [SupportController::class, 'processRequest'])->name('processRequest');
+Route::post('/getRegions', [SupportController::class, 'getRegions'])->name('getRegions');
 
 
 

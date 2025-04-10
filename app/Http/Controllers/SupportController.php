@@ -321,8 +321,8 @@ class SupportController extends Controller
         $code = rand(343, 32323);
         $school = \App\Model\School::where('id', $school_ids[0])->first();
         $username = strlen(request('username')) > 3 ?
-            preg_replace('/[^a-z]/', null, strtolower(request('username'))) :
-            preg_replace('/[^a-z]/', null, strtolower($school->name));
+            preg_replace('/[^a-z]/', '', strtolower(request('username'))) :
+            preg_replace('/[^a-z]/', '', strtolower($school->name));
 
 
         if (request('country_id') == 1) {
@@ -778,6 +778,7 @@ class SupportController extends Controller
             ->select('*')
             ->orderBy('name', 'asc')
             ->get();
+        $this->data['countries'] = DB::table('constant.refer_countries')->orderBy('country', 'asc')->get();
         return view('website.connect_start', $this->data);
     }
     public function getClient()
@@ -876,10 +877,10 @@ class SupportController extends Controller
                     "dob" => date('Y-m-d'),
                     "sex" => ' Male',
                     "jod" => date('Y-m-d'),
-                    "username" =>$username,
-                    "password" =>Hash::make($username),
+                    "username" => $username,
+                    "password" => Hash::make($username),
                     "usertype" => 'Admin',
-                    "role_id"=>1,
+                    "role_id" => 1,
                     "created_at" => now(),
                     "schema_name" => $username,
                     "table" => 'connect_users',
@@ -890,11 +891,11 @@ class SupportController extends Controller
                         'Your request to connect your schools has been received and is being processed. ' .
                         'Here are your login details:<br><br>' .
                         'Username: ' . $username . '<br>' .
-                        'Password: ' . $username. '<br><br>' .
+                        'Password: ' . $username . '<br><br>' .
                         'Use these credentials to access the system  and remember to change them after login.<br><br>' .
                         'Thank you,<br>ShuleSoft Team',
                     'subject' => 'ShuleSoft Connect Request Received',
-                    'created_at'=>now(),
+                    'created_at' => now(),
                     'email' => request('email'),
                     'table' => 'connect_organisations',
                     'user_id' => 1,
@@ -904,10 +905,22 @@ class SupportController extends Controller
                 return response()->json(['status' => 'success', 'message' => 'Request Submitted Successfully. Please open your email to get your login details.']);
             } catch (\Exception $e) {
                 DB::rollBack();
-                return response()->json(['status' => 'error', 'message' => 'Error occurred while processing your request. Please try again later.'.$e->getMessage()]);
+                return response()->json(['status' => 'error', 'message' => 'Error occurred while processing your request. Please try again later.' . $e->getMessage()]);
             }
         } catch (\Exception $e) {
             return response()->json(['status' => 'error', 'message' => 'Error occured. Please contact shulesoft']);
         }
+    }
+    public function getRegions()
+    {
+        $country_id = request('country_id');
+        $regions = DB::table('constant.refer_regions')->where('country_id', $country_id)->orderBy('name', 'asc')->get();
+        $select = '<option> select region ..</option>';
+        if (!$regions->isEmpty()) {
+            foreach ($regions as $region) {
+                $select .= '<option value="' . $region->id . '"> ' . $region->name . '</option>';
+            }
+        }
+        echo $select;
     }
 }
