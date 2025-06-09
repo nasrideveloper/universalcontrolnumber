@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\DB;
 use App\Model\Link;
+use App\Model\Parentrequest;
 use App\Rules\ReCaptcha;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
@@ -128,7 +129,7 @@ class SupportController extends Controller
                 'body' => 'Hello ' . ucwords(strtolower(request('name'))) . '. <br/>'
                     . 'We have received your message and would like to thank you for writing to us. If your inquiry is urgent, please use the telephone number listed below to talk to one of our staff members. Otherwise, we will reply by email as soon as possible. <br/> Talk to you soon.'
                     . '<br/>'
-                    . 'ShuleSoft Team',
+                    . 'ShuleSoft Team.',
                 'subject' => 'ShuleSoft Contact Us Request',
                 'email' => request('email'),
                 'table' => 'setting',
@@ -895,7 +896,7 @@ class SupportController extends Controller
                         '👉 https://' . $username . '.shulesoft.group<br><br>' .
                         'Please remember to change your password after logging in for the first time.<br><br>' .
                         'Thank you,<br>' .
-                        'ShuleSoft Team',
+                        'ShuleSoft Team.',
                     'subject' => 'ShuleSoft Connect Request Received',
                     'created_at' => now(),
                     'email' => request('email'),
@@ -924,5 +925,260 @@ class SupportController extends Controller
             }
         }
         echo $select;
+    }
+    public function school_request()
+    {
+        $encrypted = base64_decode(request()->segment(2));
+        $decrypted = $this->decrypting($encrypted);
+        if (!$decrypted) {
+            return redirect('/')->with('error', 'Invalid URL/link. Please make sure to use the valid link that was sent to your phone.');
+        }
+        $this->data['phone'] = json_decode($decrypted)->phone;
+        $this->data['schools'] = [];
+        return view('website.school_request', $this->data);
+    }
+    public function processParentRequest(Request $request)
+    {
+        $rules = [
+            'parent_name' => 'required|string|max:255',
+            'phone' => 'required|string|max:15',
+            'request_phone' => 'required|string|max:15',
+            'alternative_phone' => 'nullable|string|max:15|different:phone',
+            'student_name' => 'required|string|max:255',
+            'student_class' => 'required|string|max:50',
+            'relation' => 'required|in:Father,Mother,Sister,Brother,Aunt,Uncle,Guardian,Others',
+            'comments' => 'nullable|string|max:500'
+        ];
+        $validator = Validator::make($request->all(), $rules);
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput()
+                ->with('error', $validator->errors()->first());
+        }
+        if ($request->selected_school && !is_null($request->selected_school) && !is_int($request->selected_school)) {
+            // get school data from 
+            $client = DB::table('admin.clients')->where('id', $request->selected_school)->first();
+            if (!empty($client)) {
+                //get setting data
+                $school = DB::table('shulesoft.setting')->where('schema_name', $client->username)->first();
+                if (!empty($school)) {
+                    $schoolData = [
+                        'school_name' => $school->sname,
+                        'school_phone' => $school->phone,
+                        'school_email' => $school->email,
+                        'schema_name' => $school->schema_name,
+                        'status' => 1
+                    ];
+                } else {
+                    $schoolData = [
+                        'school_name' => $client->name,
+                        'school_phone' => $client->phone,
+                        'school_email' => $client->email,
+                        'schema_name' => $client->username,
+                        'status' => 2
+                    ];
+                }
+            } else {
+                return redirect()->back()->with('error', 'We are unable to find the datails of the school you selected');
+            }
+        } else {
+            $rules = [
+                'school_name' => 'required|string|max:255',
+                'school_phone' => 'required|string|max:15',
+                'school_email' => 'nullable|email'
+            ];
+            $validator = Validator::make($request->all(), $rules);
+            if ($validator->fails()) {
+                return redirect()->back()
+                    ->withErrors($validator)
+                    ->withInput()
+                    ->with('error', $validator->errors()->first());
+            }
+            $schoolData = [
+                'school_name' => $request->school_name,
+                'school_phone' => $request->school_phone,
+                'school_email' => $request->school_email,
+                'schema_name' => '',
+                'status' => 0
+            ];
+        }
+
+        // Check if  phone already sent a request
+        $alternativePhoneExists = DB::table('admin.parent_requests')
+            ->where('phone', $request->phone)
+            ->orWhere('alternative_phone', $request->alternative_phone)
+            ->exists();
+
+        if ($request->phone !== $request->request_phone) {
+            return redirect()->back()->with('error', 'Oh snap! No request with the number you submitted .' . $request->phone);
+        }
+        if ($alternativePhoneExists) {
+            return redirect()->back()->with('error', 'Oh snap! You have already send the request. We will update for progress');
+        }
+
+        try {
+            $data = [
+                'parent_name' => $request->parent_name,
+                'email' => $request->email,
+                'phone' => $request->phone,
+                'alternative_phone' => $request->alternative_phone,
+                'student_name' => $request->student_name,
+                'student_class' => $request->student_class,
+                'relation' => $request->relation,
+                'comments' => $request->comments,
+                'created_at' => now()
+            ];
+            $data = $data + $schoolData;
+
+            Parentrequest::create($data);
+            if ($schoolData['status'] == 1) {
+                $this->sendRegisteredNotification($schoolData['schema_name'], $request);
+            } else {
+                $this->sendUnRegisteredNotification($schoolData, $request);
+            }
+            return redirect('/')->with('success', 'Thanks!! Your request submitted successfully');
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Error submitting request. Please try again later.');
+        }
+    }
+    public function sendRegisteredNotification($schema_name, $request): bool
+    {
+        try {
+            // Get school admins or all users with permission to add students/parents
+            $admins = DB::table('shulesoft.users')
+                ->select('name', 'email', 'phone', 'schema_name', 'sid', 'table')
+                ->distinct()
+                ->where(function ($query) use ($schema_name) {
+                    $query->whereIn('role_id', function ($subquery) use ($schema_name) {
+                        $subquery->select('role_id')
+                            ->from('shulesoft.role_permission')
+                            ->where('schema_name', $schema_name)
+                            ->where('permission_id', 2);
+                    })
+                        ->orWhere('usertype', 'ilike', 'admin%');
+                })
+                ->where('schema_name', $schema_name)
+                ->get();
+            if ($admins->isEmpty()) {
+                Log::error('No admins found with required permissions in schema: ' . $schema_name);
+                return false;
+            }
+
+            $email_content = [];
+            $sms_content = [];
+            foreach ($admins as $key => $admin) {
+
+                $emailSubject = 'New Parent Awaits Access - Action Required';
+
+                $emailBody = "Dear {$admin->name},\n\n"
+                    . "A parent, {$request->parent_name}, has attempted to access ShuleSoft using the phone number {$request->phone}, "
+                    . "but their details are not yet registered in your school's system.\n\n"
+                    . "Parent Details:\n"
+                    . "Student: {$request->student_name}\n"
+                    . "Class: {$request->student_class}\n"
+                    . "Alternative Contact: {$request->alternative_phone}\n\n"
+                    . "Required Action:\n"
+                    . "Please register this parent in ShuleSoft within 48 hours to ensure they can track their child's progress.\n\n"
+                    . "Register Parent Now\n\n"
+                    . "Note: Delays may lead to parent frustration and missed engagement opportunities.\n\n"
+                    . "Best regards,\n"
+                    . "ShuleSoft Team.";
+
+
+                $smsBody = "Dear {$admin->name}, Parent {$request->parent_name} "
+                    . "(Phone: {$request->phone}) tried accessing ShuleSoft but isn't registered. "
+                    . "Student: {$request->student_name}, Class {$request->student_class}. "
+                    . "Register now: https://{$schema_name}.shulesoft.africa/parents/add";
+                $email_content[] = [
+                    'body' => $emailBody,
+                    'subject' => $emailSubject,
+                    'user_id' => $admin->sid,
+                    'table' => $admin->table,
+                    'status' => 0,
+                    'email' => $admin->email
+                ];
+                $sms_content[] = [
+                    'body' => $smsBody,
+                    'phone_number' => $admin->phone,
+                    'type' => 1,
+                    'user_sid' => $admin->sid,
+                    'sent_from' => 'quick-sms',
+                    'status' => 0,
+                    'schema_name' => 'public',
+                    'priority' => 1
+                ];
+            }
+            DB::table('shulesoft.sms')->insert($sms_content);
+            DB::table('public.email')->insert($email_content);
+            return true;
+        } catch (\Exception $e) {
+            Log::error('Error sending parent request notification: ' . $e->getMessage());
+            return false;
+        }
+    }
+    public function sendUnRegisteredNotification($schoolData, $request): bool
+    {
+        try {
+            $emailSubject = 'Request FROM your Parents - Can Your School Meet Their Needs?';
+
+            $emailBody = "Dear School Admin,\n\n"
+                . "We recently received a request from a parent at {$schoolData['school_name']} seeking access to their child's academic updates via ShuleSoft. "
+                . "Unfortunately, your school is not yet onboarded.\n\n"
+                . "Parent Demand Evidence:\n"
+                . "Parent: {$request->parent_name}\n"
+                . "Student: {$request->student_name}, {$request->student_class}\n"
+                . "Contact: {$request->phone} or " . ($request->email ? " / {$request->email}" : "") . "\n"
+                . ($request->comments ? "Message: \"{$request->comments}\"\n\n" : "\n")
+                . "Why This Matters:\n"
+                . "1. Parents expect digital access to grades and teacher feedback and an easy option to pay for their school fee via ShuleSoft.\n"
+                . "2. Competitor schools using ShuleSoft report 30% higher parent satisfaction.\n"
+                . "3. Free trial available - No risk to test the platform. We can offer you a free trial to see how ShuleSoft works\n\n"
+                . "Next Steps:\n"
+                . "Schedule a Demo Now to see how ShuleSoft works and Join Reply \"YES\" to receive our onboarding guide.\n\n"
+                . "Don't ignore your customer, Act now!, we are here to assist\n\n"
+                . "ShuleSoft Team.\n"
+                . "Making Effectiveness Possible.";
+
+            $smsBody = "Dear {$schoolData['school_name']}, your customer (parent) {$request->parent_name} "
+                . "of phone ({$request->phone}) wants to access student {$request->student_name} "
+                . "of Class {$request->student_class} in ShuleSoft. Give your parents the Freedom to Experience "
+                . "their student academics via the ShuleSoft App. Join hundreds of schools using ShuleSoft! "
+                . "Click here to Register your school: https://shulesoft.africa/join-now. Or Reply YES for more info.";
+            $email = [
+                'body' => $emailBody,
+                'subject' => $emailSubject,
+                'email' => $schoolData['school_email'],
+                'table' => '',
+                'user_id' => 1,
+                'status' => 0
+            ];
+            $sms = [
+                'body' => $smsBody,
+                'phone_number' => $schoolData['school_phone'],
+                'type' => 1,
+                'sent_from' => 'quick-sms',
+                'status' => 0,
+                'schema_name' => 'public',
+                'priority' => 1
+            ];
+
+            DB::table('public.email')->insert($email);
+
+            DB::table('shulesoft.sms')->insert($sms);
+
+            return true;
+        } catch (\Exception $e) {
+            Log::error('Error sending unregistered school notification: ' . $e->getMessage());
+            return false;
+        }
+        return false;
+    }
+
+    public function searchSchool()
+    {
+        $search = request('search');
+        $clients = DB::table('admin.clients')->where('name', 'ilike', '%' . $search . '%')->orWhere('username', 'ilike', '%' . $search . '%')->get();
+        return response()->json($clients);
     }
 }

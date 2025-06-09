@@ -98,9 +98,9 @@ Route::post('/getClient', [SupportController::class, 'getClient'])->name('getCli
 Route::post('/verifySchoolCode', [SupportController::class, 'verifySchoolCode'])->name('verifySchoolCode');
 Route::post('/processRequest', [SupportController::class, 'processRequest'])->name('processRequest');
 Route::post('/getRegions', [SupportController::class, 'getRegions'])->name('getRegions');
-
-
-
+Route::get('/school_request/{token}', [SupportController::class, 'school_request'])->name('school_request');
+Route::post('/processParentRequest', [SupportController::class, 'processParentRequest'])->name('processParentRequest');
+Route::get('/searchSchool', [SupportController::class, 'searchSchool'])->name('searchSchool');
 
 
 
