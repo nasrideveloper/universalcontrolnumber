@@ -38,8 +38,6 @@
                                                         <input type="tel" class="form-control" id="phone"
                                                             name="phone" value="{{ old('phone', $phone) }}" required
                                                             @readonly(true)>
-                                                        <small class="text-muted">Your encrypted phone: <span
-                                                                id="encryptedPhone"></span></small>
                                                     </div>
                                                 </div>
                                                 <div class="col-md-6">
@@ -229,8 +227,6 @@
                     }
                 });
             });
-
-
         </script>
     </main>
 @endsection
