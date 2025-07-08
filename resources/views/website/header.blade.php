@@ -21,8 +21,7 @@
         <link rel="manifest" href="{{url('template/assets/img/backgrounds/site.webmanifest')}}">
         <link href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/2.0.1/css/toastr.css" rel="stylesheet" />
         <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-        <script src="https://code.jquery.com/jquery-3.6.0.min.js"
-        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
         <meta name="google-site-verification" content="YkIpsmk0HVeUCkTF_xiOukn1JPTikP9qFiJogJOolFw" />
 
 
