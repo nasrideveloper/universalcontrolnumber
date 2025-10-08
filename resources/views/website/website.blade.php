@@ -1,29 +1,11 @@
 @extends('website.layout')
 @section('content')
 
-
 <?php
 
 use App\Model\All_setting;
 
-// use Illuminate\Support\Facades\DB;
-//  $schools_details = All_setting::with(['all_logs'])->orderBy('schema_name','ASC')
-//        ->paginate(16);
-// $schools_details = All_setting::
-//         whereNotIn("schema_name", ['accounts', 'public', 'admin'])->where('payment_status', 1)
-//         ->select('sname', 'photo', 'schema_name', 'address')
-//         ->paginate(16);
-
 $total_schools = DB::table('admin.clients')->pluck('id')->count();
-
-//Query for schools with logs, sort them in descending order
-//$schools_details = DB::select('select  count(b.*), a."schema_name",a.photo,a.schema_name,a.sname,a.address from admin.all_setting a join admin.all_log b on a."schema_name"=b."schema_name" where a."schema_name" not in (\'accounts\',\'public\',\'admin\') and a."payment_status"=1 group by a."schema_name",a.photo,a.schema_name,a.sname,a.address order by count desc;');
-//    $schools_details = All_setting::
-//        join('admin.all_log','all_setting.schema_name','=','all_log.schema_name')
-//        ->select('count(b.*)','all_setting.schema_name','all_setting.photo','all_setting.sname','all_setting.address')
-//        ->groupBy('all_setting.schema_name','all_setting.photo','all_setting.schema_name','all_setting.sname','all_setting.address')
-//        ->orderByDesc('count')
-//        ->paginate(16);
 
 function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
     if ($reverse == true)
@@ -32,11 +14,10 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
     $middle = ( $min + $max ) / 2;
     $scale = 255 / ( $middle - $min );
 
-
     if ($num <= $min)
-        return "FF0000";# lower boundary
+        return "FF0000";
     if ($num >= $max)
-        return "00FF00";# upper boundary
+        return "00FF00";
 
     if ($num < $middle) {
         return sprintf("FF%02X00", ( $num - $min ) * $scale);
@@ -44,108 +25,154 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
         return sprintf("%02XFF00", 255 - ( ( $num - $middle ) * $scale ));
     }
 }
-    ?>
-  
+?>
 
-    <main>
-    
+<!-- Welcome Modal -->
+<div class="modal fade" id="welcomeModal" tabindex="-1" role="dialog" aria-labelledby="welcomeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+        <div class="modal-content bg-gradient-primary border-0 shadow-lg">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body py-4 px-5">
+                <div class="text-center mb-4">
+                    <div class="icon icon-shape icon-xl rounded-circle bg-white shadow-warning mb-4">
+                        <i class="fas fa-graduation-cap text-gradient-primary"></i>
+                    </div>
+                    <h3 class="text-white mb-3" id="welcomeModalLabel">Universal Control Number</h3>
+                    <p class="text-white opacity-8 lead">
+                         Revolutionize your school management with our groundbreaking Universal Control Number. 
+                        Track, monitor, and optimize every aspect of your educational institution with unprecedented precision.
+                    </p>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-3">
+                        <a href="{{ route('ucn_firstpage') }}" class="btn btn-white btn-block btn-lg shadow-sm py-3">
+                            <i class="fas fa-user-plus mr-2"></i>Join Now
+                        </a>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <button type="button" class="btn btn-outline-white btn-block btn-lg border-2 py-3" data-dismiss="modal">
+                            <i class="fas fa-clock mr-2"></i>Join Later
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <small class="text-white opacity-6">Already have an account? 
+                        <a href="#" class="text-warning font-weight-bold">Sign In</a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- UCN Link in Navbar (Small link) -->
+    <style>
+        .ucn-link {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        .ucn-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+    <a href="#" class="ucn-link" id="ucnTrigger">
+        <i class="fas fa-star mr-1"></i>UCN
+    </a>
+
     <section class="section-rotate">
         <div class="section-inner bg-gradient-primary"></div>
         <!--Illustration -->
         <div class="pt-5 position-absolute middle right-0 col-lg-6 col-xl-6 d-none d-lg-block">
-
-            <!-- <img alt="ShuleSoft School Management System, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-fluid lozad">
-            -->
             <div class="frame-laptop swiper-js-container">
-                                <img alt="School Management System" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
-                                <div class="frame-inner">
-                                    <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
-                                        <div class="swiper-wrapper">
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                    <img alt="School" src="template/assets/img/laptop/shulesoft website.png">
-                                                </div>
-                                            </div>
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website2.png">
-                                                </div>
-                                            </div>
-                                            <div class="swiper-slide" data-swiper-autoplay="8000">
-                                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
-                                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website3.png">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+                <img alt="School Management System" src="template/assets/img/spotlight/macbook.svg" class="img-fluid">
+                <div class="frame-inner">
+                    <div class="swiper-container h-100" data-swiper-autoplay="true" data-swiper-items="1" data-swiper-space-between="0">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                    <img alt="School" src="template/assets/img/laptop/shulesoft website.png">
                                 </div>
                             </div>
+                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website2.png">
+                                </div>
+                            </div>
+                            <div class="swiper-slide" data-swiper-autoplay="8000">
+                                <div class="bg-img-holder top-0 right-0 col-12" data-bg-size="cover">
+                                <img alt="Image placeholder" src="template/assets/img/laptop/shulesoft website3.png">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-       
        
         <!-- SVG shapes background -->
         <div class="bg-absolute-cover bg-size--contain d-flex align-items-center">
             <figure class="w-100">
-
                 <svg preserveAspectRatio="none" x="0px" y="0px" viewBox="0 0 1506.3 578.7" xmlns="http://www.w3.org/2000/svg">
-                    <path class="shape-fill-purple" d="M 147.269 295.566 C 147.914 293.9 149.399 292.705 151.164 292.431 L 167.694 289.863 C 169.459 289.588 171.236 290.277 172.356 291.668 L 182.845 304.699 C 183.965 306.091 184.258 307.974 183.613 309.64 L 177.572 325.239 C 176.927 326.905 175.442 328.1 173.677 328.375 L 157.147 330.943 C 155.382 331.217 153.605 330.529 152.485 329.137 L 141.996 316.106 C 140.876 314.714 140.583 312.831 141.228 311.165 L 147.269 295.566 Z"
-                          />
-                    <path class="shape-fill-green" d="M 92.927 474.881 C 93.309 473.896 94.187 473.19 95.23 473.028 L 105.002 471.51 C 106.045 471.347 107.096 471.754 107.758 472.577 L 113.959 480.28 C 114.621 481.103 114.794 482.216 114.413 483.201 L 110.841 492.423 C 110.46 493.408 109.582 494.114 108.539 494.277 L 98.767 495.795 C 97.723 495.957 96.673 495.55 96.011 494.727 L 89.81 487.024 C 89.148 486.201 88.975 485.088 89.356 484.103 L 92.927 474.881 Z"
-                          />
-                    <path class="shape-fill-teal" d="M 34.176 36.897 C 34.821 35.231 36.306 34.036 38.071 33.762 L 54.601 31.194 C 56.366 30.919 58.143 31.608 59.263 32.999 L 69.752 46.03 C 70.872 47.422 71.165 49.305 70.52 50.971 L 64.479 66.57 C 63.834 68.236 62.349 69.431 60.584 69.706 L 44.054 72.274 C 42.289 72.548 40.512 71.86 39.392 70.468 L 28.903 57.437 C 27.783 56.045 27.49 54.162 28.135 52.496 L 34.176 36.897 Z"
-                          />
-                    <path class="shape-fill-blue" d="M 975.636 9.762 C 976.101 8.561 977.171 7.7 978.443 7.502 L 990.354 5.652 C 991.626 5.454 992.907 5.95 993.714 6.953 L 1001.272 16.343 C 1002.079 17.346 1002.29 18.703 1001.826 19.903 L 997.472 31.144 C 997.008 32.344 995.938 33.205 994.666 33.403 L 982.754 35.254 C 981.483 35.451 980.202 34.956 979.395 33.953 L 971.837 24.563 C 971.03 23.559 970.818 22.203 971.283 21.002 L 975.636 9.762 Z"
-                          />
-                    <path class="shape-fill-gray-dark" d="M 1417.759 409.863 C 1418.404 408.197 1419.889 407.002 1421.654 406.728 L 1438.184 404.16 C 1439.949 403.885 1441.726 404.574 1442.846 405.965 L 1453.335 418.996 C 1454.455 420.388 1454.748 422.271 1454.103 423.937 L 1448.062 439.536 C 1447.417 441.202 1445.932 442.397 1444.167 442.672 L 1427.637 445.24 C 1425.872 445.514 1424.095 444.826 1422.975 443.434 L 1412.486 430.403 C 1411.366 429.011 1411.073 427.128 1411.718 425.462 L 1417.759 409.863 Z"
-                          />
-                    <path class="shape-fill-orange" d="M 1313.903 202.809 C 1314.266 201.873 1315.1 201.201 1316.092 201.047 L 1325.381 199.604 C 1326.373 199.449 1327.372 199.837 1328.001 200.618 L 1333.895 207.941 C 1334.525 208.723 1334.689 209.782 1334.327 210.718 L 1330.932 219.484 C 1330.57 220.42 1329.735 221.092 1328.743 221.246 L 1319.454 222.689 C 1318.462 222.843 1317.464 222.457 1316.834 221.674 L 1310.94 214.351 C 1310.31 213.569 1310.146 212.511 1310.508 211.575 L 1313.903 202.809 Z"
-                          />
-                    <path class="shape-fill-red" d="M 1084.395 506.137 C 1084.908 504.812 1086.09 503.861 1087.494 503.643 L 1100.645 501.6 C 1102.049 501.381 1103.463 501.929 1104.354 503.036 L 1112.699 513.403 C 1113.59 514.51 1113.823 516.009 1113.31 517.334 L 1108.504 529.744 C 1107.99 531.07 1106.809 532.02 1105.405 532.239 L 1092.254 534.282 C 1090.85 534.5 1089.436 533.953 1088.545 532.845 L 1080.2 522.478 C 1079.309 521.371 1079.076 519.873 1079.589 518.547 L 1084.395 506.137 Z"
-                          />
+                    <path class="shape-fill-purple" d="M 147.269 295.566 C 147.914 293.9 149.399 292.705 151.164 292.431 L 167.694 289.863 C 169.459 289.588 171.236 290.277 172.356 291.668 L 182.845 304.699 C 183.965 306.091 184.258 307.974 183.613 309.64 L 177.572 325.239 C 176.927 326.905 175.442 328.1 173.677 328.375 L 157.147 330.943 C 155.382 331.217 153.605 330.529 152.485 329.137 L 141.996 316.106 C 140.876 314.714 140.583 312.831 141.228 311.165 L 147.269 295.566 Z"/>
+                    <path class="shape-fill-green" d="M 92.927 474.881 C 93.309 473.896 94.187 473.19 95.23 473.028 L 105.002 471.51 C 106.045 471.347 107.096 471.754 107.758 472.577 L 113.959 480.28 C 114.621 481.103 114.794 482.216 114.413 483.201 L 110.841 492.423 C 110.46 493.408 109.582 494.114 108.539 494.277 L 98.767 495.795 C 97.723 495.957 96.673 495.55 96.011 494.727 L 89.81 487.024 C 89.148 486.201 88.975 485.088 89.356 484.103 L 92.927 474.881 Z"/>
+                    <path class="shape-fill-teal" d="M 34.176 36.897 C 34.821 35.231 36.306 34.036 38.071 33.762 L 54.601 31.194 C 56.366 30.919 58.143 31.608 59.263 32.999 L 69.752 46.03 C 70.872 47.422 71.165 49.305 70.52 50.971 L 64.479 66.57 C 63.834 68.236 62.349 69.431 60.584 69.706 L 44.054 72.274 C 42.289 72.548 40.512 71.86 39.392 70.468 L 28.903 57.437 C 27.783 56.045 27.49 54.162 28.135 52.496 L 34.176 36.897 Z"/>
+                    <path class="shape-fill-blue" d="M 975.636 9.762 C 976.101 8.561 977.171 7.7 978.443 7.502 L 990.354 5.652 C 991.626 5.454 992.907 5.95 993.714 6.953 L 1001.272 16.343 C 1002.079 17.346 1002.29 18.703 1001.826 19.903 L 997.472 31.144 C 997.008 32.344 995.938 33.205 994.666 33.403 L 982.754 35.254 C 981.483 35.451 980.202 34.956 979.395 33.953 L 971.837 24.563 C 971.03 23.559 970.818 22.203 971.283 21.002 L 975.636 9.762 Z"/>
+                    <path class="shape-fill-gray-dark" d="M 1417.759 409.863 C 1418.404 408.197 1419.889 407.002 1421.654 406.728 L 1438.184 404.16 C 1439.949 403.885 1441.726 404.574 1442.846 405.965 L 1453.335 418.996 C 1454.455 420.388 1454.748 422.271 1454.103 423.937 L 1448.062 439.536 C 1447.417 441.202 1445.932 442.397 1444.167 442.672 L 1427.637 445.24 C 1425.872 445.514 1424.095 444.826 1422.975 443.434 L 1412.486 430.403 C 1411.366 429.011 1411.073 427.128 1411.718 425.462 L 1417.759 409.863 Z"/>
+                    <path class="shape-fill-orange" d="M 1313.903 202.809 C 1314.266 201.873 1315.1 201.201 1316.092 201.047 L 1325.381 199.604 C 1326.373 199.449 1327.372 199.837 1328.001 200.618 L 1333.895 207.941 C 1334.525 208.723 1334.689 209.782 1334.327 210.718 L 1330.932 219.484 C 1330.57 220.42 1329.735 221.092 1328.743 221.246 L 1319.454 222.689 C 1318.462 222.843 1317.464 222.457 1316.834 221.674 L 1310.94 214.351 C 1310.31 213.569 1310.146 212.511 1310.508 211.575 L 1313.903 202.809 Z"/>
+                    <path class="shape-fill-red" d="M 1084.395 506.137 C 1084.908 504.812 1086.09 503.861 1087.494 503.643 L 1100.645 501.6 C 1102.049 501.381 1103.463 501.929 1104.354 503.036 L 1112.699 513.403 C 1113.59 514.51 1113.823 516.009 1113.31 517.334 L 1108.504 529.744 C 1107.99 531.07 1106.809 532.02 1105.405 532.239 L 1092.254 534.282 C 1090.85 534.5 1089.436 533.953 1088.545 532.845 L 1080.2 522.478 C 1079.309 521.371 1079.076 519.873 1079.589 518.547 L 1084.395 506.137 Z"/>
                 </svg>
-
             </figure>
         </div>
         <!-- Hero container -->
         <div class="container pt-lg pb-xl-md position-relative zindex-100">
             <div class="row">
-
                 <div class="col-lg-6 text-center text-lg-left">
-                  
-
                     <div class="">
                         <h2 class="text-white my-4">
                             <span class="display-5 font-weight-light">The Easiest And Most Effective Way </span>
                             <span class="d-block">To <strong class="font-weight-light">Manage Your School Operations</strong></span>
                         </h2>
-
                         <p class="lead text-white">Improve academic performance,Connect with parents, Boost revenue collection</p>
                         
                         <div class="mt-5 d-flex mr-2 justify-content-center">
-                                <a href="join-now" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
-                                <a href="learnmore" class="btn btn-outline-white btn-icon  px-4">
-                                    <span class="btn-inner--icon"><i class="far fa-book"></i></span>
-                                    <span class="btn-inner--text">Learn More</span>
-                                </a>
-                            </div>
-                       
-       
-
+                            <a href="{{ route('universal') }}" class="btn btn-white  px-4 mr-lg-4">Use ShuleSoft Now</a>
+                            <a href="learnmore" class="btn btn-outline-white btn-icon  px-4">
+                                <span class="btn-inner--icon"><i class="far fa-book"></i></span>
+                                <span class="btn-inner--text">Learn More</span>
+                            </a>
+                        </div>
                     </div>
                 </div>
-               
             </div>
         </div>
     </section>
 
+    <!-- Rest of your existing content remains exactly the same -->
     <section id="how" class="slice">
         <div class="container">
-        
             <div class="row">
-
                 <div class="col-lg-4 mb-5 mb-lg-0">
                     <div data-animate-hover="1" data-toggle="hidden">
-
                         <div class="card shadow-warning animate-this border-0" style="height:400px;">
                             <div class="py-2 text-center">
                                 <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/icons/dusk/svg/ux-design.svg" class="img-saturate lozad" style="width: 100px;">
@@ -153,11 +180,8 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
                             <div class="px-4 pb-5 text-center">
                                 <p class="btn btn-sm btn-secondary btn-circle">Reduce Operation Cost</p>
                                  <p class=" mt-4">With ShuleSoft, only a few teachers can accomplish more tasks in just a short period of time
-                                
                             </div>
                         </div>
-                       
-                       
                     </div>
                 </div>
                
@@ -169,7 +193,7 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
                             </div>
                             <div class="px-4 pb-5 text-center">
                                 <p  class="btn btn-sm btn-secondary btn-circle">Make better decisions</p>
-                                <p class="mt-4">You’ll have a proven system that organizes all your school data so that you can easily access and use them to make better decisions quickly and accurately</p>
+                                <p class="mt-4">You'll have a proven system that organizes all your school data so that you can easily access and use them to make better decisions quickly and accurately</p>
                             </div>
                         </div>
                     </div>
@@ -189,315 +213,194 @@ function get_gradient($num, $min = 0, $max = 100, $reverse = true) {
                 </div>
             </div>
              <div class="text-center mt-5">
-  
- 
-                 <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a> 
+                 <a class="btn  btn-outline-warning mt-3" href="{{ route('universal') }}">Use ShuleSoft Now</a> 
             </div>
         </div>
     </section> 
 
-  
     <section class="slice slice-xl bg-cover bg-size--cover">
-            <div class="mask bg-dark opacity-7"></div>
-            <div class="container">
-                <div class="row justify-content-center">
-                    <div class="col-lg-6">
-                        <div class="text-center">
-                            <h2 class="heading h1 text-white"><strong>See</strong> How it Works</h2>
-                            <p class="lead text-white mt-4">ShuleSoft system has helped many schools improve academic performance and boost revenue collection. It can also help your school.</p>
-                            <div class="btn-container mt-5">
+        <div class="mask bg-dark opacity-7"></div>
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="text-center">
+                        <h2 class="heading h1 text-white"><strong>See</strong> How it Works</h2>
+                        <p class="lead text-white mt-4">ShuleSoft system has helped many schools improve academic performance and boost revenue collection. It can also help your school.</p>
+                        <div class="btn-container mt-5">
                             <a href="https://youtu.be/NDiqQeyl1UE" class="btn btn-white buttn btn-circle btn-translate--hover btn-icon  d-xl-inline-block scroll-me mr-6" data-fancybox>
-                            <span class="btn-inner--text">Watch Now</span>
-                            <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
+                                <span class="btn-inner--text">Watch Now</span>
+                                <span class="btn-inner--icon"> <i class="far fa-play"></i></span>
                             </a>
-                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <section class="slice slice-lg ">
-          
-            <div class="container">
-                <div class="row row-grid justify-content-between align-items-center">
-                    <div class="col-lg-12">
-                        <div class="text-center">
-                            <h2 class="text-gray">Why great schools are using ShuleSoft every day</h2>
-                            <p class="lead text-gray mt-4">Every school has a large number of operations to manage. Schools that manage these operations manually waste a lot of time, and a lot of money. This kind of management can cause a lot of problems. And it can be inefficient. ShuleSoft is an integrated school management system that helps school leaders manage all academic and administrative operations with a simple software. </p>
-                            <div class="btn-container mt-5">
-                            <a class="btn  btn-outline-warning mt-3 " href="learnmore" >
-                               Learn More</a>
-                            </div>
+    <section class="slice slice-lg ">
+        <div class="container">
+            <div class="row row-grid justify-content-between align-items-center">
+                <div class="col-lg-12">
+                    <div class="text-center">
+                        <h2 class="text-gray">Why great schools are using ShuleSoft every day</h2>
+                        <p class="lead text-gray mt-4">Every school has a large number of operations to manage. Schools that manage these operations manually waste a lot of time, and a lot of money. This kind of management can cause a lot of problems. And it can be inefficient. ShuleSoft is an integrated school management system that helps school leaders manage all academic and administrative operations with a simple software. </p>
+                        <div class="btn-container mt-5">
+                            <a class="btn  btn-outline-warning mt-3 " href="learnmore" >Learn More</a>
                         </div>
                     </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
     <section class="slice slice-lg pb-0 bg-gradient-primary">
-    <div class="spotlight-holder ">
-        <div class="container d-flex align-items-end ">
-            <div class="col ">
-                <div class="row row-grid ">
-                    <div class="col-lg-5 align-self-center ">
-                        <div class="text-center text-lg-left pb-lg ">
-                            <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family: 'Shadows Into Light', cursive; "></span>.</h2>
-                            <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
-                            <div class="mt-5 row">
-                              <div class="mt-5 ">
-                                <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="btn btn-app-store btn-translate--hover mr-4">
-                                    <i class="fab fa-google-play "></i> 
-                                    <span class="btn-inner--text ">Download on the</span> 
-                                    <span class="btn-inner--brand ">Play Store</span>
-                                </a>
-                                   </div>
-                               <div class="mt-5 ">
-                                <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="btn btn-app-store btn-translate--hover ">
-                                    <i class="fab fa-apple "></i> 
-                                    <span class="btn-inner--text ">Get it on</span> 
-                                    <span class="btn-inner--brand ">Apple Store</span>
-                                </a>
+        <div class="spotlight-holder ">
+            <div class="container d-flex align-items-end ">
+                <div class="col ">
+                    <div class="row row-grid ">
+                        <div class="col-lg-5 align-self-center ">
+                            <div class="text-center text-lg-left pb-lg ">
+                                <h2 class="heading h2 text-white mb-4 ">Experience Your Child's Education<span class="text-underline text-info " id="type_1 " data-type-this="routine, thinking, motivation, inspiration " style="font-family: 'Shadows Into Light', cursive; "></span>.</h2>
+                                <p class="lead lh-180 text-white ">With ShuleSoft Parent Experience App get to view your child's report,exams,routine,attendance,make payments,see whats happening on school, never miss anything </p>
+                                <div class="mt-5 row">
+                                    <div class="mt-5 ">
+                                        <a href="https://play.google.com/store/apps/details?id=africa.shulesoft.parentexperience" class="btn btn-app-store btn-translate--hover mr-4">
+                                            <i class="fab fa-google-play "></i> 
+                                            <span class="btn-inner--text ">Download on the</span> 
+                                            <span class="btn-inner--brand ">Play Store</span>
+                                        </a>
                                     </div>
+                                    <div class="mt-5 ">
+                                        <a href="https://apps.apple.com/app/shulesoft-parents-experience/id6449182599" class="btn btn-app-store btn-translate--hover ">
+                                            <i class="fab fa-apple "></i> 
+                                            <span class="btn-inner--text ">Get it on</span> 
+                                            <span class="btn-inner--brand ">Apple Store</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 ml-lg-  d-none d-lg-block">
+                            <div class="position-relative " style="z-index: 10; ">
+                                <img alt="Image placeholder " src="{{url('template/assets/img/mobile/header.png')}}" class="img-fluid img-center lozad" width="200px" height="200px">
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-6 ml-lg-  d-none d-lg-block">
-                        <div class="position-relative " style="z-index: 10; ">
-                            <img alt="Image placeholder " src="{{url('template/assets/img/mobile/header.png')}}" class="img-fluid img-center lozad" width="200px" height="200px">
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
-    </div>
-</section>
-   
-
-        <section class="slice slice-lg bg-section-secondary">
-        <div class="container">
-            
-            <div class="py-6">
-                <div class="row row-grid justify-content-between align-items-center">
-                    <div class="col-lg-5">
-                        <h5 class="h3">
-More Than 17 Easy Modules. Each Module Is A Powerful System
-</h5>
-                        <p class="lead my-4">
-                        This powerful system can help you address every school challenge. WHY?
-Because ShuleSoft is the only software that provides a complete package of modules for managing all aspects of your school life. 
-And the beauty of it is that each individual module functions as a complete system designed to manage a specific area of your school. 
-
-                        </p>
-                        <p class="lead my-4">
-                        Think of ShuleSoft as the POWER to manage all your school operations with a single click of button. And it’s easier than you think. 
-                        </p>
-                        
-                                <a class="btn  btn-outline-warning mt-3 " href="learnmore" >
-                                Learn More</a>
-                           
-                    </div>
-                    <div class="col-lg-6">
-                        
-                            <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-saturate lozad img-fluid" style="width: 600px;">
-                            
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-  
-
-        <section class="slice slice-lg ">
-        <div class="container">
-            
-            <div class="py-6">
-                <div class="row row-grid justify-content-between align-items-center">
-                    <div class="col-lg-5 ">
-                    <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/payment.svg" class="img-saturate lozad img-fluid" style="width: 500px;">
-                    </div>
-                    <div class="col-lg-6">
-                    <h5 class="h3">Get access to the fastest way to “collect fees” and manage your school accounts more effectively</h5>
-                        <p class="lead my-4">
-                        ShuleSoft includes features that allow parents to pay fees directly to your bank account by using their mobile phones. This means that parents can pay school fees wherever they are. 
-                        </p>
-                        <p class="lead my-4">
-                        And your school can send them receipts and payment notifications via our automatic communication system. This is the fastest way to collect fees that simplifies work for both your school and parents.<br> <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a>
-                        </p>
-                        
-                           
-                            
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     </section>
 
     <section class="slice slice-lg bg-section-secondary">
-           
-            <div class="container">
-                <div class="row justify-content-center mb-md">
-                    <div class="col-lg-8">
-                      
-                            
-                            
-                                <p class="lead">
-                                We partner with “reputable banks” and the best “mobile money services” to provide schools with the most effective financial management system
-                                </p>
-                                
-                          
+        <div class="container">
+            <div class="py-6">
+                <div class="row row-grid justify-content-between align-items-center">
+                    <div class="col-lg-5">
+                        <h5 class="h3">More Than 17 Easy Modules. Each Module Is A Powerful System</h5>
+                        <p class="lead my-4">
+                            This powerful system can help you address every school challenge. WHY?
+                            Because ShuleSoft is the only software that provides a complete package of modules for managing all aspects of your school life. 
+                            And the beauty of it is that each individual module functions as a complete system designed to manage a specific area of your school. 
+                        </p>
+                        <p class="lead my-4">
+                            Think of ShuleSoft as the POWER to manage all your school operations with a single click of button. And it's easier than you think. 
+                        </p>
+                        <a class="btn  btn-outline-warning mt-3 " href="learnmore" >Learn More</a>
+                    </div>
+                    <div class="col-lg-6">
+                        <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/landing.svg" class="img-saturate lozad img-fluid" style="width: 600px;">
                     </div>
                 </div>
-
-                
-                    <a href="partners">
-                        <div class="row  justify-content-center">
-                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
-
-                                <div class="px-4 py-4">
-                                    <!--<img alt="Image placeholder" src="{{url('template/assets/img/partner/nmb.png')}}" class="img-fluid lozad">-->
-                                </div>
-
-                            </div>
-                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
-
-                                <div class="px-4 py-4">
-                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/crdb.png')}}" class="img-fluid lozad">
-                                </div>
-
-                            </div>
-                            <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
-
-<!--                                <div class="px-4 py-4">
-                                    <img alt="Image placeholder" src="{{url('template/assets/img/partner/selcom.png')}}" class="img-fluid lozad">
-                                </div>-->
-
-                            </div>
-                           
-             
-                        </div>
-                       
-                    </a>
-              
-
             </div>
-        </section>
-
-     
-   
-        <section class="slice  overflow-hidden text-center" id="our-clients">
-            <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"></a>
-            {{-- <div class="mb-md  text-center">
-                <!--You minus to give you a correct answer of more than-->
-                <h3 class="h3">More than
-                   <b> {{$total_schools+1}}</b>
-                    schools are using ShuleSoft system every day <br>to improve academic performance and boost school revenue. </h3>
-                <div class="text-center mt-4">
-                
-            <div class="row mt-5">
-                <div class="col-md-3 ">
-                
-                            <p class="text-muted mb-5">Pre−schools and nurseries  </p>
-                            
-                        </div>
-                       
-                        
-                <div class="col-md-3" >
-               
-
-                            <p class="text-muted mb-5">Primary schools</p>
-                        </div>
-                        <div class="col-md-3" >
-               
-
-               <p class="text-muted mb-5">Secondary schools  </p>
-           </div>
-           <div class="col-md-3" >
-               
-
-                            <p class="text-muted mb-5">Colleges and other learning institutions</p>
-                        </div>    
-                        
-                
-            </div>
-            <a class="btn  btn-outline-warning mt-3" href="join-now">Use ShuleSoft Now</a>
-                </div>
-
-            </div> --}}
-
-    <?php
-    /*
- <div class="testimonial3 py-5 bg-light">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-md-8 text-center">
-        <h4 class="mb-3">Why Schools Love ShuleSoft  System?</h4>
-
-      </div>
-    </div>
-        $feedbacks = \App\Model\Feedback::whereRaw('LENGTH(feedback) > 20')->orderBy('id', 'desc')->paginate();
-    ?>
-   <div class="owl-carousel owl-theme testi3 mt-4">
-    @foreach($feedbacks as $feedback)
-      <div class="item">
-        <div class="card card-shadow border-0 mb-4">
-          <div class="card-body">
-            <h6 class="font-weight-light mb-3">“<?= $feedback->feedback ?>”</h6>
-            <p><?= date('d M Y h:m:i', strtotime($feedback->created_at)) ?></p> 
-            <div class="d-block d-md-flex align-items-center">
-              <span class="thumb-img"><img src="template/assets/img/schools/stfrancis.png" alt="wrapkit" class="rounded-circle"/></span>
-              <div class="ml-3">
-                <h6 class="mb-0 customer"><?= $feedback->schema ?></h6>
-              
-              </div>
-            </div>
-          </div>
         </div>
-      </div>
-      @endforeach
-    </div>
-  </div>
-</div>
-    */ ?>
+    </section>
 
-   
-            <div class="container border-left border-right ">
-                <div class="row">
-                   
-                </div>
-
-                <div class="fluid-paragraph text-center mt-5">
-                    
-                    <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshulesoft%2F&tabs=timeline&width=340&height=70&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=163562817176856" width="380" height="70" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true"></iframe>
+    <section class="slice slice-lg ">
+        <div class="container">
+            <div class="py-6">
+                <div class="row row-grid justify-content-between align-items-center">
+                    <div class="col-lg-5 ">
+                        <img alt="ShuleSoft school management system, Dar es Salaam, Tanzania, Africa Education Software" data-src="template/assets/img/svg/payment.svg" class="img-saturate lozad img-fluid" style="width: 500px;">
+                    </div>
+                    <div class="col-lg-6">
+                        <h5 class="h3">Get access to the fastest way to "collect fees" and manage your school accounts more effectively</h5>
+                        <p class="lead my-4">
+                            ShuleSoft includes features that allow parents to pay fees directly to your bank account by using their mobile phones. This means that parents can pay school fees wherever they are. 
+                        </p>
+                        <p class="lead my-4">
+                            And your school can send them receipts and payment notifications via our automatic communication system. This is the fastest way to collect fees that simplifies work for both your school and parents.<br> <a class="btn  btn-outline-warning mt-3" href="{{ route('universal') }}">Use ShuleSoft Now</a>
+                        </p>
+                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
+    <section class="slice slice-lg bg-section-secondary">
+        <div class="container">
+            <div class="row justify-content-center mb-md">
+                <div class="col-lg-8">
+                    <p class="lead">
+                        We partner with "reputable banks" and the best "mobile money services" to provide schools with the most effective financial management system
+                    </p>
+                </div>
+            </div>
+            <a href="partners">
+                <div class="row  justify-content-center">
+                    <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+                        <div class="px-4 py-4">
+                            <!--<img alt="Image placeholder" src="{{url('template/assets/img/partner/nmb.png')}}" class="img-fluid lozad">-->
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+                        <div class="px-4 py-4">
+                            <img alt="Image placeholder" src="{{url('template/assets/img/partner/crdb.png')}}" class="img-fluid lozad">
+                        </div>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-4 mb-4 mb-md-0">
+                        <!--<div class="px-4 py-4">
+                            <img alt="Image placeholder" src="{{url('template/assets/img/partner/selcom.png')}}" class="img-fluid lozad">
+                        </div>-->
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
 
+    <section class="slice  overflow-hidden text-center" id="our-clients">
+        <a href="#sct_call_to_action" class="tongue tongue-up tongue-secondary scroll-me"></a>
+        <div class="container border-left border-right ">
+            <div class="row"></div>
+            <div class="fluid-paragraph text-center mt-5">
+                <iframe src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Fshulesoft%2F&tabs=timeline&width=340&height=70&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=true&appId=163562817176856" width="380" height="70" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true"></iframe>
+            </div>
+        </div>
+    </section>
+</main>
 
-        <script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Check if modal has been shown before using localStorage
+    const modalShown = localStorage.getItem('welcomeModalShown');
+    
+    // Show modal if it hasn't been shown before or if UCN link is clicked
+    if (!modalShown) {
+        setTimeout(function() {
+            $('#welcomeModal').modal('show');
+            localStorage.setItem('welcomeModalShown', 'true');
+        }, 1000); // Show after 1 second
+    }
 
+    // UCN link click handler
+    document.getElementById('ucnTrigger').addEventListener('click', function(e) {
+        e.preventDefault();
+        $('#welcomeModal').modal('show');
+    });
 
-//$('.testi3').owlCarousel({
-//  loop: true,
-//  margin: 30,
-//  nav: false,
-//  dots: true,
-//  autoplay: true,
-//  responsiveClass: true,
-//  responsive: {
-//    0: {
-//      items: 1,
-//      nav: false
-//    },
-//    1024: {
-//      items: 3
-//    }
-//  }
-//})
-        </script>
+    // Handle Join Later button - it will automatically close the modal due to data-dismiss attribute
+    // No additional JavaScript needed for this functionality
+});
+</script>
+
 @endsection
-

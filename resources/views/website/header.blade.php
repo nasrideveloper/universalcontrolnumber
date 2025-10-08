@@ -122,6 +122,7 @@
                             <a href="{{ url('partners') }}" class="dropdown-item"><i class="fa fa-handshake-alt" style="color:#1cbfa2;"></i>Partners</a>
                             <a href="{{ url('universal_control_number') }}" class="dropdown-item"><i class="fa fa-universal-access" style="color:#1cbfa2;"></i>Universal Control Number</a>
                             <a href="{{ url('group_connect') }}" class="dropdown-item"><i class="fa fa-users" style="color:#1cbfa2;"></i>Group Connect</a>
+                             
                             <a href="{{url('faq')}}" class="dropdown-item"><i class="fa fa-question-circle" style="color:#1cbfa2;"></i>FAQ</a>
 
                             
@@ -147,6 +148,9 @@
                             </li>
                             <li class="nav-item">
                             <a href="{{url('contact-us')}}" class="nav-link">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                            <a href="{{url('universal')}}" class="nav-link">universal</a>
                             </li>
                             <li class="nav-item">
                                 <a href="{{url('join-now')}}" class="btn btn-sm btn-outline-white ">Join ShuleSoft (only Schools)</a>

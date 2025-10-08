@@ -3,7 +3,8 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SupportController;
-
+use App\Http\Controllers\PdfController;  
+use App\Http\Controllers\UniversalControlNumberController;
 
 /*
   |--------------------------------------------------------------------------
@@ -21,15 +22,6 @@ Route::prefix('help')->group(function () {
     Route::get('/{pg?}/{tag?}/{id?}', 'SupportController@show');
 });
 
-// Route::get('/get_school_lists', function () {
-//     if (strlen(request('term')) > 1) {
-//         $sql = "SELECT a.id,upper(a.name)|| ' '||upper(a.type)||' - '||upper(d.name) as name FROM admin.schools a
-//         left join admin.wards b on a.ward_id=b.id join admin.districts c on c.id=b.district_id join admin.regions d
-//         on d.id=c.region_id WHERE lower(a.name) LIKE '%" . str_replace("'", null, strtolower(request('term'))) . "%' LIMIT 10";
-//         die(json_encode(DB::select($sql)));
-//     }
-// });
-
 Route::get('/get-schools', function () {
     $schools = DB::table('admin.schools as a')
         ->leftJoin('admin.wards as b', 'a.ward_id', '=', 'b.id')
@@ -40,8 +32,6 @@ Route::get('/get-schools', function () {
     return response()->json(['schools' => $schools]);
 })->name('get-schools');
 
-
-
 Route::get('/get_username', function () {
     if ((int) request('school') > 0) {
         $school = DB::table('admin.schools')->where('id', request('school'))->first();
@@ -51,6 +41,7 @@ Route::get('/get_username', function () {
         }
     }
 });
+
 Route::get('/check_school', function () {
     $school_id = request('school_id');
     $admins = DB::table('admin.schools')->where('id', $school_id)->first();
@@ -78,19 +69,10 @@ Route::post('join-now', 'SupportController@add_new_school');
 Route::post('join_now_request', 'SupportController@join_now_request');
 
 Route::get('download-brochure', 'SupportController@download_brochure');
-
 Route::get('agreement-form', 'SupportController@download_agreement_form');
 
 Route::get('/', function () {
     return view('website.website');
-});
-
-// Route::get('connect_start', 'SupportController@contact_us');
-
-//
-
-Route::get('/morepress/{any}', function ($data) {
-    return view('website.morepress');
 });
 
 Route::any('/rate/{any}', [SupportController::class, 'rate'])->middleware('base64.check')->name('rate');
@@ -104,11 +86,6 @@ Route::get('/school_request/{token}', [SupportController::class, 'school_request
 Route::post('/processParentRequest', [SupportController::class, 'processParentRequest'])->name('processParentRequest');
 Route::get('/searchSchool', [SupportController::class, 'searchSchool'])->name('searchSchool');
 
-
-
-
-
-
 Route::get('/readmore/{any}', function ($data) {
     return view('website.readmore');
 });
@@ -116,14 +93,46 @@ Route::get('/readmore/{any}', function ($data) {
 Route::get('/howto/{any}', function ($data) {
     return view('website.howto');
 });
-Route::get('/', function () {
-    return view('website.website');
-});
-Route::post('contact-us', 'SupportController@contact_us');
+
+Route::resource('kids', KidController::class);
+
+Route::post('contact-us', 'SupportController@contact_us');   
+Route::post('universal', [UniversalControlNumberController::class, 'store'])->name('universal');
+Route::post('ucn_firstpage', [UniversalControlNumberController::class, 'firstpage'])->name('ucn_firstpage');
 Route::post('add_new_school', 'SupportController@add_new_school');
 Route::post('demo-request', 'SupportController@demo_request');
 Route::post('join_now_request', 'SupportController@join_now_request');
 Route::post('register', 'SupportController@register');
+
+// PDF Routes - Updated
+Route::get('/download-ucn-agreement', [PdfController::class, 'downloadUcnAgreement'])->name('download.ucn.agreement');
+Route::get('/view-ucn-agreement', [PdfController::class, 'viewUcnAgreement'])->name('view.ucn.agreement');
+Route::post('/download-ucn-agreement-with-data', [PdfController::class, 'downloadUcnAgreementWithData'])->name('download.ucn.agreement.data');
+Route::post('/generate-filled-pdf', [PdfController::class, 'generateFilledPdf'])->name('generate.filled.pdf');
+
+
+// PDF Routes
+Route::prefix('pdf')->group(function () {
+    Route::get('/upload', [PdfController::class, 'create'])->name('pdf.create');
+    Route::post('/upload', [PdfController::class, 'store'])->name('pdf.store');
+    
+
+    Route::get('/uploads', [PdfController::class, 'creates'])->name('pdf.creates');
+    Route::post('/uploads', [PdfController::class, 'stores'])->name('pdf.stores');
+
+
+    Route::get('/list', [PdfController::class, 'index'])->name('pdf.index');
+    Route::get('/download', [PdfController::class, 'downloadUcnAgreement'])->name('pdf.download');
+    Route::get('/view', [PdfController::class, 'viewUcnAgreement'])->name('pdf.view');
+    Route::get('/download-original', [PdfController::class, 'downloadOriginalForm'])->name('download.ucn.agreement');
+    Route::get('/check-availability', [PdfController::class, 'checkFormAvailability'])->name('pdf.check.availability');
+    Route::delete('/delete/{id}', [PdfController::class, 'destroy'])->name('pdf.destroy');
+    
+    // Filled PDF routes
+    Route::get('/download-filled', [PdfController::class, 'downloadUcnAgreementWithData'])->name('pdf.download.filled');
+    Route::post('/generate-filled', [PdfController::class, 'generateFilledPdf'])->name('pdf.generate.filled');
+});
+
 
 Route::get('/{page?}', function ($data = '') {
     $view = $data != '' ? $data : 'website';

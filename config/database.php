@@ -54,7 +54,7 @@ return [
             'port' =>5432,
             'database' => 'shulesoft',
             'username' => 'postgres',
-            'password' =>'mwesiGEMWE12',
+            'password' =>'nasri123@*',
             'charset' => 'utf8',
             'prefix' => '',
             'schema' =>'admin',
